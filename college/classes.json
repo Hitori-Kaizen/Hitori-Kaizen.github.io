@@ -35,5 +35,17 @@
     "drop_sections": ["Archivos originales"],
     "exclude": [],
     "lab": false
+  },
+  {
+    "slug": "seguridad-alta-disponibilidad",
+    "folder": "Seguridad y alta disponibilidad",
+    "hub": "Seguridad y alta disponibilidad",
+    "title_es": "Seguridad y alta disponibilidad",
+    "title_en": "Security and high availability",
+    "blurb_es": "CIA, riesgo, tipos de seguridad y seguridad física, más mis prácticas: ataque MITM con Kali, cifrado y firma con OpenSSL, una CA con Easy-RSA, esteganografía y Wireshark.",
+    "blurb_en": "CIA, risk, types of security and physical security, plus my labs: a MITM attack with Kali, encryption and signing with OpenSSL, a CA with Easy-RSA, steganography and Wireshark.",
+    "drop_sections": ["Archivos originales"],
+    "exclude": ["Tareas de SAD"],
+    "lab": false
   }
 ]
