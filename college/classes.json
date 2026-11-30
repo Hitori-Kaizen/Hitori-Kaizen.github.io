@@ -60,5 +60,17 @@
     "exclude": [],
     "lab": true,
     "lab_count": 11
+  },
+  {
+    "slug": "lenguaje-de-marcas",
+    "folder": "Lenguaje de Marcas",
+    "hub": "Lenguaje de Marcas",
+    "title_es": "Lenguaje de Marcas",
+    "title_en": "Markup languages",
+    "blurb_es": "Páginas web con HTML y CSS (modelo de caja, Flexbox, Grid, responsive) y JavaScript: tipos, condicionales, arrays, Set y Map, bucles, funciones, objetos y el DOM.",
+    "blurb_en": "Web pages with HTML and CSS (box model, Flexbox, Grid, responsive) and JavaScript: types, conditionals, arrays, Set and Map, loops, functions, objects and the DOM.",
+    "drop_sections": ["Archivos originales"],
+    "exclude": ["Tareas de Lenguaje de Marcas"],
+    "lab": false
   }
 ]

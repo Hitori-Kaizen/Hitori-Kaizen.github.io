@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markup languages — notes</title>
+<meta name="description" content="ASIR class notes and interactive Cisco Packet Tracer labs by Matthew Macalintal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23080808'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial Narrow, Arial' font-weight='bold' text-anchor='middle' fill='%23efece6'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#080808; --panel:#101010; --ink:#efece6; --dim:#8f8c86; --faint:#55534f; --line:rgba(239,236,230,.14); --red:#e8442e;
+          --display:'Anton','Arial Narrow',sans-serif; --body:'Archivo','Segoe UI',sans-serif; --mono:'JetBrains Mono',Consolas,monospace; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); font-weight:300; }
+  a { color:var(--ink); text-decoration-color:var(--red); text-underline-offset:3px; }
+  a:hover { color:var(--red); }
+  :focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:12px; background:var(--ink); color:var(--bg); padding:6px 10px; z-index:9; }
+  .bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px;
+         padding:14px clamp(16px,4vw,40px); background:rgba(8,8,8,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .logo { font-family:var(--display); letter-spacing:.04em; text-transform:uppercase; text-decoration:none; font-size:18px; }
+  .logo em { font-family:var(--body); font-style:normal; color:var(--dim); font-size:13px; text-transform:none; letter-spacing:0; }
+  .bar nav { display:flex; gap:14px; align-items:center; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+  .bar nav a { text-decoration:none; }
+  #lang { font:inherit; color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:pointer; letter-spacing:.1em; }
+  #lang:hover { border-color:var(--red); }
+  .layout { display:grid; grid-template-columns:240px minmax(0,1fr); gap:clamp(20px,4vw,56px); max-width:1180px; margin:0 auto; padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px); }
+  .layout:has(> main:only-child) { grid-template-columns:minmax(0,1fr); }
+  main { min-width:0; max-width:820px; }
+  .toc { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 110px); overflow:auto; font-size:14px; }
+  .toc-title { font:12px var(--mono); color:var(--dim); text-transform:uppercase; letter-spacing:.12em; margin:0 0 10px; }
+  .toc ol { margin:0; padding-left:18px; color:var(--faint); } .toc li { margin:6px 0; } .toc a { text-decoration:none; color:var(--dim); } .toc a:hover { color:var(--ink); }
+  @media (max-width: 880px) { .layout { grid-template-columns:1fr; } .toc { position:static; max-height:none; border:1px solid var(--line); border-radius:10px; padding:14px 16px; } }
+  .kicker { font:12px var(--mono); color:var(--red); text-transform:uppercase; letter-spacing:.14em; margin:0 0 8px; }
+  h1, h2, h3 { font-family:var(--display); font-weight:400; letter-spacing:.02em; line-height:1.1; }
+  .class-title { font-size:clamp(36px,6vw,64px); text-transform:uppercase; margin:0 0 18px; }
+  h2 { font-size:clamp(26px,3.5vw,36px); margin:0 0 14px; } h2 a { text-decoration:none; }
+  h3 { font-size:22px; margin:28px 0 10px; } h4 { font-family:var(--mono); font-weight:500; font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); }
+  .class-head { padding-bottom:28px; border-bottom:1px solid var(--line); margin-bottom:36px; }
+  .class-head h2 { font-size:24px; margin-top:30px; }
+  .lang-note { color:var(--dim); font-size:14px; }
+  .class-head ol { list-style:none; padding-left:0; } /* hub lists already number their notes ("01 …") */
+  .note { padding:8px 0 36px; border-bottom:1px solid var(--line); margin-bottom:36px; scroll-margin-top:80px; }
+  .to-top { text-align:right; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; } .to-top a { color:var(--dim); text-decoration:none; }
+  strong { font-weight:500; color:#fff; }
+  code { font:13px var(--mono); background:var(--panel); border:1px solid var(--line); padding:1px 6px; border-radius:4px; }
+  pre { background:#0d0d0d; border:1px solid var(--line); border-left:3px solid var(--red); border-radius:8px; padding:14px 16px; overflow:auto; }
+  pre code { border:0; padding:0; background:none; font-size:13px; line-height:1.55; }
+  .tbl { overflow-x:auto; margin:14px 0; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { font:12px var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--dim); background:var(--panel); }
+  tr:last-child td { border-bottom:0; }
+  blockquote { margin:14px 0; padding:2px 16px; border-left:3px solid var(--faint); color:var(--dim); }
+  .callout { margin:16px 0; padding:12px 16px; border:1px solid var(--line); border-left:3px solid var(--dim); border-radius:8px; background:var(--panel); }
+  .callout > :last-child { margin-bottom:0; } .callout p:first-child { margin-top:0; }
+  .callout-title { font-weight:500; margin:0 0 6px; }
+  .callout.tip { border-left-color:var(--red); } .callout.warning { border-left-color:#e0a630; } .callout.success { border-left-color:#3fb36b; } .callout.info, .callout.note { border-left-color:#5b8def; }
+  details.callout { border-left-color:#5b8def; padding:0; }
+  details.callout summary { cursor:pointer; padding:12px 16px; font-weight:400; list-style:none; }
+  details.callout summary::before { content:'?'; display:inline-grid; place-items:center; width:20px; height:20px; margin-right:10px; border-radius:50%; border:1px solid var(--line); font:12px var(--mono); color:var(--dim); }
+  details.callout[open] summary::before { content:'✓'; color:#3fb36b; border-color:#3fb36b; }
+  details.callout > :not(summary) { padding:0 16px; } details.callout[open] { padding-bottom:6px; }
+  .cards { display:grid; gap:18px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:22px 24px; background:var(--panel); }
+  .card h2 { margin:4px 0 8px; } .card p { color:var(--dim); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:0; }
+  .btn { display:inline-block; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; text-decoration:none; border:1px solid var(--ink); border-radius:999px; padding:10px 18px; color:var(--ink); }
+  .btn:hover { background:var(--ink); color:var(--bg); }
+  footer { max-width:1180px; margin:0 auto; padding:24px clamp(16px,4vw,40px) 40px; color:var(--faint); font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar" id="top">
+  <a class="logo" id="home" href="../english/Main.html#work">Macalintal <em>— portfolio</em></a>
+  <nav><a href="index.html" data-en="College" data-es="Clases">Clases</a><button id="lang" type="button" aria-label="Change language">EN</button></nav>
+</header>
+<div class="layout"><nav class="toc" aria-label="Notes"><p class="toc-title" data-en="Notes" data-es="Apuntes">Apuntes</p><ol>
+<li><a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a></li>
+<li><a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></li>
+<li><a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></li>
+<li><a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></li>
+<li><a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings y condicionales</a></li>
+<li><a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></li>
+<li><a href="#07-javascript-bucles">07 JavaScript - bucles</a></li>
+<li><a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></li>
+<li><a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></li>
+<li><a href="#chuleta-html-css-y-javascript">Chuleta HTML, CSS y JavaScript</a></li>
+</ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
+<h1 class="class-title">🏷️ Lenguaje de Marcas (ASIR 2026-2027)</h1>
+<p><strong>De qué va:</strong> crear páginas web. <strong>HTML</strong> = qué es cada cosa · <strong>CSS</strong> = cómo se ve · <strong>JavaScript</strong> = qué hace. Proyecto de clase: la web de la <strong>Misión Espacial</strong>.</p>
+<h2>📚 Teoría</h2>
+<ol>
+<li><a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a> — esqueleto, texto, listas, enlaces, tablas, formularios</li>
+<li><a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a> — selectores, colores, padding/margin, qué regla gana</li>
+<li><a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a> — menú en fila, dos columnas, media query</li>
+<li><a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a> — let/const, 7 tipos, <code>===</code></li>
+<li><a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings y condicionales</a> — métodos de texto, if, switch</li>
+<li><a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></li>
+<li><a href="#07-javascript-bucles">07 JavaScript - bucles</a> — for, while, do while, for of, break/continue</li>
+<li><a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a> — return, flecha, forEach, objetos, this</li>
+<li><a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a> — querySelector, eventos, classList</li>
+</ol>
+<ul>
+<li><a href="#chuleta-html-css-y-javascript">Chuleta HTML, CSS y JavaScript</a> — todo en una página</li>
+</ul>
+<h2>✅ Antes del examen</h2>
+<ul>
+<li>☐ Sé escribir el esqueleto HTML de memoria (doctype, head con charset, viewport, title, link)</li>
+<li>☐ Sé hacer un formulario con label, radio, checkbox y botón → <a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a></li>
+<li>☐ Sé la diferencia padding / margin y clase / id → <a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></li>
+<li>☐ Sé hacer un menú con Flexbox y dos columnas con Grid + media query → <a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></li>
+<li>☐ Uso <code>===</code> y sé los 7 tipos → <a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></li>
+<li>☐ Sé slice vs splice y cuándo Set o Map → <a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></li>
+<li>☐ Sé recorrer con <code>for</code> hasta <code>i &lt; length</code> y usar break/continue → <a href="#07-javascript-bucles">07 JavaScript - bucles</a></li>
+<li>☐ Mis funciones devuelven con <code>return</code> → <a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></li>
+<li>☐ Sé querySelector, createElement, appendChild, addEventListener, preventDefault, classList → <a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></li>
+</ul>
+
+<p class="lang-note" data-en="Notes are in Spanish, the language of the course. Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p></header>
+<section class="note" id="01-html-estructura-y-etiquetas"><h2><a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>HTML</strong> dice <strong>qué es</strong> cada cosa de la página (título, párrafo, lista, formulario…). Cómo se ve lo decide el CSS.</p>
+</aside>
+<h3>El esqueleto</h3>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;                 &lt;!-- &quot;esto es HTML5&quot; --&gt;
+&lt;html lang=&quot;es&quot;&gt;                &lt;!-- idioma de la página --&gt;
+&lt;head&gt;                          &lt;!-- configuración: no se ve --&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;        &lt;!-- tildes y eñes bien --&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;  &lt;!-- móvil --&gt;
+  &lt;title&gt;Mi página&lt;/title&gt;      &lt;!-- texto de la pestaña --&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;   &lt;!-- conecta el CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;                          &lt;!-- todo lo que se ve --&gt;
+  &lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt; &lt;!-- el JS, al final del body --&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3>Etiquetas de texto</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;h1&gt;</code>…<code>&lt;h6&gt;</code></td>
+<td>títulos (h1 = el más importante, uno por página)</td>
+</tr>
+<tr>
+<td><code>&lt;p&gt;</code></td>
+<td>párrafo</td>
+</tr>
+<tr>
+<td><code>&lt;strong&gt;</code> / <code>&lt;b&gt;</code></td>
+<td>negrita: <code>strong</code> = <strong>importante</strong>, <code>b</code> = solo visual</td>
+</tr>
+<tr>
+<td><code>&lt;em&gt;</code> / <code>&lt;i&gt;</code></td>
+<td>cursiva: <code>em</code> = énfasis, <code>i</code> = solo visual</td>
+</tr>
+<tr>
+<td><code>&lt;del&gt;</code></td>
+<td>texto tachado (algo que ya no vale)</td>
+</tr>
+<tr>
+<td><code>&lt;span&gt;</code></td>
+<td>trozo de texto para darle una clase</td>
+</tr>
+<tr>
+<td><code>&lt;br&gt;</code> / <code>&lt;hr&gt;</code></td>
+<td>salto de línea / línea separadora</td>
+</tr>
+<tr>
+<td><code>&lt;blockquote&gt;</code> + <code>&lt;cite&gt;</code></td>
+<td>cita y su autor</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Listas, enlaces, imágenes, multimedia</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code></td>
+<td>lista con puntos / numerada</td>
+</tr>
+<tr>
+<td><code>&lt;a href=&quot;https://...&quot;&gt;</code></td>
+<td>enlace. <code>href=&quot;#luna&quot;</code> salta al elemento con <code>id=&quot;luna&quot;</code></td>
+</tr>
+<tr>
+<td><code>target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;</code></td>
+<td>abre en otra pestaña de forma segura</td>
+</tr>
+<tr>
+<td><code>&lt;img src=&quot;foto.jpg&quot; alt=&quot;...&quot;&gt;</code></td>
+<td>imagen. <code>alt</code> = texto si no carga (y para lectores de pantalla)</td>
+</tr>
+<tr>
+<td><code>&lt;audio controls&gt;</code> + <code>&lt;source&gt;</code></td>
+<td>audio con botones</td>
+</tr>
+<tr>
+<td><code>&lt;iframe src=&quot;...&quot;&gt;</code></td>
+<td>mete otra página dentro (ej. un mapa de Google)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tablas</h3>
+<p><code>&lt;table&gt;</code> → <code>&lt;thead&gt;</code> (cabecera) + <code>&lt;tbody&gt;</code> (datos) → <code>&lt;tr&gt;</code> (fila) → <code>&lt;th&gt;</code> (celda de título) / <code>&lt;td&gt;</code> (celda normal).</p>
+<h3>Formularios</h3>
+<pre><code class="language-html">&lt;form action=&quot;#&quot; method=&quot;get&quot;&gt;
+  &lt;label for=&quot;codigo&quot;&gt;Código:&lt;/label&gt;                 &lt;!-- for = id del campo --&gt;
+  &lt;input type=&quot;text&quot; id=&quot;codigo&quot; name=&quot;codigo&quot; required placeholder=&quot;Escribe...&quot;&gt;
+  &lt;input type=&quot;email&quot; id=&quot;correo&quot; name=&quot;correo&quot;&gt;
+  &lt;fieldset&gt;                                          &lt;!-- agrupa opciones --&gt;
+    &lt;legend&gt;Combustible&lt;/legend&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;a&quot; name=&quot;comb&quot; value=&quot;a&quot; checked&gt; &lt;label for=&quot;a&quot;&gt;A&lt;/label&gt;
+    &lt;input type=&quot;checkbox&quot; id=&quot;b&quot; name=&quot;extra&quot; value=&quot;b&quot;&gt; &lt;label for=&quot;b&quot;&gt;B&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;textarea id=&quot;msg&quot; name=&quot;msg&quot; rows=&quot;5&quot;&gt;&lt;/textarea&gt;
+  &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<ul>
+<li><strong>radio</strong> = elegir <strong>una</strong> (todos con el mismo <code>name</code>) · <strong>checkbox</strong> = elegir <strong>varias</strong>.</li>
+<li><code>name</code> = cómo se llama el dato al enviarlo · <code>value</code> = qué se envía.</li>
+</ul>
+<h3>Semántica (etiquetas con significado)</h3>
+<p><code>&lt;header&gt;</code> cabecera · <code>&lt;nav&gt;</code> menú · <code>&lt;main&gt;</code> contenido principal (<strong>solo uno</strong>) · <code>&lt;section&gt;</code> sección · <code>&lt;footer&gt;</code> pie · <code>&lt;address&gt;</code> dirección.</p>
+<h3>Fallos en tus tareas</h3>
+<ul>
+<li><strong>EJ1</strong>: <code>content=&quot;width=, initial-scale=1.0&quot;</code> → falta <code>device-width</code>.</li>
+<li><strong>EJ1–EJ4</strong>: <code>lang=&quot;en&quot;</code> con la página en español → <code>lang=&quot;es&quot;</code>.</li>
+<li><strong>EJ2</strong>: ~70 <code>&lt;br&gt;</code> seguidos para bajar el contenido. El espacio se hace con CSS (<code>margin</code>). Tu CSS los esconde con <code>br { display: none }</code>: funciona, pero es un apaño.</li>
+<li><strong>EJ2</strong>: <code>width=&quot;200xp&quot;</code> → el atributo va sin unidad: <code>width=&quot;200&quot;</code>.</li>
+<li><strong>Ejercicio_WEB</strong>: tienes un <code>&lt;main&gt;</code> vacío <strong>dentro del <code>&lt;header&gt;</code></strong> y otro <code>&lt;main&gt;</code> después → solo puede haber un <code>main</code> y no va dentro del header.</li>
+<li><strong>Ejercicio_WEB</strong>: <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code> para dar importancia → mejor <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code>.</li>
+<li>✅ Bien: los <code>label for</code> del formulario, <code>alt</code> descriptivos, <code>thead</code>/<code>tbody</code>, <code>rel=&quot;noopener&quot;</code> en los enlaces externos.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Para qué sirve <code>alt</code> en una imagen?</summary><p>Texto que se muestra si la imagen no carga y que leen los lectores de pantalla.</p>
+</details>
+<details class="callout question"><summary>radio vs checkbox</summary><p>radio: solo una opción del grupo (mismo <code>name</code>). checkbox: puedes marcar varias.</p>
+</details>
+<details class="callout question"><summary>¿Cómo salto a una sección de la misma página?</summary><p><code>&lt;a href=&quot;#luna&quot;&gt;</code> y la sección con <code>id=&quot;luna&quot;</code>.</p>
+</details>
+<details class="callout question"><summary>¿Por qué el <code>&lt;script&gt;</code> va al final del <code>&lt;body&gt;</code>?</summary><p>Para que el HTML ya esté cargado cuando el JS lo busque (o usar <code>defer</code> en el head).</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="02-css-reglas-selectores-y-caja"><h2><a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>CSS</strong> dice <strong>cómo se ve</strong> el HTML: colores, letras, espacios, bordes y distribución.</p>
+</aside>
+<h3>Una regla</h3>
+<pre><code class="language-css">h2 {                      /* selector: a quién */
+  color: #38bdf8;         /* propiedad: valor;  ← declaración */
+  margin-top: 0;          /* el 0 no lleva unidad */
+}
+</code></pre>
+<p>Conectar: <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code> en el <code>&lt;head&gt;</code>. El nombre tiene que coincidir <strong>letra por letra</strong> con el archivo.</p>
+<h3>Selectores</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Elige</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>etiqueta</td>
+<td>todas las de ese tipo</td>
+<td><code>p { }</code></td>
+</tr>
+<tr>
+<td><code>.clase</code></td>
+<td>las que tengan <code>class=&quot;clase&quot;</code> (reutilizable)</td>
+<td><code>.caja { }</code></td>
+</tr>
+<tr>
+<td><code>#id</code></td>
+<td><strong>un</strong> elemento concreto</td>
+<td><code>#luna { }</code></td>
+</tr>
+<tr>
+<td><code>a, b</code></td>
+<td>varios a la vez</td>
+<td><code>h1, h2, h3 { }</code></td>
+</tr>
+<tr>
+<td><code>a b</code></td>
+<td><code>b</code> dentro de <code>a</code></td>
+<td><code>.tabla-datos td { }</code></td>
+</tr>
+<tr>
+<td><code>:hover</code></td>
+<td>cuando pasas el ratón</td>
+<td><code>.boton:hover { }</code></td>
+</tr>
+<tr>
+<td><code>:first-of-type</code> / <code>:nth-of-type(2)</code></td>
+<td>el primero / el segundo de su tipo</td>
+<td><code>img:nth-of-type(2)</code></td>
+</tr>
+<tr>
+<td><code>[atributo=&quot;x&quot;]</code></td>
+<td>por atributo</td>
+<td><code>a[href=&quot;#arriba&quot;]</code></td>
+</tr>
+<tr>
+<td><code>::before</code></td>
+<td>contenido &quot;falso&quot; antes del elemento</td>
+<td>comillas de un <code>blockquote</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Un elemento puede tener varias clases: <code>class=&quot;dos-columnas caja&quot;</code>.</li>
+</ul>
+<h3>Colores</h3>
+<p><code>#38bdf8</code> (hexadecimal: rojo, verde, azul) · <code>rgba(17, 24, 39, 0.8)</code> (el último número = opacidad: 0 transparente, 1 opaco).</p>
+<h3>El modelo de caja</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>padding</code></td>
+<td>espacio <strong>dentro</strong> (entre contenido y borde)</td>
+</tr>
+<tr>
+<td><code>border: 1px solid #334155</code></td>
+<td>borde: grosor, estilo, color</td>
+</tr>
+<tr>
+<td><code>border-radius</code></td>
+<td>esquinas redondeadas</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>espacio <strong>fuera</strong> (separa de otras cajas)</td>
+</tr>
+<tr>
+<td><code>margin: 25px auto</code> + <code>max-width</code></td>
+<td>centrar una caja</td>
+</tr>
+<tr>
+<td><code>box-sizing: border-box</code></td>
+<td>el ancho incluye padding y borde (más fácil de calcular)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>1 valor = 4 lados · 2 valores = arriba/abajo, lados (<code>padding: 10px 18px</code>).</li>
+</ul>
+<h3>Letras</h3>
+<p><code>font-family: 'Orbitron', sans-serif;</code> → prueba Orbitron y, si no carga, una sans-serif del sistema. Las fuentes de Google se conectan con otro <code>&lt;link&gt;</code> en el head.</p>
+<h3>¿Qué regla gana? (cascada)</h3>
+<ol>
+<li>Estilo en línea (<code>style=&quot;...&quot;</code> en el HTML) &gt; <code>#id</code> &gt; <code>.clase</code> &gt; etiqueta.</li>
+<li>Con la misma fuerza, gana la que está <strong>más abajo</strong>.</li>
+</ol>
+<h3>Fallos en tu Ejercicio_WEB (Misión Espacial)</h3>
+<ul>
+<li>❌ En el HTML pusiste <code>class=&quot;botonmenu&quot;</code> y en el CSS <code>.boton-menu</code> → los botones del menú <strong>no cogen ningún estilo</strong>. Tienen que llamarse igual.</li>
+<li>⚠️ El <code>&lt;iframe&gt;</code> lleva <code>style=&quot;border:0;&quot;</code> en el HTML → gana a tu regla <code>iframe { border: 1px solid ... }</code> (lo de línea gana).</li>
+<li>⚠️ Clases sin regla en el CSS: <code>texto-destacado</code>, <code>subcaja</code>, <code>etiqueta-multimedia</code>, <code>pie-foto</code>, <code>insignia</code>, <code>enlace-nasa</code> (no rompen nada, pero no hacen nada).</li>
+<li>✅ Las reglas de las clases 1 a 6 de la guía están todas y bien (cajas, tabla, formulario, pie, media query).</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>padding vs margin</summary><p>padding: espacio dentro de la caja. margin: espacio fuera, entre cajas.</p>
+</details>
+<details class="callout question"><summary>¿Cuándo uso clase y cuándo id?</summary><p>Clase para estilos que se repiten. id para un elemento único (y para los enlaces <code>#</code>).</p>
+</details>
+<details class="callout question"><summary>¿Qué gana: <code>#menu a</code> o <code>.boton</code>?</summary><p><code>#menu a</code> (un id pesa más que una clase).</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="03-css-flexbox-grid-y-responsive"><h2><a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>Flexbox</strong> coloca cosas <strong>en una fila</strong> (o columna). <strong>Grid</strong> hace <strong>filas y columnas</strong> a la vez. Con una <strong>media query</strong> cambias el diseño en móvil.</p>
+</aside>
+<h3>Flexbox (el menú de botones)</h3>
+<pre><code class="language-css">.menu {
+  list-style: none;          /* quita los puntos de la lista */
+  display: flex;             /* los hijos se ponen en fila */
+  justify-content: center;   /* centrados en la fila */
+  gap: 15px;                 /* separación entre ellos */
+  flex-wrap: wrap;           /* si no caben, bajan a otra fila */
+}
+.boton-menu {
+  display: inline-block;     /* el enlace acepta padding y borde como una caja */
+  text-decoration: none;     /* sin subrayado */
+}
+</code></pre>
+<h3>Grid (dos columnas)</h3>
+<pre><code class="language-css">.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 2 columnas iguales; fr = parte del espacio libre */
+  gap: 20px;
+}
+</code></pre>
+<ul>
+<li>El <code>display: grid</code> va en el <strong>contenedor</strong>; se colocan sus <strong>hijos directos</strong>.</li>
+</ul>
+<h3>Responsive (móvil)</h3>
+<pre><code class="language-css">@media (max-width: 768px) {          /* si la pantalla mide 768px o menos */
+  .dos-columnas { grid-template-columns: 1fr; }   /* una sola columna */
+}
+</code></pre>
+<p>Pruébalo estrechando la ventana del navegador.</p>
+<h3>Trucos que usaste en la Tarea 2</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>font-size: clamp(2rem, 5vw, 3rem)</code></td>
+<td>tamaño que crece con la pantalla, entre un mínimo y un máximo</td>
+</tr>
+<tr>
+<td><code>width: min(400px, 90%)</code></td>
+<td>el más pequeño de los dos (no se sale en móvil)</td>
+</tr>
+<tr>
+<td><code>transition: opacity 0.3s ease</code></td>
+<td>el cambio del <code>:hover</code> se anima</td>
+</tr>
+<tr>
+<td><code>transform: translateY(-4px)</code></td>
+<td>sube el elemento 4 px</td>
+</tr>
+<tr>
+<td><code>box-shadow: 0 10px 24px rgb(0 0 0 / 30%)</code></td>
+<td>sombra</td>
+</tr>
+<tr>
+<td><code>rem</code> / <code>vw</code> / <code>%</code></td>
+<td>relativo al tamaño de letra base / al ancho de la pantalla / al padre</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tabla y formulario (guía clase 5)</h3>
+<ul>
+<li><code>border-collapse: collapse</code> → los bordes de las celdas se juntan en una línea.</li>
+<li><code>cursor: pointer</code> → manita en el botón.</li>
+<li><code>width: 95%</code> = 95 % del contenedor, no 95 px.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Qué hace <code>flex-wrap: wrap</code>?</summary><p>Deja que los elementos bajen a la siguiente fila cuando no caben.</p>
+</details>
+<details class="callout question"><summary>¿Qué significa <code>1fr 1fr</code>?</summary><p>Dos columnas que se reparten el espacio libre a partes iguales.</p>
+</details>
+<details class="callout question"><summary>¿Cuándo se aplica <code>@media (max-width: 768px)</code>?</summary><p>Cuando la ventana mide 768 px de ancho o menos.</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="04-javascript-variables-tipos-y-operadores"><h2><a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>JavaScript es el lenguaje que da <strong>comportamiento</strong> a la página. Empezamos por guardar datos (variables) y operar con ellos.</p>
+</aside>
+<h3>Lo básico</h3>
+<pre><code class="language-js">console.log(&quot;Hola&quot;, 5 + 2)   // muestra en la consola
+// comentario de una línea
+/* comentario de bloque */
+let edad = 19                // let: se puede cambiar
+const nombre = &quot;James&quot;       // const: no se puede reasignar
+</code></pre>
+<ul>
+<li>Usa <code>const</code> por defecto y <code>let</code> solo si vas a cambiar el valor.</li>
+</ul>
+<h3>Los 7 tipos primitivos</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td><code>&quot;Hola&quot;</code>, <code>'Hola'</code>, <code>`Hola`</code></td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>12</code>, <code>6.7</code></td>
+</tr>
+<tr>
+<td><code>bigint</code></td>
+<td><code>123456789012345678901234n</code> (la <strong>n</strong> final = entero gigante exacto)</td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>true</code> / <code>false</code></td>
+</tr>
+<tr>
+<td><code>undefined</code></td>
+<td><code>let dato</code> (declarada sin valor)</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td><code>null</code> (vacío a propósito)</td>
+</tr>
+<tr>
+<td><code>symbol</code></td>
+<td><code>Symbol(&quot;id&quot;)</code> (identificador único)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>typeof x</code> te dice el tipo. Ojo: <code>typeof null</code> da <code>&quot;object&quot;</code> (fallo histórico de JS).</p>
+<h3>Operadores</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Operadores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aritméticos</td>
+<td><code>+ - * /</code> · <code>%</code> resto · <code>**</code> potencia · <code>++</code> <code>--</code></td>
+</tr>
+<tr>
+<td>Asignación</td>
+<td><code>=</code> · <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code> <code>**=</code></td>
+</tr>
+<tr>
+<td>Comparación</td>
+<td><code>&gt; &lt; &gt;= &lt;=</code> · <code>==</code> <code>!=</code> (convierten el tipo) · <strong><code>===</code> <code>!==</code></strong> (valor <strong>y</strong> tipo)</td>
+</tr>
+<tr>
+<td>Ternario</td>
+<td><code>condición ? siTrue : siFalse</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Lógicos: <code>&amp;&amp;</code> (y: las dos verdad) · <code>||</code> (o: al menos una) · <code>!</code> (no: le da la vuelta).</p>
+<pre><code class="language-js">5 == &quot;5&quot;    // true  (convierte el texto a número)
+5 === &quot;5&quot;   // false (number ≠ string) → usa siempre ===
+</code></pre>
+<h3>Tus dudas del código</h3>
+<details class="callout question"><summary>&quot;the n what serves for?&quot; (02-datatypes)</summary><p>La <code>n</code> marca un <strong>BigInt</strong>: un entero exacto de cualquier tamaño. <code>BigInt(984638564…)</code> con un número normal <strong>pierde cifras</strong> antes de convertirse (lo comprobé: sale <code>…646250579…</code>). Usa la <code>n</code> o <code>BigInt(&quot;984638564…&quot;)</code> con comillas.</p>
+</details>
+<details class="callout question"><summary>&quot;what does the === do&quot; (04-operadores)</summary><p>Igualdad <strong>estricta</strong>: mismo valor <strong>y</strong> mismo tipo, sin convertir nada. <code>5 === 5</code> true, <code>5 === &quot;5&quot;</code> false.</p>
+</details>
+<h3>Fallos en tus archivos</h3>
+<ul>
+<li>❌ <strong>04-operadores.js no se ejecuta entero</strong>: <code>console.log(5 = &quot;5&quot;)</code> y <code>a !=== &quot;6&quot;</code> son errores de sintaxis (<code>=</code> asigna, no compara, y <code>!===</code> no existe). Un solo error de sintaxis para <strong>todo</strong> el archivo.</li>
+<li>❌ Comentario &quot;<code>==</code> compara que los valores son exactamente iguales&quot; → eso es <code>===</code>. Y &quot;<code>!=</code> desigualdad por tipo y valor&quot; → eso es <code>!==</code>.</li>
+<li>⚠️ &quot;Elementos de distintos tipos no pueden ser comparados&quot;: sí pueden; <code>==</code> convierte y <code>===</code> dice <code>false</code>.</li>
+<li>⚠️ En 11-Preparacionexam pide &quot;una variable sin asignarle ningún valor&quot; → es <code>let dato</code>, no <code>let dato = undefined</code>.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary><code>let</code> vs <code>const</code></summary><p><code>let</code> se puede reasignar; <code>const</code> no.</p>
+</details>
+<details class="callout question"><summary>¿Qué devuelve <code>10 % 3</code>?</summary><p>1 (el resto de la división).</p>
+</details>
+<details class="callout question"><summary>¿Qué da <code>typeof null</code>?</summary><p><code>&quot;object&quot;</code> (un fallo antiguo del lenguaje).</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings y condicionales</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="05-javascript-strings-y-condicionales"><h2><a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings y condicionales</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>Strings</strong> = texto, con métodos para cortarlo, buscar y cambiarlo. <strong>Condicionales</strong> = el programa decide qué hacer según una condición.</p>
+</aside>
+<h3>Strings</h3>
+<pre><code class="language-js">let nombre = &quot;James&quot;
+&quot;Hola, &quot; + nombre + &quot;!&quot;          // concatenar
+`Hola, ${nombre}!`               // interpolar (backticks), también en varias líneas
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.length</code></td>
+<td>número de caracteres</td>
+</tr>
+<tr>
+<td><code>texto[0]</code> / <code>texto[texto.length - 1]</code></td>
+<td>primer / último carácter</td>
+</tr>
+<tr>
+<td><code>.toUpperCase()</code> / <code>.toLowerCase()</code></td>
+<td>mayúsculas / minúsculas</td>
+</tr>
+<tr>
+<td><code>.indexOf(&quot;x&quot;)</code></td>
+<td>posición donde aparece (o <code>-1</code>)</td>
+</tr>
+<tr>
+<td><code>.includes(&quot;x&quot;)</code></td>
+<td>¿lo contiene? → <code>true</code>/<code>false</code></td>
+</tr>
+<tr>
+<td><code>.slice(1, 4)</code></td>
+<td>trozo del 1 al 3 (el final <strong>no</strong> entra)</td>
+</tr>
+<tr>
+<td><code>.replace(a, b)</code> / <code>.replaceAll(a, b)</code></td>
+<td>cambia la primera / todas</td>
+</tr>
+<tr>
+<td><code>.split(&quot; &quot;)</code> / <code>array.join(&quot; &quot;)</code></td>
+<td>texto → array / array → texto</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Los métodos <strong>devuelven</strong> un texto nuevo; el original no cambia.</li>
+<li>JS distingue mayúsculas: <code>myName</code> y <code>myname</code> son <strong>variables distintas</strong>.</li>
+</ul>
+<h3>if / else if / else</h3>
+<pre><code class="language-js">if (nota &gt;= 9) { console.log(&quot;Sobresaliente&quot;) }
+else if (nota &gt;= 5) { console.log(&quot;Aprobado&quot;) }
+else { console.log(&quot;Suspenso&quot;) }
+</code></pre>
+<p>Se mira de arriba abajo y entra en el <strong>primero</strong> que sea verdad.</p>
+<h3>switch</h3>
+<pre><code class="language-js">switch (mes) {
+  case 12: case 1: case 2:      // varios casos juntos
+    estacion = &quot;Invierno&quot;
+    break                        // sin break sigue al siguiente caso
+  default:
+    estacion = &quot;Mes no válido&quot;
+}
+</code></pre>
+<h3>Fallos en tus archivos</h3>
+<ul>
+<li>❌ <strong>06-strings</strong>: <code>${myname}</code> pero la variable es <code>myName</code> → error y el programa se para.</li>
+<li>❌ <strong>07-condicionales</strong>: el <code>switch</code> empieza en <code>case 0: &quot;Lunes&quot;</code> y luego salta a <code>case 2</code> → el día 1 da &quot;incorrecto&quot;. Del 1 al 7 sin huecos.</li>
+<li>❌ <strong>11-Preparacionexam, ej. 3</strong>: &quot;nota inferior a 5&quot; la pusiste como <code>&lt;= 5</code> → con un 5 sale &quot;Aprobado&quot; <strong>y</strong> &quot;Necesitas recuperar&quot;. Es <code>&lt; 5</code>. &quot;Menos de 3 faltas&quot; es <code>&lt; 3</code>, no <code>&lt;= 3</code>. Y pedía usar también <code>||</code> y <code>!</code>.</li>
+<li>✅ 08 (strings) y 09 (condicionales con switch agrupado) bien.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Qué devuelve <code>&quot;Hola Mundo&quot;.slice(0, 4)</code>?</summary><p><code>&quot;Hola&quot;</code> (del 0 al 3).</p>
+</details>
+<details class="callout question"><summary>¿Qué pasa si quitas un <code>break</code> en un switch?</summary><p>Sigue ejecutando el siguiente <code>case</code> aunque no coincida.</p>
+</details>
+<details class="callout question"><summary>Concatenar vs interpolar</summary><p><code>&quot;Hola &quot; + n</code> une con <code>+</code>; <code>`Hola ${n}`</code> mete la variable dentro de backticks.</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="06-javascript-arrays-set-y-map"><h2><a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Tres formas de guardar <strong>muchos datos</strong>: <strong>array</strong> = lista ordenada por posición · <strong>Set</strong> = valores <strong>sin repetir</strong> · <strong>Map</strong> = parejas <strong>clave → valor</strong>.</p>
+</aside>
+<h3>Array</h3>
+<pre><code class="language-js">let frutas = [&quot;manzana&quot;, &quot;pera&quot;]     // posiciones 0, 1
+frutas[0]                            // &quot;manzana&quot;
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+<th>¿Cambia el array?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.push(x)</code> / <code>.pop()</code></td>
+<td>añade / quita <strong>al final</strong></td>
+<td>sí</td>
+</tr>
+<tr>
+<td><code>.unshift(x)</code> / <code>.shift()</code></td>
+<td>añade / quita <strong>al principio</strong></td>
+<td>sí</td>
+</tr>
+<tr>
+<td><code>.length</code></td>
+<td>cuántos hay</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>.slice(1, 3)</code></td>
+<td>copia del 1 al 2</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>.splice(2, 1)</code></td>
+<td>borra 1 elemento desde la posición 2</td>
+<td><strong>sí</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>new Array(3)</code> = array <strong>vacío de 3 huecos</strong>, no <code>[3]</code>.</li>
+<li>Vaciar: <code>frutas = []</code> o <code>frutas.length = 0</code>.</li>
+<li>Tu duda &quot;unshift lo mismo que push pero el primero?&quot; → <strong>sí</strong>, mete al principio.</li>
+</ul>
+<h3>Set (sin duplicados)</h3>
+<pre><code class="language-js">let s = new Set([&quot;James&quot;, &quot;James&quot;, 19])   // guarda James una sola vez
+s.add(&quot;x&quot;)      s.delete(&quot;x&quot;)     s.has(&quot;x&quot;)     s.size
+Array.from(s)   // Set → array ;  new Set(array) → quita repetidos
+</code></pre>
+<h3>Map (clave → valor)</h3>
+<pre><code class="language-js">let alumno = new Map([[&quot;nombre&quot;, &quot;James&quot;], [&quot;edad&quot;, 19]])
+alumno.set(&quot;alias&quot;, &quot;JM&quot;)   alumno.get(&quot;nombre&quot;)   alumno.has(&quot;edad&quot;)
+alumno.delete(&quot;edad&quot;)       alumno.size            alumno.clear()
+alumno.keys()  alumno.values()  alumno.entries()
+</code></pre>
+<ul>
+<li>Un valor puede ser cualquier cosa: un array, un Set o un objeto.</li>
+</ul>
+<h3>Fallos en tus archivos</h3>
+<ul>
+<li>❌ <strong>Tarea 3, tarea2.js</strong>: la primera línea es <code>meses.delete(12)</code> <strong>antes</strong> de <code>let meses = ...</code> → error &quot;Cannot access 'meses' before initialization&quot; y no sigue.</li>
+<li>❌ Además el paso 6 (&quot;elimina uno concreto&quot;) va justo después del Set de libros: es <strong><code>libros.delete(...)</code></strong>, no del Map de meses.</li>
+<li>✅ tarea1.js bien (unshift, push, <code>splice(2, 1)</code> para la tercera posición, libro repetido que no se duplica).</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>slice vs splice</summary><p><code>slice</code> copia un trozo sin tocar el original; <code>splice</code> borra (o mete) en el original.</p>
+</details>
+<details class="callout question"><summary>¿Cómo quito los repetidos de un array?</summary><p><code>Array.from(new Set(miArray))</code>.</p>
+</details>
+<details class="callout question"><summary>¿Qué devuelve <code>miMap.get(&quot;x&quot;)</code> si no existe?</summary><p><code>undefined</code>.</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#07-javascript-bucles">07 JavaScript - bucles</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="07-javascript-bucles"><h2><a href="#07-javascript-bucles">07 JavaScript - bucles</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Un bucle <strong>repite</strong> un bloque mientras se cumpla una condición (o una vez por cada elemento).</p>
+</aside>
+<h3>Los 5 bucles</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bucle</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for (let i = 0; i &lt; 5; i++)</code></td>
+<td>sabes cuántas vueltas (o recorres por posición)</td>
+</tr>
+<tr>
+<td><code>while (cond)</code></td>
+<td>repites mientras algo sea verdad (mira <strong>antes</strong>)</td>
+</tr>
+<tr>
+<td><code>do { } while (cond)</code></td>
+<td>igual, pero hace <strong>al menos una</strong> vuelta (mira <strong>después</strong>)</td>
+</tr>
+<tr>
+<td><code>for (let v of lista)</code></td>
+<td>recorre los <strong>valores</strong> de un array, Set, Map o string</td>
+</tr>
+<tr>
+<td><code>for (let clave in objeto)</code></td>
+<td>recorre las <strong>claves</strong> de un objeto</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-js">for (let i = 0; i &lt; numeros.length; i++) { console.log(numeros[i]) }
+for (let [clave, valor] of miMap) { console.log(clave, valor) }   // Map da parejas
+</code></pre>
+<h3>break y continue</h3>
+<ul>
+<li><code>continue</code> → salta <strong>esta</strong> vuelta y sigue con la siguiente.</li>
+<li><code>break</code> → <strong>para</strong> el bucle entero.</li>
+</ul>
+<h3>Fallos típicos (y en tus archivos)</h3>
+<ul>
+<li>❌ <strong>14-loops</strong>: <code>i &lt;= numbers.length</code> → una vuelta de más y el último sale <code>undefined</code>. Es <code>i &lt; length</code> (la última posición es <code>length - 1</code>).</li>
+<li>⚠️ En un <code>while</code> con <code>continue</code>, el <code>i++</code> tiene que ir <strong>antes</strong> del <code>continue</code>; si no, se queda atascado para siempre (en tu ejercicio evaluado 2 lo pusiste bien ✅).</li>
+<li>⚠️ Si en un <code>while</code> olvidas cambiar la variable → bucle infinito.</li>
+<li>✅ <strong>Ejercicios evaluados 1 y 2</strong> (inventario con Map + Set, contraseña con <code>do while</code>, token con <code>while</code>) correctos.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary><code>while</code> vs <code>do while</code></summary><p><code>do while</code> siempre hace al menos una vuelta porque comprueba al final.</p>
+</details>
+<details class="callout question"><summary>¿Qué muestra <code>for (let i = 0; i &lt; 10; i++) { if (i === 5) continue; if (i === 7) break; console.log(i) }</code>?</summary><p>0, 1, 2, 3, 4, 6.</p>
+</details>
+<details class="callout question"><summary><code>for of</code> vs <code>for in</code></summary><p><code>for of</code> da los valores (arrays, Set, Map, strings); <code>for in</code> da las claves de un objeto.</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="08-javascript-funciones-y-objetos"><h2><a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>Función</strong> = bloque de código con nombre que reutilizas. <strong>Objeto</strong> = un &quot;paquete&quot; de datos con nombre (<code>clave: valor</code>), que también puede tener funciones (métodos).</p>
+</aside>
+<h3>Funciones</h3>
+<pre><code class="language-js">function suma(a = 0, b = 0) {   // parámetros con valor por defecto
+  return a + b                  // devuelve el resultado (y sale de la función)
+}
+let r = suma(2, 7)              // 9
+
+const saludar = function (n) { console.log(`Hola ${n}`) }   // anónima
+const saludar2 = (n) =&gt; console.log(`Hola ${n}`)            // flecha (una línea, sin llaves)
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>return</strong> vs <code>console.log</code></td>
+<td><code>return</code> <strong>entrega</strong> el valor para usarlo; <code>console.log</code> solo lo enseña</td>
+</tr>
+<tr>
+<td>parámetro que falta</td>
+<td>vale <code>undefined</code> → <code>5 + undefined</code> = <code>NaN</code></td>
+</tr>
+<tr>
+<td>anidada</td>
+<td>función dentro de otra; solo existe ahí dentro</td>
+</tr>
+<tr>
+<td>orden superior</td>
+<td>recibe otra función como parámetro: <code>aplicar(saludar2, &quot;James&quot;)</code></td>
+</tr>
+<tr>
+<td><code>forEach</code></td>
+<td>ejecuta una función por elemento. En un Map recibe <strong>(valor, clave)</strong></td>
+</tr>
+<tr>
+<td>recursiva</td>
+<td>se llama a sí misma: <code>return n * factorial(n - 1)</code> (con un caso base: <code>if (n &lt;= 1) return 1</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Objetos</h3>
+<pre><code class="language-js">let persona = {
+  nombre: &quot;James&quot;,
+  edad: 19,
+  trabajo: { puesto: &quot;Técnico&quot;, años: 1 },     // objeto dentro de objeto
+  andar() { console.log(this.nombre + &quot; camina&quot;) }  // método; this = este objeto
+}
+persona.nombre        persona[&quot;nombre&quot;]        // leer (punto o corchetes)
+persona.edad = 20     delete persona.edad      // cambiar / borrar
+persona.trabajo.puesto                          // anidado
+for (let clave in persona) { console.log(clave, persona[clave]) }
+
+function Persona(nombre, edad) { this.nombre = nombre; this.edad = edad }
+let p = new Persona(&quot;James&quot;, 19)               // función constructora
+</code></pre>
+<ul>
+<li>Dos objetos con lo mismo <strong>no son iguales</strong> (<code>===</code> da false): se compara si son <strong>el mismo</strong> objeto, no su contenido.</li>
+</ul>
+<h3>Fallos en tus archivos</h3>
+<ul>
+<li>❌ <strong>16-functions</strong>: en <code>extern()</code> pones <code>intern</code> sin paréntesis → no se ejecuta. Es <code>intern()</code>.</li>
+<li>❌ <strong>16-functions</strong>: declaras <code>function sum</code> <strong>dos veces</strong>. En JS gana la última <strong>para todo el archivo</strong> (las funciones se &quot;suben&quot; arriba antes de ejecutar), así que <code>sum(5)</code> da <strong>5</strong>, no <code>NaN</code> como dice tu comentario (lo ejecuté). No repitas nombres.</li>
+<li>⚠️ <strong>17-ejerciciofunciones</strong>: los enunciados dicen &quot;<strong>devuelva</strong>&quot; y usas <code>console.log</code> dentro. Es <code>return</code> y el <code>console.log</code> fuera: <code>console.log(mayorNumero([4, 9, 20]))</code>. Solo el factorial está con <code>return</code>.</li>
+<li>⚠️ Contar vocales: solo cuenta minúsculas sin tilde (<code>&quot;HOLA&quot;</code> daría 0). Pasa el texto por <code>.toLowerCase()</code> y añade <code>á é í ó ú</code> al Set.</li>
+<li>✅ <strong>Tarea 23 (reservas)</strong> bien: objetos con métodos, Set, Map, funciones con defaults, <code>for of</code>, <code>switch</code> y ternarios.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Qué devuelve una función sin <code>return</code>?</summary><p><code>undefined</code>.</p>
+</details>
+<details class="callout question"><summary>¿Qué es <code>this</code> dentro de un método?</summary><p>El objeto que lo tiene (<code>persona</code> en <code>persona.andar()</code>).</p>
+</details>
+<details class="callout question"><summary>¿Por qué <code>{a: 1} === {a: 1}</code> da false?</summary><p>Son dos objetos distintos en memoria; <code>===</code> compara si son el mismo, no si se parecen.</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="09-javascript-en-la-web-el-dom"><h2><a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>El <strong>DOM</strong> es la página vista desde JavaScript: cada etiqueta es un objeto que puedes <strong>buscar, crear, cambiar</strong> y al que puedes <strong>poner eventos</strong> (clic, enviar…).</p>
+</aside>
+<h3>Conectar el JS</h3>
+<p><code>&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;</code> justo antes de <code>&lt;/body&gt;</code> → cuando se ejecuta, el HTML ya existe. (Dentro del head no encontraría los elementos, salvo con <code>defer</code>.)</p>
+<h3>La caja de herramientas (la de la guía del examen)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>document.querySelector(&quot;.clase&quot;)</code></td>
+<td>el <strong>primer</strong> elemento que encaja con ese selector CSS</td>
+</tr>
+<tr>
+<td><code>document.querySelectorAll(&quot;li&quot;)</code></td>
+<td><strong>todos</strong> (una lista que recorres con <code>for</code>)</td>
+</tr>
+<tr>
+<td><code>document.createElement(&quot;li&quot;)</code></td>
+<td>crea una etiqueta nueva <strong>en memoria</strong></td>
+</tr>
+<tr>
+<td><code>padre.appendChild(hijo)</code></td>
+<td>la mete dentro de otra, al final</td>
+</tr>
+<tr>
+<td><code>el.textContent = &quot;...&quot;</code></td>
+<td>cambia el texto</td>
+</tr>
+<tr>
+<td><code>input.value.trim()</code></td>
+<td>lo escrito en un campo, sin espacios a los lados</td>
+</tr>
+<tr>
+<td><code>el.addEventListener(&quot;click&quot;, fn)</code></td>
+<td>ejecuta <code>fn</code> cuando pasa el evento</td>
+</tr>
+<tr>
+<td><code>evento.preventDefault()</code></td>
+<td>en un <code>submit</code>: que <strong>no</strong> se recargue la página</td>
+</tr>
+<tr>
+<td><code>el.classList.toggle(&quot;clase&quot;)</code></td>
+<td>pone la clase si no está y la quita si está</td>
+</tr>
+<tr>
+<td><code>input.focus()</code></td>
+<td>pone el cursor en ese campo</td>
+</tr>
+<tr>
+<td><code>'input[name=&quot;x&quot;]:checked'</code></td>
+<td>selector de la opción marcada (radio/checkbox)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Todo en inglés y en camelCase: <code>querySelector</code>, no <code>queryselector</code>. Una letra mal → no funciona.</li>
+<li>Los índices empiezan en 0: la <strong>segunda</strong> lista de la página es <code>listas[1]</code>.</li>
+</ul>
+<h3>Ejemplo (genérico, no es el de tu tarea)</h3>
+<pre><code class="language-html">&lt;input id=&quot;tarea&quot;&gt; &lt;button id=&quot;add&quot;&gt;Añadir&lt;/button&gt;
+&lt;ul id=&quot;lista&quot;&gt;&lt;/ul&gt;
+</code></pre>
+<pre><code class="language-js">const input = document.querySelector(&quot;#tarea&quot;)
+const lista = document.querySelector(&quot;#lista&quot;)
+
+document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  const texto = input.value.trim()
+  if (texto.length === 0) { input.focus(); return }   // nada escrito: no hago nada
+  const li = document.createElement(&quot;li&quot;)
+  li.textContent = texto
+  li.addEventListener(&quot;click&quot;, () =&gt; li.classList.toggle(&quot;hecha&quot;))  // clic = tachar/destachar
+  lista.appendChild(li)
+  input.value = &quot;&quot;
+})
+</code></pre>
+<aside class="callout info"><p class="callout-title">ℹ️ La guía del examen</p><p>Plantea 4 retos para <code>mision.js</code> (crear filas de una tabla con bucles, pesos con Map en una función, validar un formulario, resaltar elementos con <code>classList</code>). Esta nota solo explica las herramientas; el código de los retos lo haces tú.</p>
+</aside>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Qué pasa si olvidas <code>preventDefault()</code> en un submit?</summary><p>El navegador envía el formulario y recarga la página: lo que muestres desaparece.</p>
+</details>
+<details class="callout question"><summary><code>querySelector</code> vs <code>querySelectorAll</code></summary><p>El primero devuelve un elemento; el segundo, todos los que encajan.</p>
+</details>
+<details class="callout question"><summary>¿Qué hace <code>classList.toggle</code> en el segundo clic?</summary><p>Ve que la clase ya está y la quita.</p>
+</details>
+<details class="callout question"><summary>¿Por qué <code>const</code> para un elemento y <code>let</code> para un contador?</summary><p>El elemento no se reasigna (siempre es el mismo); el contador cambia.</p>
+</details>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="chuleta-html-css-y-javascript"><h2><a href="#chuleta-html-css-y-javascript">Chuleta HTML, CSS y JavaScript</a></h2><h3>HTML</h3>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt; &lt;html lang=&quot;es&quot;&gt; &lt;head&gt; &lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;…&lt;/title&gt; &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt; &lt;/head&gt;
+&lt;h1&gt;…&lt;h6&gt; &lt;p&gt; &lt;strong&gt; &lt;em&gt; &lt;del&gt; &lt;span&gt; &lt;br&gt; &lt;hr&gt; &lt;blockquote&gt;&lt;cite&gt;
+&lt;ul&gt;/&lt;ol&gt; &lt;li&gt;   &lt;a href=&quot;url&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;   &lt;a href=&quot;#id&quot;&gt;
+&lt;img src=&quot;&quot; alt=&quot;&quot;&gt;   &lt;audio controls&gt;&lt;source src=&quot;&quot; type=&quot;audio/mpeg&quot;&gt;&lt;/audio&gt;   &lt;iframe src=&quot;&quot;&gt;
+&lt;table&gt; &lt;thead&gt; &lt;tbody&gt; &lt;tr&gt; &lt;th&gt; &lt;td&gt;
+&lt;form action=&quot;#&quot; method=&quot;get&quot;&gt; &lt;label for=&quot;id&quot;&gt; &lt;input type=&quot;text|email|radio|checkbox&quot; id name value required placeholder checked&gt;
+&lt;fieldset&gt;&lt;legend&gt; &lt;textarea&gt; &lt;button type=&quot;submit&quot;&gt;
+&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;section&gt; &lt;footer&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;   &lt;!-- al final del body --&gt;
+</code></pre>
+<h3>CSS</h3>
+<pre><code class="language-css">selector { propiedad: valor; }      p  .clase  #id  h1, h2  .padre .hijo  a:hover  img:nth-of-type(2)  [href=&quot;#x&quot;]
+color: #38bdf8;  background-color: rgba(0,0,0,.8);  font-family: 'Orbitron', sans-serif;
+padding / margin / border: 1px solid #333; / border-radius / max-width / margin: 0 auto;
+box-sizing: border-box;   text-align: center;   text-decoration: none;   list-style: none;
+display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;
+display: grid; grid-template-columns: 1fr 1fr;
+@media (max-width: 768px) { … }
+border-collapse: collapse;  cursor: pointer;  transition: all .3s;  clamp(min, ideal, max)
+</code></pre>
+<h3>JavaScript</h3>
+<pre><code class="language-js">let x = 1; const y = 2;  typeof x   // string number bigint boolean undefined null symbol
++ - * / % **   += -=   === !== &gt; &lt;   &amp;&amp; || !   cond ? a : b
+`Hola ${n}`  .length [i] .toUpperCase() .includes() .slice(a,b) .replace() .split(&quot; &quot;) .join(&quot; &quot;)
+if / else if / else    switch (x) { case 1: … break; default: … }
+arr.push() .pop() .unshift() .shift() .slice() .splice(i, n) .length .forEach(v =&gt; …)
+new Set([…]) .add .delete .has .size     new Map([[k,v]]) .set .get .has .delete .size .keys .values .entries
+for (let i = 0; i &lt; arr.length; i++)   while (c)   do {} while (c)   for (v of arr)   for (k in obj)   break  continue
+function f(a = 0) { return a }   const f = (a) =&gt; a * 2
+obj.prop  obj[&quot;prop&quot;]  delete obj.prop  this   function P(n) { this.n = n }  new P(&quot;x&quot;)
+document.querySelector(&quot;.c&quot;)  .querySelectorAll(&quot;li&quot;)  createElement(&quot;td&quot;)  appendChild()
+.textContent  .value.trim()  addEventListener(&quot;click&quot;|&quot;submit&quot;, fn)  e.preventDefault()  classList.toggle(&quot;c&quot;)
+</code></pre>
+<p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section></main></div>
+<footer>ASIR · Madrid · <span data-en="notes written for studying, labs from my own Packet Tracer files" data-es="apuntes para estudiar, labs hechos con mis propios archivos de Packet Tracer">apuntes para estudiar</span></footer>
+<script>
+  // Interface text in English or Spanish (?lang=en|es, remembered); the notes themselves stay in Spanish.
+  const q = new URLSearchParams(location.search).get('lang');
+  let lang = q || localStorage.getItem('college-lang') || ((navigator.language || '').startsWith('es') ? 'es' : 'en');
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[lang]; });
+    document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
+    document.getElementById('home').href = lang === 'es' ? '../spanish/Main-es.html#work' : '../english/Main.html#work';
+    document.querySelectorAll('a[href*="-lab/index.html"]').forEach(a => { a.href = a.href.split('?')[0] + '?lang=' + lang; });
+  }
+  document.getElementById('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; localStorage.setItem('college-lang', lang); apply(); });
+  if (q) localStorage.setItem('college-lang', q);
+  apply();
+</script>
+</body>
+</html>
