@@ -23,5 +23,17 @@
     "drop_sections": ["Archivos originales"],
     "exclude": ["Tareas de Digitalización"],
     "lab": false
+  },
+  {
+    "slug": "sistemas-operativos",
+    "folder": "Administración de sistemas operativos",
+    "hub": "Administración de sistemas operativos",
+    "title_es": "Administración de sistemas operativos",
+    "title_en": "Operating systems administration",
+    "blurb_es": "Windows Server, Active Directory (dominio, usuarios, grupos, roles FSMO), PowerShell y DHCP, con mi laboratorio de 5 máquinas virtuales.",
+    "blurb_en": "Windows Server, Active Directory (domain, users, groups, FSMO roles), PowerShell and DHCP, with my 5-VM home lab.",
+    "drop_sections": ["Archivos originales"],
+    "exclude": [],
+    "lab": false
   }
 ]

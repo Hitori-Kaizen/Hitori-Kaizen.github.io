@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating systems administration — notes</title>
+<meta name="description" content="ASIR class notes and interactive Cisco Packet Tracer labs by Matthew Macalintal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23080808'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial Narrow, Arial' font-weight='bold' text-anchor='middle' fill='%23efece6'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#080808; --panel:#101010; --ink:#efece6; --dim:#8f8c86; --faint:#55534f; --line:rgba(239,236,230,.14); --red:#e8442e;
+          --display:'Anton','Arial Narrow',sans-serif; --body:'Archivo','Segoe UI',sans-serif; --mono:'JetBrains Mono',Consolas,monospace; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); font-weight:300; }
+  a { color:var(--ink); text-decoration-color:var(--red); text-underline-offset:3px; }
+  a:hover { color:var(--red); }
+  :focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:12px; background:var(--ink); color:var(--bg); padding:6px 10px; z-index:9; }
+  .bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px;
+         padding:14px clamp(16px,4vw,40px); background:rgba(8,8,8,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .logo { font-family:var(--display); letter-spacing:.04em; text-transform:uppercase; text-decoration:none; font-size:18px; }
+  .logo em { font-family:var(--body); font-style:normal; color:var(--dim); font-size:13px; text-transform:none; letter-spacing:0; }
+  .bar nav { display:flex; gap:14px; align-items:center; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+  .bar nav a { text-decoration:none; }
+  #lang { font:inherit; color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:pointer; letter-spacing:.1em; }
+  #lang:hover { border-color:var(--red); }
+  .layout { display:grid; grid-template-columns:240px minmax(0,1fr); gap:clamp(20px,4vw,56px); max-width:1180px; margin:0 auto; padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px); }
+  .layout:has(> main:only-child) { grid-template-columns:minmax(0,1fr); }
+  main { min-width:0; max-width:820px; }
+  .toc { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 110px); overflow:auto; font-size:14px; }
+  .toc-title { font:12px var(--mono); color:var(--dim); text-transform:uppercase; letter-spacing:.12em; margin:0 0 10px; }
+  .toc ol { margin:0; padding-left:18px; color:var(--faint); } .toc li { margin:6px 0; } .toc a { text-decoration:none; color:var(--dim); } .toc a:hover { color:var(--ink); }
+  @media (max-width: 880px) { .layout { grid-template-columns:1fr; } .toc { position:static; max-height:none; border:1px solid var(--line); border-radius:10px; padding:14px 16px; } }
+  .kicker { font:12px var(--mono); color:var(--red); text-transform:uppercase; letter-spacing:.14em; margin:0 0 8px; }
+  h1, h2, h3 { font-family:var(--display); font-weight:400; letter-spacing:.02em; line-height:1.1; }
+  .class-title { font-size:clamp(36px,6vw,64px); text-transform:uppercase; margin:0 0 18px; }
+  h2 { font-size:clamp(26px,3.5vw,36px); margin:0 0 14px; } h2 a { text-decoration:none; }
+  h3 { font-size:22px; margin:28px 0 10px; } h4 { font-family:var(--mono); font-weight:500; font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); }
+  .class-head { padding-bottom:28px; border-bottom:1px solid var(--line); margin-bottom:36px; }
+  .class-head h2 { font-size:24px; margin-top:30px; }
+  .lang-note { color:var(--dim); font-size:14px; }
+  .class-head ol { list-style:none; padding-left:0; } /* hub lists already number their notes ("01 …") */
+  .note { padding:8px 0 36px; border-bottom:1px solid var(--line); margin-bottom:36px; scroll-margin-top:80px; }
+  .to-top { text-align:right; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; } .to-top a { color:var(--dim); text-decoration:none; }
+  strong { font-weight:500; color:#fff; }
+  code { font:13px var(--mono); background:var(--panel); border:1px solid var(--line); padding:1px 6px; border-radius:4px; }
+  pre { background:#0d0d0d; border:1px solid var(--line); border-left:3px solid var(--red); border-radius:8px; padding:14px 16px; overflow:auto; }
+  pre code { border:0; padding:0; background:none; font-size:13px; line-height:1.55; }
+  .tbl { overflow-x:auto; margin:14px 0; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { font:12px var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--dim); background:var(--panel); }
+  tr:last-child td { border-bottom:0; }
+  blockquote { margin:14px 0; padding:2px 16px; border-left:3px solid var(--faint); color:var(--dim); }
+  .callout { margin:16px 0; padding:12px 16px; border:1px solid var(--line); border-left:3px solid var(--dim); border-radius:8px; background:var(--panel); }
+  .callout > :last-child { margin-bottom:0; } .callout p:first-child { margin-top:0; }
+  .callout-title { font-weight:500; margin:0 0 6px; }
+  .callout.tip { border-left-color:var(--red); } .callout.warning { border-left-color:#e0a630; } .callout.success { border-left-color:#3fb36b; } .callout.info, .callout.note { border-left-color:#5b8def; }
+  details.callout { border-left-color:#5b8def; padding:0; }
+  details.callout summary { cursor:pointer; padding:12px 16px; font-weight:400; list-style:none; }
+  details.callout summary::before { content:'?'; display:inline-grid; place-items:center; width:20px; height:20px; margin-right:10px; border-radius:50%; border:1px solid var(--line); font:12px var(--mono); color:var(--dim); }
+  details.callout[open] summary::before { content:'✓'; color:#3fb36b; border-color:#3fb36b; }
+  details.callout > :not(summary) { padding:0 16px; } details.callout[open] { padding-bottom:6px; }
+  .cards { display:grid; gap:18px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:22px 24px; background:var(--panel); }
+  .card h2 { margin:4px 0 8px; } .card p { color:var(--dim); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:0; }
+  .btn { display:inline-block; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; text-decoration:none; border:1px solid var(--ink); border-radius:999px; padding:10px 18px; color:var(--ink); }
+  .btn:hover { background:var(--ink); color:var(--bg); }
+  footer { max-width:1180px; margin:0 auto; padding:24px clamp(16px,4vw,40px) 40px; color:var(--faint); font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar" id="top">
+  <a class="logo" id="home" href="../english/Main.html#work">Macalintal <em>— portfolio</em></a>
+  <nav><a href="index.html" data-en="College" data-es="Clases">Clases</a><button id="lang" type="button" aria-label="Change language">EN</button></nav>
+</header>
+<div class="layout"><nav class="toc" aria-label="Notes"><p class="toc-title" data-en="Notes" data-es="Apuntes">Apuntes</p><ol>
+<li><a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - ediciones, roles y Core</a></li>
+<li><a href="#02-active-directory-componentes">02 Active Directory - componentes</a></li>
+<li><a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a></li>
+<li><a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a></li>
+<li><a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></li>
+<li><a href="#06-dhcp">06 DHCP</a></li>
+<li><a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a></li>
+<li><a href="#chuleta-de-comandos-windows-server">Chuleta de comandos Windows Server</a></li>
+</ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
+<h1 class="class-title">🖥️ Administración de sistemas operativos (ASIR 2026-2027)</h1>
+<p><strong>De qué va:</strong> montar y gestionar Windows Server: ediciones y roles, Active Directory (dominio, usuarios, grupos, equipos), PowerShell y DHCP.</p>
+<h2>📚 Temas</h2>
+<ol>
+<li><a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - ediciones, roles y Core</a> — Tema 1</li>
+<li><a href="#02-active-directory-componentes">02 Active Directory - componentes</a> — Tema 2: DC, bosque, dominio, OU, particiones</li>
+<li><a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a> — Tema 2: los 5 roles, SID/RID, papelera</li>
+<li><a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a> — Tema 3: consolas, ámbitos de grupo, IGDLA, canal seguro</li>
+<li><a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a> — Tema 3 + tu práctica del CSV</li>
+<li><a href="#06-dhcp">06 DHCP</a> — Tema 4: DORA, ámbito, reservas, filtros</li>
+</ol>
+<ul>
+<li><a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a> — tus 5 VMs y cómo las uniste al dominio</li>
+<li><a href="#chuleta-de-comandos-windows-server">Chuleta de comandos Windows Server</a> — todos los comandos en una página</li>
+</ul>
+<h2>📝 Tus entregas</h2>
+<ul>
+<li><strong>Automatización de usuarios con PowerShell</strong> ✅ completa (script, capturas, verificación, reflexión sobre IA) → <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></li>
+<li><strong>Esquema del laboratorio</strong> ✅ → <a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a></li>
+</ul>
+<h2>✅ Antes del examen</h2>
+<ul>
+<li>☐ Sé la tabla de ediciones y la diferencia rol / característica</li>
+<li>☐ Sé los componentes físicos y lógicos de AD y las 4 particiones</li>
+<li>☐ Sé los 5 roles FSMO (cuáles son de bosque y cuáles de dominio)</li>
+<li>☐ Sé los ámbitos de grupo y la estrategia IGDLA</li>
+<li>☐ Sé crear un usuario, grupo, equipo y OU con PowerShell y escribir un DN</li>
+<li>☐ Sé DORA, ámbito, exclusión, reserva y filtro de DHCP</li>
+</ul>
+
+<p class="lang-note" data-en="Notes are in Spanish, the language of the course. Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p></header>
+<section class="note" id="01-windows-server-ediciones-roles-y-core"><h2><a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - ediciones, roles y Core</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Eliges la <strong>edición</strong> según el tamaño de la empresa, y le añades <strong>roles</strong> (servicios para la red) y <strong>características</strong> (herramientas para el propio servidor).</p>
+</aside>
+<h3>Ediciones (Windows Server 2012, Tema 1)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Edición</th>
+<th>Para quién</th>
+<th>Lo importante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard</strong></td>
+<td>pymes</td>
+<td>todos los roles; hasta 4 TB de RAM</td>
+</tr>
+<tr>
+<td><strong>Datacenter</strong></td>
+<td>grandes empresas</td>
+<td>todos los roles + <strong>máquinas virtuales ilimitadas</strong></td>
+</tr>
+<tr>
+<td><strong>Foundation</strong></td>
+<td>&lt; 15 usuarios</td>
+<td>solo DHCP, DNS y ficheros; <strong>no</strong> se une a dominio</td>
+</tr>
+<tr>
+<td><strong>Essentials</strong></td>
+<td>≤ 25 usuarios / 50 equipos</td>
+<td>AD con un solo DC; hasta 64 GB RAM</td>
+</tr>
+<tr>
+<td><strong>Storage Server</strong></td>
+<td>cabinas de discos (SAN)</td>
+<td>Workgroup (sin dominio) o Standard (con dominio)</td>
+</tr>
+<tr>
+<td><strong>MultiPoint</strong></td>
+<td>academias, colegios</td>
+<td>un equipo y el resto son sesiones (12 Standard / 22 Premium)</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout info"><p class="callout-title">ℹ️ Ojo</p><p>En la práctica la gran diferencia Standard vs Datacenter es la <strong>virtualización</strong>: Standard da derecho a 2 VMs, Datacenter a ilimitadas. Tu lab usa <strong>Windows Server 2019</strong>; Foundation y MultiPoint ya no existen en versiones nuevas.</p>
+</aside>
+<h3>Rol vs característica</h3>
+<ul>
+<li><strong>Rol</strong> — servicio que el servidor da <strong>a la red</strong> (antes &quot;servicios&quot;).</li>
+<li><strong>Característica</strong> — herramienta extra <strong>para el propio servidor</strong>, no para los usuarios. Algunas se instalan solas con un rol.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Roles principales</th>
+<th>Qué hacen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AD DS</strong></td>
+<td>directorio activo: autentica usuarios y equipos del dominio</td>
+</tr>
+<tr>
+<td><strong>AD CS</strong></td>
+<td>entidad de certificación (certificados digitales)</td>
+</tr>
+<tr>
+<td><strong>AD FS</strong></td>
+<td>identidades federadas: dos empresas comparten acceso seguro (extranet)</td>
+</tr>
+<tr>
+<td><strong>AD RMS</strong></td>
+<td>protege documentos contra usos no autorizados</td>
+</tr>
+<tr>
+<td>Servidor de aplicaciones</td>
+<td>aloja apps (puertos TCP compartidos, transacciones distribuidas)</td>
+</tr>
+<tr>
+<td><strong>DHCP</strong></td>
+<td>reparte configuración de red → <a href="#06-dhcp">06 DHCP</a></td>
+</tr>
+<tr>
+<td><strong>DNS</strong></td>
+<td>nombres ↔ IPs</td>
+</tr>
+<tr>
+<td>Impresión</td>
+<td>impresoras en red y grupos de impresión</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Características típicas</strong>: copias de seguridad · clúster (alta disponibilidad) · balanceo de carga · interfaz gráfica.</p>
+<h3>Server Core</h3>
+<ul>
+<li>Instalación <strong>sin interfaz gráfica</strong> (desde 2008): se maneja con comandos/PowerShell (<code>sconfig</code>).</li>
+<li>Menos actualizaciones, menos RAM y disco, menos superficie de ataque.</li>
+<li>En <strong>2012</strong> la interfaz se puede añadir después como característica (<code>Server-Gui-Shell</code>). Desde <strong>2016</strong> ya no: Core o escritorio se elige al instalar.</li>
+</ul>
+<h3>Consolas</h3>
+<p><strong>Server Manager</strong> (añadir/quitar roles, gestionar servidores en remoto, nombre, dominio, red) · Usuarios y equipos de AD · DNS · DHCP → todas en <strong>Herramientas</strong>.</p>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>Rol vs característica</summary><p>El rol da un servicio a la red; la característica añade herramientas al propio servidor.</p>
+</details>
+<details class="callout question"><summary>¿Qué edición para una empresa con muchas VMs?</summary><p>Datacenter (VMs ilimitadas).</p>
+</details>
+<details class="callout question"><summary>Dos ventajas de Server Core</summary><p>Menos recursos y menos actualizaciones (y menos superficie de ataque).</p>
+</details>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#02-active-directory-componentes">02 Active Directory - componentes</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="02-active-directory-componentes"><h2><a href="#02-active-directory-componentes">02 Active Directory - componentes</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>AD es la <strong>base de datos de cuentas</strong> de la empresa (usuarios, equipos, grupos). Con una cuenta del dominio entras en cualquier PC del dominio y se configura todo a la vez.</p>
+</aside>
+<h3>Componentes físicos</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Controlador de dominio (DC)</strong></td>
+<td>servidor con el rol AD DS promovido; valida usuarios y equipos. Mínimo 1 por dominio, mejor <strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>Base de datos <code>ntds.dit</code></strong></td>
+<td>guarda todos los objetos; cada DC tiene una copia y se replican</td>
+</tr>
+<tr>
+<td><strong>SYSVOL</strong></td>
+<td>carpeta compartida con las directivas de grupo (GPO)</td>
+</tr>
+<tr>
+<td><strong>Catálogo global (GC)</strong></td>
+<td>DC especial con una copia parcial de <strong>todo el bosque</strong> → búsquedas rápidas y login fuera del dominio. Replica mucho: no abusar</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Componentes lógicos (de grande a pequeño)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bosque</strong></td>
+<td>el contenedor más grande; el primer dominio le da nombre (tu lab: <code>Formacion.local</code>)</td>
+</tr>
+<tr>
+<td><strong>Árbol</strong></td>
+<td>dominios que comparten nombre DNS seguido (padre + subdominios)</td>
+</tr>
+<tr>
+<td><strong>Dominio</strong></td>
+<td>límite administrativo: cuentas de usuario, de equipo y grupos</td>
+</tr>
+<tr>
+<td><strong>OU (Unidad Organizativa)</strong></td>
+<td>carpeta para ordenar objetos, <strong>delegar</strong> tareas y aplicar <strong>GPO</strong>; se pueden anidar</td>
+</tr>
+<tr>
+<td><strong>Sitio</strong></td>
+<td>parte física del dominio para controlar la <strong>replicación</strong> entre sedes (ahorra ancho de banda)</td>
+</tr>
+<tr>
+<td><strong>Esquema</strong></td>
+<td>la &quot;plantilla&quot;: qué objetos existen y qué atributos tienen (ej. Exchange añade atributos)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Las 4 particiones de la base de datos</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Partición</th>
+<th>Qué guarda</th>
+<th>Ámbito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Esquema</strong></td>
+<td>clases y atributos posibles</td>
+<td>todo el bosque</td>
+</tr>
+<tr>
+<td><strong>Configuración</strong></td>
+<td>mapa del AD: dominios, árboles, sitios</td>
+<td>todo el bosque</td>
+</tr>
+<tr>
+<td><strong>Dominio</strong></td>
+<td>los objetos creados en ese dominio</td>
+<td>solo su dominio</td>
+</tr>
+<tr>
+<td><strong>DNS</strong></td>
+<td>zonas y registros DNS</td>
+<td>según la zona</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Contenedores que vienen por defecto</h3>
+<ul>
+<li><strong>Domain Controllers</strong> — la única <strong>OU</strong> al crear el dominio (cuentas de los DC).</li>
+<li><strong>Builtin</strong> — grupos predeterminados (Administradores, Operadores…).</li>
+<li><strong>Users</strong> — usuarios y grupos por defecto, incluido el Administrador.</li>
+<li><strong>Computers</strong> — equipos unidos al dominio. <strong>No es una OU</strong> → no admite GPO.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Cómo se llama el fichero de la base de datos de AD?</summary><p><code>ntds.dit</code>.</p>
+</details>
+<details class="callout question"><summary>¿Para qué sirve una OU?</summary><p>Para ordenar objetos, delegar tareas y aplicar directivas de grupo (GPO).</p>
+</details>
+<details class="callout question"><summary>¿Qué particiones son iguales en todo el bosque?</summary><p>Esquema y Configuración.</p>
+</details>
+<details class="callout question"><summary>¿Por qué no puedes aplicar una GPO a &quot;Computers&quot;?</summary><p>Porque es un contenedor, no una OU: hay que mover los equipos a una OU.</p>
+</details>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="03-roles-fsmo-sid-y-papelera-de-ad"><h2><a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Hay 5 tareas que solo puede hacer <strong>un DC a la vez</strong> (roles FSMO). Dos son del <strong>bosque</strong> y tres de <strong>cada dominio</strong>.</p>
+</aside>
+<h3>Los 5 roles FSMO</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Dónde</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Maestro de esquema</strong></td>
+<td>1 por <strong>bosque</strong></td>
+<td>el único que puede <strong>escribir</strong> el esquema</td>
+</tr>
+<tr>
+<td><strong>Maestro de nomenclatura de dominios</strong></td>
+<td>1 por <strong>bosque</strong></td>
+<td>añadir o quitar dominios del bosque</td>
+</tr>
+<tr>
+<td><strong>Maestro RID</strong></td>
+<td>1 por <strong>dominio</strong></td>
+<td>reparte bloques de <strong>500 RID</strong> a cada DC para crear SIDs únicos</td>
+</tr>
+<tr>
+<td><strong>Maestro de infraestructura</strong></td>
+<td>1 por <strong>dominio</strong></td>
+<td>vigila objetos de otros dominios que están en tus grupos/ACL</td>
+</tr>
+<tr>
+<td><strong>Emulador de PDC</strong></td>
+<td>1 por <strong>dominio</strong></td>
+<td><strong>hora</strong> del dominio, cambios de contraseña al momento, compatibilidad</td>
+</tr>
+</tbody>
+</table></div>
+<p>Truco: <strong>E</strong>s<strong>N</strong>ombre (bosque) + <strong>RIP</strong> (dominio: <strong>R</strong>ID, <strong>I</strong>nfraestructura, <strong>P</strong>DC).</p>
+<ul>
+<li>El primer DC tiene <strong>los 5</strong>. Al añadir DCs se pueden repartir los 3 de dominio.</li>
+<li>Ver quién tiene cada rol: <code>netdom query fsmo</code> (en tu lab, todos en <code>AD1.Formacion.local</code>).</li>
+<li><strong>Hora</strong>: clientes → su DC → PDC → servidor NTP de Internet. Si hay <strong>más de 5 minutos</strong> de diferencia, <strong>no deja iniciar sesión</strong> (Kerberos).</li>
+</ul>
+<h3>SID y RID</h3>
+<ul>
+<li><strong>SID</strong> — identificador único de un objeto con permisos. Ej.: <code>S-1-5-21-448539723-413027322-839522115-</code><strong><code>1003</code></strong></li>
+<li>La última parte (<strong>1003</strong>) es el <strong>RID</strong>; el resto es el SID del dominio. Por eso el maestro RID reparte RIDs.</li>
+<li><strong>Con SID</strong> (se les dan permisos): usuarios, equipos, grupos de <strong>seguridad</strong>.</li>
+<li><strong>Sin SID</strong> (no admiten permisos): grupos de <strong>distribución</strong>.</li>
+</ul>
+<aside class="callout info"><p class="callout-title">ℹ️ Ojo con el apunte</p><p>El tema dice &quot;500 identificadores relativos (SID)&quot;: lo que se reparte son <strong>RID</strong> (la última parte del SID).</p>
+</aside>
+<h3>Papelera de reciclaje de AD</h3>
+<ul>
+<li>Viene <strong>desactivada</strong>; se activa en el <strong>Centro de Administración de AD</strong>.</li>
+<li>Una vez activada, <strong>no se puede desactivar</strong>.</li>
+<li>Lo borrado va a <strong>Deleted Objects</strong> y se puede restaurar.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Qué roles FSMO hay una vez por bosque?</summary><p>Maestro de esquema y maestro de nomenclatura de dominios.</p>
+</details>
+<details class="callout question"><summary>¿Qué rol se encarga de la hora?</summary><p>El emulador de PDC.</p>
+</details>
+<details class="callout question"><summary>¿Por qué un usuario no puede iniciar sesión si el reloj va 10 min adelantado?</summary><p>Porque AD permite como máximo 5 minutos de desfase.</p>
+</details>
+<details class="callout question"><summary>¿Un grupo de distribución tiene SID?</summary><p>No, por eso no se le pueden dar permisos.</p>
+</details>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="04-usuarios-grupos-y-equipos-en-ad"><h2><a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Usuarios a <strong>grupos</strong>, permisos a los <strong>grupos</strong> (nunca a usuarios sueltos), equipos a <strong>OUs</strong>.</p>
+</aside>
+<h3>Consolas (Herramientas)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Consola</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Usuarios y equipos de AD</strong></td>
+<td>crear/borrar/desactivar usuarios, grupos, equipos; delegar</td>
+</tr>
+<tr>
+<td><strong>Centro de Administración de AD</strong></td>
+<td>lo mismo + <strong>papelera</strong> + contraseñas específicas (<strong>PSO</strong>); varios dominios</td>
+</tr>
+<tr>
+<td><strong>Sitios y servicios</strong></td>
+<td>replicación entre sedes</td>
+</tr>
+<tr>
+<td><strong>Dominios y confianzas</strong></td>
+<td>relaciones de confianza y nivel funcional</td>
+</tr>
+<tr>
+<td><strong>Esquema</strong></td>
+<td>editar el esquema</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cuentas de usuario</h3>
+<ul>
+<li>Nombre de inicio de sesión <strong>único</strong> en el bosque: <code>alumno1@Formacion.local</code>.</li>
+<li>Contraseña: temporal + <strong>cambiar en el primer inicio</strong>; o que no caduque (cuentas de servicio, backup).</li>
+<li><strong>Perfil móvil</strong> — el escritorio y documentos te siguen a cualquier PC: <code>\\Servidor\PerfilUsuario\%username%</code>. Genera mucho tráfico: no abusar.</li>
+<li><strong>Miembro de</strong> — los grupos del usuario.</li>
+</ul>
+<h3>Grupos</h3>
+<p><strong>Nombre recomendado</strong>: ámbito + departamento/recurso + permiso → <code>G_Contabilidad_w</code> (global, contabilidad, escritura).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Seguridad</strong></td>
+<td>tiene SID → se le dan <strong>permisos</strong> (y sirve para correo). El de por defecto</td>
+</tr>
+<tr>
+<td><strong>Distribución</strong></td>
+<td>sin SID → solo <strong>listas de correo</strong> (Exchange)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Ámbito</th>
+<th>Quién puede estar dentro</th>
+<th>Dónde da permisos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local</strong></td>
+<td>cualquiera</td>
+<td>solo esa máquina (no existe en un DC)</td>
+</tr>
+<tr>
+<td><strong>Dominio local (DL)</strong></td>
+<td>usuarios, equipos, grupos globales y universales del bosque</td>
+<td>recursos <strong>de su dominio</strong></td>
+</tr>
+<tr>
+<td><strong>Global (G)</strong></td>
+<td>usuarios, equipos y globales <strong>de su dominio</strong></td>
+<td>cualquier recurso del bosque</td>
+</tr>
+<tr>
+<td><strong>Universal (U)</strong></td>
+<td>usuarios, equipos, globales y universales de cualquier dominio</td>
+<td>todo el bosque (se replica en el GC: no abusar)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Estrategia IGDLA</strong> (Microsoft): <strong>I</strong>dentidades → grupo <strong>G</strong>lobal → grupo de <strong>D</strong>ominio <strong>L</strong>ocal → <strong>A</strong>CL (permisos).</p>
+<p><strong>Grupos con privilegios</strong>: Domain Admins (todo el dominio) · Server Operators (servidores, no el dominio) · Account Operators (cuentas) · Backup Operators (copias) · Print Operators (impresoras).</p>
+<h3>Cuentas de equipo</h3>
+<ul>
+<li>Se crean al <strong>unir el PC al dominio</strong> (van a <strong>Computers</strong>, salvo los DC).</li>
+<li>Un usuario normal puede unir hasta <strong>10 equipos</strong> si se le delega.</li>
+<li><strong>Canal seguro</strong> — la &quot;contraseña&quot; entre el equipo y el DC. Se rompe al restaurar una imagen/snapshot (o tras mucho tiempo apagado).</li>
+<li>Arreglarlo:</li>
+</ul>
+<pre><code class="language-powershell">Test-ComputerSecureChannel        # True = bien, False = roto
+Reset-ComputerMachinePassword     # repara (PowerShell como administrador)
+</code></pre>
+<p>o sacar el equipo a WORKGROUP y volver a unirlo, o &quot;Restablecer cuenta&quot; en la consola.</p>
+<h3>Delegación</h3>
+<ul>
+<li>Clic derecho en la OU → <strong>Delegar control</strong> → eliges un <strong>grupo</strong> (no usuarios sueltos) y las tareas.</li>
+<li>Permisos: <strong>Denegar gana</strong> a Permitir; lo <strong>explícito</strong> gana a lo heredado.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Qué significa IGDLA?</summary><p>Identidades → grupo Global → grupo de Dominio Local → ACL con los permisos.</p>
+</details>
+<details class="callout question"><summary>¿Qué ámbito se replica en el catálogo global?</summary><p>Universal.</p>
+</details>
+<details class="callout question"><summary>Un PC dice que la relación de confianza con el dominio falló. ¿Qué haces?</summary><p><code>Test-ComputerSecureChannel</code>; si da False, <code>Reset-ComputerMachinePassword</code> (o salir y volver a unirlo al dominio).</p>
+</details>
+<details class="callout question"><summary>Grupo de seguridad vs distribución</summary><p>Seguridad tiene SID y admite permisos; distribución solo sirve para correo.</p>
+</details>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="05-active-directory-con-powershell"><h2><a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Todo lo que haces con clics en AD se hace con <strong>un comando</strong>, y con un <strong>CSV + bucle</strong> creas 200 usuarios en segundos.</p>
+</aside>
+<h3>Los comandos (verbo-AD-cosa)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>Crear</th>
+<th>Cambiar</th>
+<th>Borrar</th>
+<th>Ver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usuario</td>
+<td><code>New-ADUser</code></td>
+<td><code>Set-ADUser</code></td>
+<td><code>Remove-ADUser</code></td>
+<td><code>Get-ADUser</code></td>
+</tr>
+<tr>
+<td>Grupo</td>
+<td><code>New-ADGroup</code></td>
+<td><code>Set-ADGroup</code></td>
+<td><code>Remove-ADGroup</code></td>
+<td><code>Get-ADGroup</code></td>
+</tr>
+<tr>
+<td>Equipo</td>
+<td><code>New-ADComputer</code></td>
+<td><code>Set-ADComputer</code></td>
+<td><code>Remove-ADComputer</code></td>
+<td><code>Get-ADComputer</code></td>
+</tr>
+<tr>
+<td>OU</td>
+<td><code>New-ADOrganizationalUnit</code></td>
+<td><code>Set-ADOrganizationalUnit</code></td>
+<td><code>Remove-ADOrganizationalUnit</code></td>
+<td><code>Get-ADOrganizationalUnit</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Opciones típicas: <code>-Name -GivenName -Surname -SamAccountName -Path -Enabled</code> (usuario) · <code>-GroupScope -GroupCategory -ManagedBy</code> (grupo).</p>
+<h3>DN (Distinguished Name) — la &quot;ruta&quot; en AD</h3>
+<ul>
+<li>OU: <code>OU=Form,DC=Formacion,DC=local</code></li>
+<li>Contenedor: <code>CN=Perfiles,DC=Formacion,DC=local</code></li>
+<li>Usuario: <code>CN=Pepe,OU=Form,DC=Formacion,DC=local</code></li>
+<li>Se lee de dentro a fuera. <strong>OU</strong> = unidad organizativa, <strong>CN</strong> = objeto/contenedor, <strong>DC</strong> = partes del dominio.</li>
+</ul>
+<h3>Tu práctica: crear usuarios desde un CSV</h3>
+<ol>
+<li>Excel con <code>Nombre, Apellido, Usuario, Departamento, Puesto</code> → <strong>Guardar como CSV</strong>.</li>
+<li>Script <code>crear_usuarios.ps1</code> (resumido; el completo está en tu PDF):</li>
+</ol>
+<pre><code class="language-powershell">Import-Module ActiveDirectory
+$dominio = Get-ADDomain                                   # nombre y DN del dominio
+$ouRuta  = &quot;OU=Usuarios_Script,$($dominio.DistinguishedName)&quot;
+if (-not (Get-ADOrganizationalUnit -Filter &quot;Name -eq 'Usuarios_Script'&quot;)) {
+    New-ADOrganizationalUnit -Name Usuarios_Script -Path $dominio.DistinguishedName   # crea la OU si no existe
+}
+$sep = &quot;,&quot;; if ((Get-Content usuarios.csv -First 1) -like &quot;*;*&quot;) { $sep = &quot;;&quot; }    # Excel en español usa ;
+$usuarios = Import-Csv usuarios.csv -Delimiter $sep       # un objeto por línea
+$password = Read-Host &quot;Contraseña inicial&quot; -AsSecureString   # no se guarda en ningún fichero
+foreach ($u in $usuarios) {
+    try {
+        New-ADUser -Name &quot;$($u.Nombre) $($u.Apellido)&quot; -GivenName $u.Nombre -Surname $u.Apellido `
+          -SamAccountName $u.Usuario -UserPrincipalName &quot;$($u.Usuario)@$($dominio.DNSRoot)&quot; `
+          -Department $u.Departamento -Title $u.Puesto -Path $ouRuta `
+          -AccountPassword $password -ChangePasswordAtLogon $true -Enabled $true -ErrorAction Stop
+        Write-Host &quot;OK: $($u.Usuario)&quot; -ForegroundColor Green
+    } catch { Write-Host &quot;ERROR: $($u.Usuario) -&gt; $($_.Exception.Message)&quot; -ForegroundColor Red }   # sigue con el siguiente
+}
+</code></pre>
+<ol start="3">
+<li>Comprobar en <strong>Usuarios y equipos de AD</strong> → OU <code>Usuarios_Script</code> (10 usuarios, puesto y departamento bien).</li>
+</ol>
+<h3>Problemas que tuviste (y la solución)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VM sin Guest Additions: no se puede pegar ni compartir carpetas</td>
+<td>meter CSV y script en una <strong>ISO</strong> y montarla (unidad D:)</td>
+</tr>
+<tr>
+<td>Excel en español exporta con <code>;</code></td>
+<td>el script detecta el separador</td>
+</tr>
+<tr>
+<td>No poner contraseñas en el script</td>
+<td><code>Read-Host -AsSecureString</code></td>
+</tr>
+<tr>
+<td>Un usuario falla</td>
+<td><code>try/catch</code> + <code>-ErrorAction Stop</code>: avisa en rojo y sigue</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>Escribe el DN del usuario Ana en la OU Ventas de Formacion.local</summary><p><code>CN=Ana,OU=Ventas,DC=Formacion,DC=local</code></p>
+</details>
+<details class="callout question"><summary>¿Por qué <code>-ErrorAction Stop</code> dentro del <code>try</code>?</summary><p>Para que el error salte al <code>catch</code> (si no, PowerShell solo avisa y sigue sin entrar en el catch).</p>
+</details>
+<details class="callout question"><summary>¿Qué cmdlet lee el CSV?</summary><p><code>Import-Csv</code>.</p>
+</details>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · <a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a> · Siguiente: <a href="#06-dhcp">06 DHCP</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="06-dhcp"><h2><a href="#06-dhcp">06 DHCP</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>DHCP <strong>reparte la IP</strong> (y máscara, puerta de enlace, DNS) a los equipos sin que la pongas a mano.</p>
+</aside>
+<ul>
+<li><strong>Ventajas</strong>: automático · sin IPs duplicadas · ideal para portátiles que se mueven · ves quién tiene cada IP.</li>
+<li><strong>IP dinámica</strong> para clientes; <strong>IP fija</strong> para servidores, routers, switches y puntos de acceso.</li>
+</ul>
+<h3>Montarlo en Windows Server</h3>
+<ol>
+<li>Instalar el rol <strong>Servidor DHCP</strong>.</li>
+<li><strong>Autorizar</strong> el servidor en AD (si no, no reparte).</li>
+<li>Consola DHCP → crear el <strong>ámbito</strong> (+ exclusiones, reservas, filtros).</li>
+<li>En el cliente: &quot;Obtener una dirección IP automáticamente&quot;.</li>
+</ol>
+<h3>DORA: los 4 mensajes</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Mensaje</th>
+<th>Quién → quién</th>
+<th>Qué dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>D</strong>ISCOVER</td>
+<td>cliente → <strong>broadcast</strong></td>
+<td>&quot;¿hay algún servidor DHCP?&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>O</strong>FFER</td>
+<td>servidor → cliente</td>
+<td>&quot;te ofrezco esta IP&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>R</strong>EQUEST</td>
+<td>cliente → servidor</td>
+<td>&quot;acepto&quot; (si hay varias ofertas, coge la <strong>primera</strong>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A</strong>CK</td>
+<td>servidor → cliente</td>
+<td>&quot;confirmado, ya es tuya&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Si no se puede: <strong>NACK</strong> (negativa).</li>
+</ul>
+<h3>Concesión (lease)</h3>
+<ul>
+<li>Por defecto <strong>8 días</strong> en Windows Server.</li>
+<li>Renueva al <strong>50 %</strong> (REQUEST + ACK). Si falla, lo intenta otra vez más tarde.</li>
+<li>Si caduca sin renovar → se queda sin IP y vuelve a empezar (DORA).</li>
+</ul>
+<aside class="callout info"><p class="callout-title">ℹ️ Ojo</p><p>El tema dice que el segundo intento es al <strong>75 %</strong>. Según el estándar (RFC 2131) y Windows es al <strong>87,5 %</strong>. En el examen usa lo que diga tu profe.</p>
+</aside>
+<h3>Configuración</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ámbito (scope)</strong></td>
+<td>rango de IPs a repartir: nombre, IP inicial y final, duración</td>
+</tr>
+<tr>
+<td><strong>Exclusiones</strong></td>
+<td>IPs del ámbito que <strong>no</strong> se dan (las de servidores, impresoras…)</td>
+</tr>
+<tr>
+<td><strong>Retraso</strong></td>
+<td>tiempo antes de mandar el OFFER</td>
+</tr>
+<tr>
+<td><strong>Reserva</strong></td>
+<td>un equipo (por su <strong>MAC</strong>) recibe <strong>siempre la misma IP</strong> (impresoras, teléfonos IP)</td>
+</tr>
+<tr>
+<td><strong>Filtros</strong></td>
+<td>permitir / denegar por MAC → solo los equipos autorizados reciben IP</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Base de datos</h3>
+<ul>
+<li><code>C:\Windows\System32\dhcp\dhcp.mdb</code>.</li>
+<li>Copia automática <strong>cada hora</strong> en la carpeta <code>backup</code> (también manual). Guarda ámbitos, reservas, concesiones, opciones y filtros → se recupera con <strong>Restaurar</strong>.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>Los 4 mensajes de DHCP en orden</summary><p>Discover, Offer, Request, Ack (DORA).</p>
+</details>
+<details class="callout question"><summary>Reserva vs exclusión</summary><p>Reserva: siempre la misma IP para una MAC. Exclusión: IPs del ámbito que no se reparten.</p>
+</details>
+<details class="callout question"><summary>¿Qué pasa si no autorizas el servidor DHCP en AD?</summary><p>No reparte direcciones.</p>
+</details>
+<details class="callout question"><summary>¿Cuánto dura la concesión por defecto y cuándo intenta renovar?</summary><p>8 días; renueva al 50 %.</p>
+</details>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Va con <a href="ciberseguridad.html#04-ataques-de-red">04 Ataques de red</a> (DHCP spoofing, Ciberseguridad)</p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="mi-laboratorio-formacion-local"><h2><a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>5 máquinas virtuales (VirtualBox) en la red <code>192.168.13.0/24</code>: un controlador de dominio, tres servidores y un cliente, todos en el dominio <strong>Formacion.local</strong>.</p>
+</aside>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>Sistema</th>
+<th>IP</th>
+<th>Qué hace</th>
+<th>Cómo se unió</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AD1</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.10</td>
+<td><strong>DC</strong>: rol AD DS, bosque <code>Formacion.local</code> (NetBIOS <code>FORMACION</code>), DNS</td>
+<td>es el dominio</td>
+</tr>
+<tr>
+<td><strong>Server1</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.11</td>
+<td>servidor miembro</td>
+<td><strong>sin conexión</strong> (<code>djoin</code>)</td>
+</tr>
+<tr>
+<td><strong>Server2</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.12</td>
+<td>servidor secundario</td>
+<td>normal (Propiedades del sistema)</td>
+</tr>
+<tr>
+<td><strong>SVCore</strong></td>
+<td>Windows Server 2019 <strong>sin GUI</strong></td>
+<td>192.168.13.13</td>
+<td>IIS y WINS instalados en remoto</td>
+<td><code>sconfig</code> + <code>netdom join</code></td>
+</tr>
+<tr>
+<td><strong>Cliente</strong></td>
+<td>Windows 10</td>
+<td>192.168.13.15</td>
+<td>puesto de usuario</td>
+<td>normal, con DNS → AD1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Grupo-Formacion</strong>: grupo de servidores en Server Manager (AD1 + SVCore) para gestionarlos desde un sitio.</p>
+<h3>Comandos que usaste</h3>
+<pre><code class="language-powershell">## Unión sin conexión (Offline Domain Join)
+djoin /provision /domain Formacion.local /machine Server1 /savefile c:\union.txt          # en AD1: crea la cuenta y el fichero
+djoin /requestODJ /loadfile c:\union.txt /windowspath %systemroot% /localos               # en Server1: aplica el fichero y reinicia
+
+## Server Core
+sconfig                                                    # menú de texto: nombre, red, dominio...
+netdom join SVCore /domain:Formacion.local                 # unirlo al dominio
+Get-WindowsFeature                                         # qué roles/características hay
+Get-Service                                                # servicios
+Install-WindowsFeature WINS                                # instalar un rol/característica
+Install-WindowsFeature Server-Gui-Shell -Source wim:C:\Sources\install.wim:&lt;índice&gt;   # añadir la interfaz gráfica (ver &quot;Ojo&quot;)
+
+## Ver los roles FSMO
+netdom query fsmo
+</code></pre>
+<h3>Lo que no se te puede olvidar</h3>
+<ul>
+<li>El <strong>cliente tiene que usar AD1 como DNS</strong> (192.168.13.10); si no, no encuentra el dominio.</li>
+<li>Para unir sin red al DC: <strong>djoin</strong> (fichero de aprovisionamiento).</li>
+<li>En Core, todo por comandos o desde otro servidor (Server Manager → grupo de servidores).</li>
+</ul>
+<aside class="callout warning"><p class="callout-title">⚠️ Ojo con la interfaz en Core</p><p>Añadir la GUI a un Core (<code>Server-Gui-Shell</code>) es cosa de <strong>Windows Server 2012</strong>. Desde <strong>2016</strong> Microsoft no deja pasar de Core a &quot;con escritorio&quot;: hay que reinstalar. Si en el examen te lo preguntan con 2012, la respuesta es la del tema.</p>
+</aside>
+<details class="callout question"><summary>¿Por qué el cliente no se une al dominio si su DNS es 8.8.8.8?</summary><p>Porque busca el dominio en el DNS: tiene que apuntar al DC (AD1).</p>
+</details>
+<details class="callout question"><summary>¿Para qué sirve djoin?</summary><p>Para unir un equipo al dominio sin conexión con el DC, usando un fichero generado en el DC.</p>
+</details>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="chuleta-de-comandos-windows-server"><h2><a href="#chuleta-de-comandos-windows-server">Chuleta de comandos Windows Server</a></h2><div class="tbl"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sconfig</code></td>
+<td>menú de configuración en Server Core</td>
+</tr>
+<tr>
+<td><code>netdom join EQUIPO /domain:Formacion.local</code></td>
+<td>une un equipo al dominio</td>
+</tr>
+<tr>
+<td><code>netdom query fsmo</code></td>
+<td>quién tiene cada rol FSMO</td>
+</tr>
+<tr>
+<td><code>djoin /provision ...</code> / <code>djoin /requestODJ ...</code></td>
+<td>unir al dominio sin conexión (en el DC / en el equipo)</td>
+</tr>
+<tr>
+<td><code>Get-WindowsFeature</code></td>
+<td>lista roles y características</td>
+</tr>
+<tr>
+<td><code>Install-WindowsFeature NOMBRE</code></td>
+<td>instala un rol o característica</td>
+</tr>
+<tr>
+<td><code>Get-Service</code></td>
+<td>lista servicios</td>
+</tr>
+<tr>
+<td><code>Test-ComputerSecureChannel</code></td>
+<td>¿está bien el canal seguro con el DC?</td>
+</tr>
+<tr>
+<td><code>Reset-ComputerMachinePassword</code></td>
+<td>repara el canal seguro</td>
+</tr>
+<tr>
+<td><code>Import-Module ActiveDirectory</code></td>
+<td>carga los cmdlets de AD</td>
+</tr>
+<tr>
+<td><code>Get-ADDomain</code></td>
+<td>datos del dominio (nombre, DN)</td>
+</tr>
+<tr>
+<td><code>New-/Set-/Remove-/Get-ADUser</code></td>
+<td>usuarios</td>
+</tr>
+<tr>
+<td><code>New-/Set-/Remove-ADGroup</code></td>
+<td>grupos (<code>-GroupScope Global -GroupCategory Security</code>)</td>
+</tr>
+<tr>
+<td><code>New-/Set-/Remove-ADComputer</code></td>
+<td>cuentas de equipo</td>
+</tr>
+<tr>
+<td><code>New-/Set-/Remove-ADOrganizationalUnit</code></td>
+<td>OUs</td>
+</tr>
+<tr>
+<td><code>Import-Csv fichero.csv -Delimiter &quot;;&quot;</code></td>
+<td>lee un CSV (un objeto por línea)</td>
+</tr>
+<tr>
+<td><code>Read-Host -AsSecureString</code></td>
+<td>pide una contraseña sin mostrarla</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Rutas y nombres</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base de datos de AD</td>
+<td><code>ntds.dit</code> (+ carpeta compartida <strong>SYSVOL</strong> con las GPO)</td>
+</tr>
+<tr>
+<td>Base de datos de DHCP</td>
+<td><code>C:\Windows\System32\dhcp\dhcp.mdb</code> (copia cada hora en <code>backup</code>)</td>
+</tr>
+<tr>
+<td>Perfil móvil</td>
+<td><code>\\Servidor\PerfilUsuario\%username%</code></td>
+</tr>
+<tr>
+<td>DN de un usuario</td>
+<td><code>CN=Pepe,OU=Form,DC=Formacion,DC=local</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a></p>
+<p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section></main></div>
+<footer>ASIR · Madrid · <span data-en="notes written for studying, labs from my own Packet Tracer files" data-es="apuntes para estudiar, labs hechos con mis propios archivos de Packet Tracer">apuntes para estudiar</span></footer>
+<script>
+  // Interface text in English or Spanish (?lang=en|es, remembered); the notes themselves stay in Spanish.
+  const q = new URLSearchParams(location.search).get('lang');
+  let lang = q || localStorage.getItem('college-lang') || ((navigator.language || '').startsWith('es') ? 'es' : 'en');
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[lang]; });
+    document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
+    document.getElementById('home').href = lang === 'es' ? '../spanish/Main-es.html#work' : '../english/Main.html#work';
+    document.querySelectorAll('a[href*="-lab/index.html"]').forEach(a => { a.href = a.href.split('?')[0] + '?lang=' + lang; });
+  }
+  document.getElementById('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; localStorage.setItem('college-lang', lang); apply(); });
+  if (q) localStorage.setItem('college-lang', q);
+  apply();
+</script>
+</body>
+</html>
