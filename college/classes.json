@@ -72,5 +72,17 @@
     "drop_sections": ["Archivos originales"],
     "exclude": ["Tareas de Lenguaje de Marcas"],
     "lab": false
+  },
+  {
+    "slug": "base-de-datos",
+    "folder": "Base de datos",
+    "hub": "Base de datos",
+    "title_es": "Base de datos (Oracle)",
+    "title_en": "Databases (Oracle)",
+    "blurb_es": "Oracle: arquitectura, tablespaces, tipos de datos, tablas con restricciones y los tipos de usuarios y contenedores (CDB y PDB).",
+    "blurb_en": "Oracle: architecture, tablespaces, data types, tables with constraints, and user types and containers (CDB and PDB).",
+    "drop_sections": ["Archivos originales"],
+    "exclude": [],
+    "lab": false
   }
 ]
