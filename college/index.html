@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College notes &amp; labs — Matthew Macalintal</title>
+<meta name="description" content="ASIR class notes and interactive Cisco Packet Tracer labs by Matthew Macalintal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23080808'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial Narrow, Arial' font-weight='bold' text-anchor='middle' fill='%23efece6'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#080808; --panel:#101010; --ink:#efece6; --dim:#8f8c86; --faint:#55534f; --line:rgba(239,236,230,.14); --red:#e8442e;
+          --display:'Anton','Arial Narrow',sans-serif; --body:'Archivo','Segoe UI',sans-serif; --mono:'JetBrains Mono',Consolas,monospace; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); font-weight:300; }
+  a { color:var(--ink); text-decoration-color:var(--red); text-underline-offset:3px; }
+  a:hover { color:var(--red); }
+  :focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:12px; background:var(--ink); color:var(--bg); padding:6px 10px; z-index:9; }
+  .bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px;
+         padding:14px clamp(16px,4vw,40px); background:rgba(8,8,8,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .logo { font-family:var(--display); letter-spacing:.04em; text-transform:uppercase; text-decoration:none; font-size:18px; }
+  .logo em { font-family:var(--body); font-style:normal; color:var(--dim); font-size:13px; text-transform:none; letter-spacing:0; }
+  .bar nav { display:flex; gap:14px; align-items:center; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+  .bar nav a { text-decoration:none; }
+  #lang { font:inherit; color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:pointer; letter-spacing:.1em; }
+  #lang:hover { border-color:var(--red); }
+  .layout { display:grid; grid-template-columns:240px minmax(0,1fr); gap:clamp(20px,4vw,56px); max-width:1180px; margin:0 auto; padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px); }
+  .layout:has(> main:only-child) { grid-template-columns:minmax(0,1fr); }
+  main { min-width:0; max-width:820px; }
+  .toc { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 110px); overflow:auto; font-size:14px; }
+  .toc-title { font:12px var(--mono); color:var(--dim); text-transform:uppercase; letter-spacing:.12em; margin:0 0 10px; }
+  .toc ol { margin:0; padding-left:18px; color:var(--faint); } .toc li { margin:6px 0; } .toc a { text-decoration:none; color:var(--dim); } .toc a:hover { color:var(--ink); }
+  @media (max-width: 880px) { .layout { grid-template-columns:1fr; } .toc { position:static; max-height:none; border:1px solid var(--line); border-radius:10px; padding:14px 16px; } }
+  .kicker { font:12px var(--mono); color:var(--red); text-transform:uppercase; letter-spacing:.14em; margin:0 0 8px; }
+  h1, h2, h3 { font-family:var(--display); font-weight:400; letter-spacing:.02em; line-height:1.1; }
+  .class-title { font-size:clamp(36px,6vw,64px); text-transform:uppercase; margin:0 0 18px; }
+  h2 { font-size:clamp(26px,3.5vw,36px); margin:0 0 14px; } h2 a { text-decoration:none; }
+  h3 { font-size:22px; margin:28px 0 10px; } h4 { font-family:var(--mono); font-weight:500; font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); }
+  .class-head { padding-bottom:28px; border-bottom:1px solid var(--line); margin-bottom:36px; }
+  .class-head h2 { font-size:24px; margin-top:30px; }
+  .lang-note { color:var(--dim); font-size:14px; }
+  .class-head ol { list-style:none; padding-left:0; } /* hub lists already number their notes ("01 …") */
+  .note { padding:8px 0 36px; border-bottom:1px solid var(--line); margin-bottom:36px; scroll-margin-top:80px; }
+  .to-top { text-align:right; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; } .to-top a { color:var(--dim); text-decoration:none; }
+  strong { font-weight:500; color:#fff; }
+  code { font:13px var(--mono); background:var(--panel); border:1px solid var(--line); padding:1px 6px; border-radius:4px; }
+  pre { background:#0d0d0d; border:1px solid var(--line); border-left:3px solid var(--red); border-radius:8px; padding:14px 16px; overflow:auto; }
+  pre code { border:0; padding:0; background:none; font-size:13px; line-height:1.55; }
+  .tbl { overflow-x:auto; margin:14px 0; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { font:12px var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--dim); background:var(--panel); }
+  tr:last-child td { border-bottom:0; }
+  blockquote { margin:14px 0; padding:2px 16px; border-left:3px solid var(--faint); color:var(--dim); }
+  .callout { margin:16px 0; padding:12px 16px; border:1px solid var(--line); border-left:3px solid var(--dim); border-radius:8px; background:var(--panel); }
+  .callout > :last-child { margin-bottom:0; } .callout p:first-child { margin-top:0; }
+  .callout-title { font-weight:500; margin:0 0 6px; }
+  .callout.tip { border-left-color:var(--red); } .callout.warning { border-left-color:#e0a630; } .callout.success { border-left-color:#3fb36b; } .callout.info, .callout.note { border-left-color:#5b8def; }
+  details.callout { border-left-color:#5b8def; padding:0; }
+  details.callout summary { cursor:pointer; padding:12px 16px; font-weight:400; list-style:none; }
+  details.callout summary::before { content:'?'; display:inline-grid; place-items:center; width:20px; height:20px; margin-right:10px; border-radius:50%; border:1px solid var(--line); font:12px var(--mono); color:var(--dim); }
+  details.callout[open] summary::before { content:'✓'; color:#3fb36b; border-color:#3fb36b; }
+  details.callout > :not(summary) { padding:0 16px; } details.callout[open] { padding-bottom:6px; }
+  .cards { display:grid; gap:18px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:22px 24px; background:var(--panel); }
+  .card h2 { margin:4px 0 8px; } .card p { color:var(--dim); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:0; }
+  .btn { display:inline-block; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; text-decoration:none; border:1px solid var(--ink); border-radius:999px; padding:10px 18px; color:var(--ink); }
+  .btn:hover { background:var(--ink); color:var(--bg); }
+  footer { max-width:1180px; margin:0 auto; padding:24px clamp(16px,4vw,40px) 40px; color:var(--faint); font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar" id="top">
+  <a class="logo" id="home" href="../english/Main.html#work">Macalintal <em>— portfolio</em></a>
+  <nav><a href="index.html" data-en="College" data-es="Clases">Clases</a><button id="lang" type="button" aria-label="Change language">EN</button></nav>
+</header>
+<div class="layout"><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · 2026-2027" data-es="ASIR · 2026-2027">ASIR · 2026-2027</p><h1 class="class-title" data-en="College notes &amp; labs" data-es="Apuntes y labs de clase">Apuntes y labs de clase</h1><p data-en="My study notes for each class of my ASIR course (network &amp; systems administration), short and to the point, plus my real Cisco Packet Tracer labs running in the browser so you can ping them yourself." data-es="Mis apuntes de cada asignatura de ASIR, cortos y al grano, y mis labs reales de Cisco Packet Tracer funcionando en el navegador para que puedas hacer ping tú mismo.">Mis apuntes de cada asignatura de ASIR.</p></header><div class="cards"><article class="card"><p class="kicker">14 notes · 10 Packet Tracer labs</p><h2 data-en="Cybersecurity" data-es="Ciberseguridad">Ciberseguridad</h2><p data-en="Attacks, malware, cryptography, ASA firewall, IPsec VPN, WiFi with AAA, IoT and port security. With my Packet Tracer labs to try in the browser." data-es="Ataques, malware, criptografía, firewall ASA, VPN IPsec, WiFi con AAA, IoT y seguridad de puertos. Con mis labs de Packet Tracer para probar en el navegador.">Ataques, malware, criptografía, firewall ASA, VPN IPsec, WiFi con AAA, IoT y seguridad de puertos. Con mis labs de Packet Tracer para probar en el navegador.</p><p class="actions"><a class="btn" href="ciberseguridad.html" data-en="Read the notes →" data-es="Leer los apuntes →">Leer los apuntes →</a><a class="btn" href="ciberseguridad-lab/index.html" data-en="Try the labs →" data-es="Probar los labs →">Probar los labs →</a></p></article>
+<article class="card"><p class="kicker">10 notes</p><h2 data-en="Digitalization of productive sectors" data-es="Digitalización aplicada a los sectores productivos">Digitalización aplicada a los sectores productivos</h2><p data-en="IT and OT, Industry 4.0, cloud (IaaS, PaaS, SaaS), Edge and Fog, IoT security, Big Data, GDPR and anonymization." data-es="IT y OT, Industria 4.0, nube (IaaS, PaaS, SaaS), Edge y Fog, seguridad IoT, Big Data, RGPD y anonimización.">IT y OT, Industria 4.0, nube (IaaS, PaaS, SaaS), Edge y Fog, seguridad IoT, Big Data, RGPD y anonimización.</p><p class="actions"><a class="btn" href="digitalizacion.html" data-en="Read the notes →" data-es="Leer los apuntes →">Leer los apuntes →</a></p></article></div></main></div>
+<footer>ASIR · Madrid · <span data-en="notes written for studying, labs from my own Packet Tracer files" data-es="apuntes para estudiar, labs hechos con mis propios archivos de Packet Tracer">apuntes para estudiar</span></footer>
+<script>
+  // Interface text in English or Spanish (?lang=en|es, remembered); the notes themselves stay in Spanish.
+  const q = new URLSearchParams(location.search).get('lang');
+  let lang = q || localStorage.getItem('college-lang') || ((navigator.language || '').startsWith('es') ? 'es' : 'en');
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[lang]; });
+    document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
+    document.getElementById('home').href = lang === 'es' ? '../spanish/Main-es.html#work' : '../english/Main.html#work';
+    document.querySelectorAll('a[href*="-lab/index.html"]').forEach(a => { a.href = a.href.split('?')[0] + '?lang=' + lang; });
+  }
+  document.getElementById('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; localStorage.setItem('college-lang', lang); apply(); });
+  if (q) localStorage.setItem('college-lang', q);
+  apply();
+</script>
+</body>
+</html>

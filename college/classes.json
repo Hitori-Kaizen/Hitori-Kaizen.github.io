@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "ciberseguridad",
+    "folder": "Ciberseguridad",
+    "hub": "Ciberseguridad",
+    "title_es": "Ciberseguridad",
+    "title_en": "Cybersecurity",
+    "blurb_es": "Ataques, malware, criptografía, firewall ASA, VPN IPsec, WiFi con AAA, IoT y seguridad de puertos. Con mis labs de Packet Tracer para probar en el navegador.",
+    "blurb_en": "Attacks, malware, cryptography, ASA firewall, IPsec VPN, WiFi with AAA, IoT and port security. With my Packet Tracer labs to try in the browser.",
+    "drop_sections": ["Archivos originales", "Lab interactivo"],
+    "exclude": [],
+    "lab": true,
+    "lab_count": 10
+  },
+  {
+    "slug": "digitalizacion",
+    "folder": "Digitalización",
+    "hub": "Digitalización",
+    "title_es": "Digitalización aplicada a los sectores productivos",
+    "title_en": "Digitalization of productive sectors",
+    "blurb_es": "IT y OT, Industria 4.0, nube (IaaS, PaaS, SaaS), Edge y Fog, seguridad IoT, Big Data, RGPD y anonimización.",
+    "blurb_en": "IT and OT, Industry 4.0, cloud (IaaS, PaaS, SaaS), Edge and Fog, IoT security, Big Data, GDPR and anonymization.",
+    "drop_sections": ["Archivos originales"],
+    "exclude": ["Tareas de Digitalización"],
+    "lab": false
+  }
+]
