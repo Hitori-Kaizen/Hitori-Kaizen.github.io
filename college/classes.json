@@ -47,5 +47,18 @@
     "drop_sections": ["Archivos originales"],
     "exclude": ["Tareas de SAD"],
     "lab": false
+  },
+  {
+    "slug": "cisco-packet-tracer",
+    "folder": "Cisco Packet Tracer",
+    "hub": "Cisco Packet Tracer",
+    "title_es": "Cisco Packet Tracer (redes)",
+    "title_en": "Cisco Packet Tracer (networking)",
+    "blurb_es": "Configuración de routers y switches, VLSM, rutas estáticas, RIP, OSPF, VLAN, switches multicapa, SSH, ACL, DHCP y NAT. Con mis labs de Packet Tracer para probar en el navegador.",
+    "blurb_en": "Router and switch setup, VLSM, static routes, RIP, OSPF, VLANs, multilayer switches, SSH, ACLs, DHCP and NAT. With my Packet Tracer labs to try in the browser.",
+    "drop_sections": ["Archivos originales", "Lab interactivo"],
+    "exclude": [],
+    "lab": true,
+    "lab_count": 11
   }
 ]

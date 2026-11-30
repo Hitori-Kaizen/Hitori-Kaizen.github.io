@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packet Tracer labs</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --mute:#5d6676; --line:#d9dde4; --ok:#1f9d55; --bad:#d64545; --acc:#2563eb; --vpn:#8b5cf6; --term:#0f1419; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:14px 18px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0 auto 0 0; }
+  header p { margin:2px 0 0; color:var(--mute); font-size:13px; font-weight:400; }
+  select, input, button { font:inherit; }
+  select, input { padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); max-width:100%; }
+  header label { min-width:0; max-width:100%; }
+  button { padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; color:var(--ink); }
+  button:hover { border-color:var(--acc); }
+  button:focus-visible, select:focus-visible, input:focus-visible, .dev:focus-visible { outline:3px solid var(--acc); outline-offset:2px; }
+  .lang button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  main { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr); gap:14px; padding:14px; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  #desc { margin:0 0 8px; color:var(--mute); }
+  #map { width:100%; height:auto; min-height:320px; max-height:70vh; display:block; }
+  .link { stroke:#9aa3b2; stroke-width:2; }
+  .link.serial { stroke:#e07a5f; stroke-dasharray:6 4; }
+  .link.wifi { stroke:#7aa6e0; stroke-dasharray:2 5; }
+  .dev { cursor:pointer; }
+  .dev rect { stroke:#fff; stroke-width:2; }
+  .dev.sel rect { stroke:var(--ink); stroke-width:3; }
+  .dev text { font-size:12px; text-anchor:middle; fill:var(--ink); pointer-events:none; }
+  .dev .tag { fill:#fff; font-weight:700; font-size:11px; }
+  .dev .ip { fill:var(--mute); font-size:10px; }
+  .note { font-size:10px; fill:#8a6d00; }
+  .notebg { fill:#fff6c7; opacity:.9; }
+  .pkt { r:9; }
+  .tabs { display:flex; gap:6px; margin:8px 0; }
+  .tabs button[aria-selected="true"] { background:var(--acc); color:#fff; border-color:var(--acc); }
+  #term { background:var(--term); color:#d7e0ea; border-radius:10px; padding:10px; font:13px/1.4 ui-monospace, Consolas, monospace; height:300px; overflow:auto; white-space:pre-wrap; margin:0; }
+  #cmdrow { display:flex; gap:6px; margin-top:6px; align-items:center; }
+  #prompt { font:13px ui-monospace, Consolas, monospace; color:var(--mute); white-space:nowrap; }
+  #cmd { flex:1; font-family:ui-monospace, Consolas, monospace; }
+  #why { margin-top:8px; padding:8px 10px; border-radius:8px; background:#fff3f3; border:1px solid #f3c7c7; display:none; }
+  #why.ok { background:#f1fbf5; border-color:#bfe6cf; }
+  #why b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); }
+  #info { font-size:13px; color:var(--mute); min-height:20px; }
+  #info strong { color:var(--ink); }
+  .tries { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .tries button { font-size:13px; }
+  .tries button .r { font-weight:700; }
+  #web { display:none; }
+  #page { border:1px solid var(--line); border-radius:10px; min-height:220px; margin-top:6px; padding:14px; background:#fbfcfe; }
+  #page form { display:grid; gap:8px; max-width:260px; }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--mute); margin-top:6px; }
+  .legend i { display:inline-block; width:18px; height:0; border-top:2px solid #9aa3b2; vertical-align:middle; margin-right:4px; }
+  footer { padding:6px 18px 18px; color:var(--mute); font-size:12px; }
+  #test { white-space:pre-wrap; font:12px ui-monospace, monospace; }
+  .sr { position:absolute; left:-9999px; }
+  /* portfolio dark theme (added by notes_to_site.py) */
+  :root { --bg:#080808; --card:#101010; --ink:#efece6; --mute:#8f8c86; --line:rgba(239,236,230,.16); --acc:#e8442e; --term:#050505; }
+  body { font-family:'Archivo','Segoe UI',system-ui,sans-serif; }
+  select, input, button { background:#161616; color:var(--ink); }
+  .lang button[aria-pressed="true"] { background:var(--ink); color:#080808; border-color:var(--ink); }
+  #why { background:#1c0f0d; border-color:#5a2a22; }
+  #why.ok { background:#0e1a12; border-color:#245a37; }
+  #page { background:#0c0c0c; }
+  .dev rect { stroke:#080808; }
+  .dev.sel rect { stroke:var(--ink); }
+  .notebg { fill:#3a3410; } .note { fill:#f1df8a; }
+  header .back { font:12px 'JetBrains Mono',Consolas,monospace; text-transform:uppercase; letter-spacing:.1em; color:var(--mute); text-decoration:none; }
+  header .back:hover { color:var(--acc); }
+
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← College</a>
+  <h1><span data-t="title"></span><p data-t="sub"></p></h1>
+  <label><span class="sr" data-t="labPick"></span><select id="labSel"></select></label>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="es" aria-pressed="true">ES</button><button id="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <p id="desc"></p>
+    <svg id="map" role="img" aria-label="Network map"></svg>
+    <div class="legend">
+      <span><i></i><span data-t="lCable"></span></span>
+      <span><i style="border-top:2px dashed #e07a5f"></i><span data-t="lSerial"></span></span>
+      <span><i style="border-top:2px dotted #7aa6e0"></i>WiFi</span>
+      <span><i style="border-top:3px solid var(--vpn)"></i><span data-t="lVpn"></span></span>
+      <label><input type="checkbox" id="showNotes"> <span data-t="notes"></span></label>
+    </div>
+  </section>
+  <section class="card">
+    <label><span data-t="pick"></span> <select id="devSel"></select></label>
+    <div id="info"></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabT" aria-selected="true" data-t="terminal"></button>
+      <button role="tab" id="tabW" aria-selected="false" data-t="browser"></button>
+    </div>
+    <div id="termWrap">
+      <pre id="term" aria-live="polite"></pre>
+      <form id="cmdrow"><span id="prompt"></span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="command"><button data-t="run"></button></form>
+    </div>
+    <div id="web">
+      <form id="urlrow" style="display:flex;gap:6px"><input id="url" style="flex:1" value="https://" aria-label="URL"><button data-t="go"></button></form>
+      <div id="page"></div>
+    </div>
+    <div id="why" role="status"></div>
+    <div><b data-t="try" style="font-size:13px"></b><div class="tries" id="tries"></div></div>
+  </section>
+</main>
+<footer data-t="foot"></footer>
+<pre id="test"></pre>
+<script src="labs.js"></script>
+<script src="engine.js"></script>
+<script>
+const T = {
+  es: { title: 'Labs de Ciberseguridad', sub: 'Mis prácticas reales de Cisco Packet Tracer, funcionando en el navegador.', labPick: 'Lab', pick: 'Equipo:',
+    terminal: 'Terminal', browser: 'Navegador', run: 'Enviar', go: 'Ir', try: 'Prueba esto:', notes: 'Ver mis notas del lab', why: 'Por qué',
+    lCable: 'cable', lSerial: 'serial (WAN)', lVpn: 'paquete por VPN', none: 'Haz clic en un PC, router o ASA del mapa.',
+    help: 'Comandos', user: 'Usuario', pass: 'Contraseña', login: 'Entrar', passHint: 'En estos labs la contraseña es 1234.', okWhy: 'Funciona',
+    noWeb: 'El navegador solo está en PCs y portátiles.', portal: 'Portal WebVPN del ASA', bms: 'Tus marcadores', noBm: 'Este usuario no tiene marcadores configurados.',
+    served: 'Página servida por', viaVpn: 'a través del portal WebVPN', wifiOk: 'conectado por WiFi a', dhcpFrom: 'IP por DHCP de',
+    foot: 'Hecho a partir de mis archivos .pkt de clase (decodificados y simulados en JavaScript). Es una simulación simplificada: routing estático, ASA, VPN IPsec, DHCP, WiFi AAA y WebVPN.', connected: 'Conectado por', as: 'como', back: 'Escribe "exit" para volver.', fakePass: '(contraseña simulada)' },
+  en: { title: 'Cybersecurity Labs', sub: 'My real Cisco Packet Tracer class labs, running in your browser.', labPick: 'Lab', pick: 'Device:',
+    terminal: 'Terminal', browser: 'Browser', run: 'Send', go: 'Go', try: 'Try this:', notes: 'Show my lab notes', why: 'Why',
+    lCable: 'cable', lSerial: 'serial (WAN)', lVpn: 'packet over VPN', none: 'Click a PC, router or ASA on the map.',
+    help: 'Commands', user: 'User', pass: 'Password', login: 'Log in', passHint: 'In these labs the password is 1234.', okWhy: 'Works',
+    noWeb: 'The browser is only on PCs and laptops.', portal: 'ASA WebVPN portal', bms: 'Your bookmarks', noBm: 'This user has no bookmarks configured.',
+    served: 'Page served by', viaVpn: 'through the WebVPN portal', wifiOk: 'on WiFi to', dhcpFrom: 'DHCP address from',
+    foot: 'Built from my class .pkt files (decoded and simulated in JavaScript). Simplified simulation: static routing, ASA, IPsec VPN, DHCP, WiFi AAA and WebVPN.', connected: 'Connected over', as: 'as', back: 'Type "exit" to go back.', fakePass: '(simulated password)' },
+};
+if (typeof LAB_META !== 'undefined') for (const l of ['es', 'en']) Object.assign(T[l], LAB_META[l] || {});
+const HELP = {
+  host: ['ping <ip|nombre>', 'tracert <ip>', 'ipconfig', 'ssh -l admin <ip>', 'telnet <ip>', 'test <http|ftp|tftp|dns|smtp|snmp|telnet|ssh> <ip>', 'cls'],
+  router: ['ping <ip>', 'show ip route', 'show ip interface brief', 'show running-config', 'show ip ospf neighbor', 'show ip protocols', 'show access-lists', 'show vlan brief', 'show crypto isakmp sa', 'show crypto ipsec sa', 'ssh -l admin <ip>', 'exit'],
+  asa: ['ping <ip>', 'show running-config', 'show interface ip brief'],
+  switch: ['ping <ip>', 'show running-config', 'show vlan brief', 'show interfaces trunk', 'show ip interface brief', 'show ip route', 'ssh -l admin <ip>', 'exit'],
+};
+const $ = id => document.getElementById(id);
+const SVG = 'http://www.w3.org/2000/svg';
+const COLORS = { pc: '#2563eb', laptop: '#3b82f6', server: '#0d9488', router: '#7c3aed', mls: '#6d28d9', asa: '#dc2626', switch: '#475569', ap: '#0891b2', iot: '#ca8a04' };
+const TAGS = { pc: 'PC', laptop: 'LAP', server: 'SRV', router: 'R', mls: 'MLS', asa: 'ASA', switch: 'SW', ap: 'AP', iot: 'IoT' };
+let lang = 'es', lab = null, sel = null, pos = {}, hist = [], rs = []; // rs: SSH/Telnet session stack
+const cur = () => rs.length ? rs[rs.length - 1].dev : sel;
+const kindGroup = d => d.k === 'router' || d.k === 'mls' ? 'router' : d.k === 'asa' ? 'asa' : d.k === 'switch' ? 'switch' : 'host';
+const isClient = d => ['pc', 'laptop', 'server', 'iot'].includes(d.k);
+
+function tr() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[lang][e.dataset.t]);
+  $('es').setAttribute('aria-pressed', lang === 'es'); $('en').setAttribute('aria-pressed', lang === 'en');
+  if (lab) { $('desc').textContent = (SCENARIOS[lab.id] || {})[lang] || lab.id; renderTries(); renderInfo(); }
+  [...$('labSel').options].forEach(o => o.textContent = (SCENARIOS[o.value] || {})[lang] || o.value);
+}
+
+function loadLab(id) {
+  lab = buildLab(LABS.find(l => l.id === id));
+  sel = null; rs = []; $('term').textContent = ''; $('why').style.display = 'none'; $('page').innerHTML = '';
+  $('devSel').innerHTML = '<option value="">—</option>' + Object.values(lab.devs).filter(d => d.k !== 'switch' || d.cfg)
+    .map(d => `<option>${d.n}</option>`).join('');
+  drawMap(); tr();
+}
+
+function drawMap() {
+  const svg = $('map'); svg.innerHTML = '';
+  const ds = Object.values(lab.devs);
+  const xs = ds.map(d => d.x), ys = ds.map(d => d.y);
+  if ($('showNotes').checked) lab.notes.forEach(n => { xs.push(n[0]); ys.push(n[1]); });
+  const minX = Math.min(...xs) - 70, minY = Math.min(...ys) - 50, w = Math.max(...xs) - minX + 70, h = Math.max(...ys) - minY + 60;
+  svg.setAttribute('viewBox', `${minX} ${minY} ${w} ${h}`);
+  const k = Math.max(1, w / 900); // keep labels readable on big topologies
+  pos = {}; ds.forEach(d => pos[d.n] = [d.x, d.y]);
+  const g = (tag, attrs, parent = svg) => { const e = document.createElementNS(SVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  for (const [a, pa, b, pb] of lab.links) if (pos[a] && pos[b])
+    g('line', { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], class: 'link' + (/Serial/.test(pa + pb) ? ' serial' : '') });
+  for (const [a, b] of lab.wifi) g('line', { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], class: 'link wifi' });
+  if ($('showNotes').checked) for (const [x, y, t] of lab.notes) {
+    const lines = t.split('\n').slice(0, 5);
+    g('rect', { x: x - 4, y: y - 12, width: Math.max(...lines.map(l => l.length)) * 5.6 + 8, height: lines.length * 12 + 6, class: 'notebg', rx: 3 });
+    lines.forEach((l, k) => { const e = g('text', { x, y: y + k * 12, class: 'note' }); e.textContent = l; });
+  }
+  for (const d of ds) {
+    const grp = g('g', { class: 'dev', tabindex: 0, role: 'button', 'aria-label': d.n, 'data-n': d.n, transform: `translate(${d.x},${d.y}) scale(${k})` });
+    g('rect', { x: -20, y: -14, width: 40, height: 28, rx: d.k === 'router' ? 14 : 6, fill: COLORS[d.k] || '#666' }, grp);
+    g('text', { x: 0, y: 4, class: 'tag' }, grp).textContent = TAGS[d.k] || '?';
+    g('text', { x: 0, y: 28 }, grp).textContent = d.n;
+    const ip = isClient(d) && d.L3[0] && d.L3[0].ip;
+    if (ip) g('text', { x: 0, y: 40, class: 'ip' }, grp).textContent = ip;
+    grp.addEventListener('click', () => pick(d.n));
+    grp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(d.n); } });
+  }
+}
+
+function pick(n) {
+  sel = lab.devs[n] || null; rs = [];
+  document.querySelectorAll('.dev').forEach(e => e.classList.toggle('sel', e.dataset.n === n));
+  $('devSel').value = sel ? n : '';
+  hist = [];
+  $('term').textContent = sel ? `${sel.n} — ${T[lang].help}: ${HELP[kindGroup(sel)].join(' · ')}\n` : '';
+  $('why').style.display = 'none';
+  $('page').innerHTML = sel && isClient(sel) ? '' : `<p>${T[lang].noWeb}</p>`;
+  renderInfo(); $('cmd').focus({ preventScroll: true });
+}
+
+function renderInfo() {
+  const d = sel;
+  const s = rs[rs.length - 1];
+  $('prompt').textContent = !d ? '' : s ? `${s.dev.hostname || s.dev.n}${s.priv >= 15 ? '#' : '>'}` : kindGroup(d) === 'host' ? 'C:\\>' : kindGroup(d) === 'asa' ? 'ciscoasa#' : `${d.n}#`;
+  if (!d) { $('info').textContent = T[lang].none; return; }
+  const i = d.L3[0] || {};
+  const bits = [`<strong>${d.n}</strong> · ${d.m}`];
+  if (isClient(d)) bits.push(i.ip ? `${i.ip}/${i.mask} · gw ${d.gw || '—'}` : 'sin IP / no IP');
+  if (d.dhcpBy) bits.push(`${T[lang].dhcpFrom} ${d.dhcpBy}`);
+  if (d.ap) bits.push(`${T[lang].wifiOk} ${d.ap}`);
+  if (d.wifiErr) bits.push('WiFi ✕ ' + d.wifiErr[lang]);
+  $('info').innerHTML = bits.join(' · ');
+}
+
+function renderTries() {
+  const sc = SCENARIOS[lab.id]; const box = $('tries'); box.innerHTML = '';
+  for (const [s, t] of (sc && sc.tests) || []) {
+    const b = document.createElement('button');
+    b.innerHTML = `${s} → ${t}`;
+    b.addEventListener('click', () => { pick(s); tab('T'); run(`ping ${t}`); });
+    box.appendChild(b);
+  }
+  for (const [s, svc, t] of (sc && sc.svc) || []) {
+    const cmd = svc === 'ssh' ? `ssh -l admin ${t}` : svc === 'telnet' ? `telnet ${t}` : `test ${svc} ${t}`;
+    const b = document.createElement('button');
+    b.textContent = `${s} → ${cmd}`;
+    b.addEventListener('click', () => { pick(s); tab('T'); run(cmd); });
+    box.appendChild(b);
+  }
+  if (sc && sc.web) {
+    const b = document.createElement('button');
+    b.textContent = `${sc.web[0]} → WebVPN ${sc.web[1]}`;
+    b.addEventListener('click', () => { pick(sc.web[0]); tab('W'); $('url').value = sc.web[1]; goWeb(); });
+    box.appendChild(b);
+  }
+}
+
+function why(text, ok) {
+  const w = $('why');
+  if (!text) { w.style.display = 'none'; return; }
+  w.className = ok ? 'ok' : ''; w.style.display = 'block';
+  w.innerHTML = `<b>${ok ? T[lang].okWhy : T[lang].why}</b>`; w.appendChild(document.createTextNode(text));
+}
+
+function print(s) { const t = $('term'); t.textContent += s + '\n'; t.scrollTop = t.scrollHeight; }
+
+function run(line) {
+  if (!sel) { print(T[lang].none); return; }
+  const c = line.trim(); if (!c) return;
+  print(`${$('prompt').textContent}${c}`); hist.push(c);
+  const d = cur(), w = c.split(/\s+/), w0 = w[0], arg = w[1];
+  const g = rs.length ? (d.k === 'switch' ? 'switch' : 'router') : kindGroup(d);
+  if (/^(cls|clear)$/i.test(w0)) { $('term').textContent = ''; return; }
+  if (/^(help|\?)$/i.test(w0)) { print(HELP[g].join('\n')); return; }
+  if (/^(exit|logout|quit)$/i.test(w0) && rs.length) { print(`\n[Connection to ${rs.pop().ip} closed by foreign host]`); renderInfo(); return; }
+  if (/^en(able)?$/i.test(w0) && rs.length) {
+    const s = rs[rs.length - 1];
+    if (!(s.dev.cfg || []).some(l => /^enable (secret|password)/.test(l))) print('% No password set');
+    else { print(`Password: ${T[lang].fakePass}`); s.priv = 15; renderInfo(); }
+    return;
+  }
+  if (/^(ssh|telnet)$/i.test(w0)) {
+    const proto = w0.toLowerCase(), li = w.indexOf('-l'), last = w[w.length - 1];
+    const user = li > 0 ? w[li + 1] : last.includes('@') ? last.split('@')[0] : proto === 'ssh' ? '' : null;
+    const dst = resolveDst(lab, last.split('@').pop());
+    if (w.length < 2 || (proto === 'ssh' && !user) || !dst) { print(proto === 'ssh' ? 'Usage: ssh -l <usuario> <ip>' : 'Usage: telnet <ip>'); return; }
+    if (proto === 'telnet') print(`Trying ${dst} ...`);
+    const r = remoteLogin(lab, d, proto, user, dst);
+    if (!r.ok) { print(r.out); why(r.why[lang], false); return; }
+    if (proto === 'telnet') print('Open');
+    if (r.out) print(`${r.out}${T[lang].fakePass}`);
+    rs.push({ dev: r.dev, priv: r.priv, ip: dst });
+    why(`${T[lang].connected} ${proto.toUpperCase()}: ${r.dev.n}${user ? ` ${T[lang].as} ${user}` : ''}. ${T[lang].back}`, true);
+    renderInfo(); return;
+  }
+  if (/^test$/i.test(w0) && w[2] && g === 'host') {
+    const r = testText(lab, d, w[1].toLowerCase(), resolveDst(lab, w[2]), lang);
+    print(r.text); why(r.why, r.ok); if (r.path) animate(r.path); return;
+  }
+  if (/^ping$/i.test(w0) && arg && (g !== 'switch' || d.L3.length)) {
+    const dst = resolveDst(lab, arg);
+    const p = pingText(lab, d, dst, lang);
+    print(p.text);
+    why(p.why || (p.enc ? (lang === 'es' ? 'El paquete viaja cifrado por la VPN IPsec (mira "show crypto ipsec sa" en el router).' : 'The packet travels encrypted over the IPsec VPN (check "show crypto ipsec sa" on the router).') : ''), p.ok);
+    animate(p.path); return;
+  }
+  if (/^tracert$/i.test(w0) && arg && g === 'host') { print(tracertText(lab, d, resolveDst(lab, arg))); return; }
+  if (/^ipconfig$/i.test(w0) && g === 'host') {
+    const i = d.L3[0] || {};
+    print(`\n${i.port || 'FastEthernet0'} Connection:\n\n   IPv4 Address......: ${i.ip || '0.0.0.0'}\n   Subnet Mask.......: ${i.mask || '0.0.0.0'}\n   Default Gateway...: ${d.gw || '0.0.0.0'}` + (d.dhcpBy ? `\n   DHCP Server.......: ${d.dhcpBy}` : ''));
+    return;
+  }
+  const out = g !== 'host' && showText(lab, d, c);
+  print(out || (lang === 'es' ? `% Comando no reconocido. Escribe "help".` : `% Unknown command. Type "help".`));
+}
+
+// BFS over cables + WiFi so the packet walks through switches on the map
+function walk(a, b) {
+  const adj = {};
+  const add = (x, y) => { (adj[x] = adj[x] || []).push(y); (adj[y] = adj[y] || []).push(x); };
+  lab.links.forEach(([x, , y]) => add(x, y)); lab.wifi.forEach(([x, y]) => add(x, y));
+  const prev = { [a]: null }, q = [a];
+  while (q.length) { const x = q.shift(); if (x === b) break; for (const y of adj[x] || []) if (!(y in prev) && (y === b || lab.devs[y].k === 'switch' || lab.devs[y].k === 'ap')) { prev[y] = x; q.push(y); } }
+  if (!(b in prev)) return [a, b];
+  const path = []; for (let x = b; x !== null; x = prev[x]) path.unshift(x); return path;
+}
+
+let anim = 0;
+function animate(res) {
+  const id = ++anim; document.querySelectorAll('.pkt').forEach(e => e.remove());
+  if (!res || !window.requestAnimationFrame) return;
+  const legs = [];
+  const add = (hops, color) => hops.forEach(([f, t, enc]) => { const p = walk(f.n, t.n); for (let k = 1; k < p.length; k++) legs.push([p[k - 1], p[k], enc ? 'var(--vpn)' : color]); });
+  add(res.req.hops, '#2563eb'); if (res.rep) add(res.rep.hops, '#1f9d55');
+  const failAt = !res.ok && (res.rep && !res.rep.ok ? res.rep : res.req);
+  const dot = document.createElementNS(SVG, 'circle'); dot.setAttribute('class', 'pkt'); dot.setAttribute('r', 7); $('map').appendChild(dot);
+  let k = 0, t0 = null;
+  const step = ts => {
+    if (id !== anim) return;
+    if (k >= legs.length) {
+      if (failAt) { const last = legs.length ? legs[legs.length - 1][1] : sel.n; const [x, y] = pos[last]; dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('fill', 'var(--bad)'); dot.setAttribute('r', 11); }
+      else dot.remove();
+      return;
+    }
+    t0 = t0 || ts; const f = Math.min(1, (ts - t0) / 380);
+    const [a, b, color] = legs[k], [x1, y1] = pos[a], [x2, y2] = pos[b];
+    dot.setAttribute('cx', x1 + (x2 - x1) * f); dot.setAttribute('cy', y1 + (y2 - y1) * f); dot.setAttribute('fill', color);
+    if (f === 1) { k++; t0 = null; }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function tab(w) {
+  $('tabT').setAttribute('aria-selected', w === 'T'); $('tabW').setAttribute('aria-selected', w === 'W');
+  $('termWrap').style.display = w === 'T' ? '' : 'none'; $('web').style.display = w === 'W' ? 'block' : 'none';
+}
+
+function goWeb() {
+  const page = $('page');
+  if (!sel || !isClient(sel)) { page.innerHTML = `<p>${T[lang].noWeb}</p>`; return; }
+  const r = browse(lab, sel, $('url').value.trim());
+  page.innerHTML = '';
+  if (r.err) { page.innerHTML = `<p style="color:var(--bad)"></p>`; page.firstChild.textContent = r.err[lang]; return; }
+  if (r.page) { page.innerHTML = `<h2></h2><p>${T[lang].served} ${r.page.n} (${r.ip}).</p>`; page.querySelector('h2').textContent = r.page.n; return; }
+  page.innerHTML = `<h3>${T[lang].portal} · ${r.ip}</h3><form><label>${T[lang].user} <input name="u" autocomplete="off"></label><label>${T[lang].pass} <input name="p" type="password"></label><button>${T[lang].login}</button><small>${T[lang].passHint}</small><p class="err" style="color:var(--bad)"></p></form>`;
+  page.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const l = webvpnLogin(lab, r.portal, e.target.u.value.trim(), e.target.p.value);
+    if (l.err) { page.querySelector('.err').textContent = l.err[lang]; return; }
+    page.innerHTML = `<h3>${T[lang].bms} (${l.user})</h3>` + (l.bookmarks.length ? '' : `<p>${T[lang].noBm}</p>`);
+    for (const bm of l.bookmarks) {
+      const b = document.createElement('button'); b.textContent = `${bm.title} → ${bm.url}`;
+      b.addEventListener('click', () => {
+        const f = browse(lab, r.portal, bm.url);
+        page.innerHTML = f.page ? `<h2></h2><p>${T[lang].served} ${f.page.n} (${f.ip}) ${T[lang].viaVpn}.</p>` : `<p style="color:var(--bad)"></p>`;
+        if (f.page) page.querySelector('h2').textContent = f.page.n; else page.firstChild.textContent = f.err[lang];
+      });
+      page.appendChild(b);
+    }
+  });
+}
+
+$('labSel').innerHTML = LABS.map(l => `<option value="${l.id}">${l.id}</option>`).join('');
+$('labSel').addEventListener('change', e => loadLab(e.target.value));
+$('devSel').addEventListener('change', e => pick(e.target.value));
+$('cmdrow').addEventListener('submit', e => { e.preventDefault(); run($('cmd').value); $('cmd').value = ''; });
+$('cmd').addEventListener('keydown', e => { if (e.key === 'ArrowUp' && hist.length) { $('cmd').value = hist[hist.length - 1]; e.preventDefault(); } });
+$('urlrow').addEventListener('submit', e => { e.preventDefault(); goWeb(); });
+$('tabT').addEventListener('click', () => tab('T')); $('tabW').addEventListener('click', () => tab('W'));
+$('es').addEventListener('click', () => { lang = 'es'; tr(); }); $('en').addEventListener('click', () => { lang = 'en'; tr(); });
+$('showNotes').addEventListener('change', drawMap);
+if (/^en/.test(navigator.language || '') && !/lang=es/.test(location.search)) lang = 'en';
+if (/lang=en/.test(location.search)) lang = 'en';
+loadLab(LABS[0].id);
+if (/[?&]test/.test(location.search)) {
+  const r = selfTest(LABS);
+  const bad = r.filter(x => !x[0]).length;
+  $('test').textContent = r.map(([p, m]) => (p ? 'PASS ' : 'FAIL ') + m).join('\n') + `\n${r.length - bad}/${r.length}`;
+  document.title = bad ? 'FAIL' : 'PASS';
+}
+</script>
+</body>
+</html>
