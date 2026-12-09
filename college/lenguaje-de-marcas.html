@@ -108,9 +108,9 @@
 <li><a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></li>
 <li><a href="#chuleta-html-css-y-javascript">Chuleta HTML, CSS y JavaScript</a></li>
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
-<h1 class="class-title">🏷️ Lenguaje de Marcas (ASIR 2026-2027)</h1>
+<h1 class="class-title">Lenguaje de Marcas (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> crear páginas web. <strong>HTML</strong> = qué es cada cosa · <strong>CSS</strong> = cómo se ve · <strong>JavaScript</strong> = qué hace. Proyecto de clase: la web de la <strong>Misión Espacial</strong>.</p>
-<h2>📚 Teoría</h2>
+<h2>Teoría</h2>
 <ol>
 <li><a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a> — esqueleto, texto, listas, enlaces, tablas, formularios</li>
 <li><a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a> — selectores, colores, padding/margin, qué regla gana</li>
@@ -125,21 +125,21 @@
 <ul>
 <li><a href="#chuleta-html-css-y-javascript">Chuleta HTML, CSS y JavaScript</a> — todo en una página</li>
 </ul>
-<h2>✅ Antes del examen</h2>
+<h2>Antes del examen</h2>
 <ul>
-<li>☐ Sé escribir el esqueleto HTML de memoria (doctype, head con charset, viewport, title, link)</li>
-<li>☐ Sé hacer un formulario con label, radio, checkbox y botón → <a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a></li>
-<li>☐ Sé la diferencia padding / margin y clase / id → <a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></li>
-<li>☐ Sé hacer un menú con Flexbox y dos columnas con Grid + media query → <a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></li>
-<li>☐ Uso <code>===</code> y sé los 7 tipos → <a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></li>
-<li>☐ Sé slice vs splice y cuándo Set o Map → <a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></li>
-<li>☐ Sé recorrer con <code>for</code> hasta <code>i &lt; length</code> y usar break/continue → <a href="#07-javascript-bucles">07 JavaScript - bucles</a></li>
-<li>☐ Mis funciones devuelven con <code>return</code> → <a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></li>
-<li>☐ Sé querySelector, createElement, appendChild, addEventListener, preventDefault, classList → <a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></li>
+<li>Sé escribir el esqueleto HTML de memoria (doctype, head con charset, viewport, title, link)</li>
+<li>Sé hacer un formulario con label, radio, checkbox y botón → <a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a></li>
+<li>Sé la diferencia padding / margin y clase / id → <a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></li>
+<li>Sé hacer un menú con Flexbox y dos columnas con Grid + media query → <a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></li>
+<li>Uso <code>===</code> y sé los 7 tipos → <a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></li>
+<li>Sé slice vs splice y cuándo Set o Map → <a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></li>
+<li>Sé recorrer con <code>for</code> hasta <code>i &lt; length</code> y usar break/continue → <a href="#07-javascript-bucles">07 JavaScript - bucles</a></li>
+<li>Mis funciones devuelven con <code>return</code> → <a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></li>
+<li>Sé querySelector, createElement, appendChild, addEventListener, preventDefault, classList → <a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></li>
 </ul>
 
 <p class="lang-note" data-en="Notes are in Spanish, the language of the course. Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p></header>
-<section class="note" id="01-html-estructura-y-etiquetas"><h2><a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>HTML</strong> dice <strong>qué es</strong> cada cosa de la página (título, párrafo, lista, formulario…). Cómo se ve lo decide el CSS.</p>
+<section class="note" id="01-html-estructura-y-etiquetas"><h2><a href="#01-html-estructura-y-etiquetas">01 HTML - estructura y etiquetas</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>HTML</strong> dice <strong>qué es</strong> cada cosa de la página (título, párrafo, lista, formulario…). Cómo se ve lo decide el CSS.</p>
 </aside>
 <h3>El esqueleto</h3>
 <pre><code class="language-html">&lt;!DOCTYPE html&gt;                 &lt;!-- &quot;esto es HTML5&quot; --&gt;
@@ -263,7 +263,7 @@
 <li><strong>EJ2</strong>: <code>width=&quot;200xp&quot;</code> → el atributo va sin unidad: <code>width=&quot;200&quot;</code>.</li>
 <li><strong>Ejercicio_WEB</strong>: tienes un <code>&lt;main&gt;</code> vacío <strong>dentro del <code>&lt;header&gt;</code></strong> y otro <code>&lt;main&gt;</code> después → solo puede haber un <code>main</code> y no va dentro del header.</li>
 <li><strong>Ejercicio_WEB</strong>: <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code> para dar importancia → mejor <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code>.</li>
-<li>✅ Bien: los <code>label for</code> del formulario, <code>alt</code> descriptivos, <code>thead</code>/<code>tbody</code>, <code>rel=&quot;noopener&quot;</code> en los enlaces externos.</li>
+<li>✓ Bien: los <code>label for</code> del formulario, <code>alt</code> descriptivos, <code>thead</code>/<code>tbody</code>, <code>rel=&quot;noopener&quot;</code> en los enlaces externos.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Para qué sirve <code>alt</code> en una imagen?</summary><p>Texto que se muestra si la imagen no carga y que leen los lectores de pantalla.</p>
@@ -276,7 +276,7 @@
 </details>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="02-css-reglas-selectores-y-caja"><h2><a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>CSS</strong> dice <strong>cómo se ve</strong> el HTML: colores, letras, espacios, bordes y distribución.</p>
+<section class="note" id="02-css-reglas-selectores-y-caja"><h2><a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>CSS</strong> dice <strong>cómo se ve</strong> el HTML: colores, letras, espacios, bordes y distribución.</p>
 </aside>
 <h3>Una regla</h3>
 <pre><code class="language-css">h2 {                      /* selector: a quién */
@@ -394,10 +394,10 @@
 </ol>
 <h3>Fallos en tu Ejercicio_WEB (Misión Espacial)</h3>
 <ul>
-<li>❌ En el HTML pusiste <code>class=&quot;botonmenu&quot;</code> y en el CSS <code>.boton-menu</code> → los botones del menú <strong>no cogen ningún estilo</strong>. Tienen que llamarse igual.</li>
-<li>⚠️ El <code>&lt;iframe&gt;</code> lleva <code>style=&quot;border:0;&quot;</code> en el HTML → gana a tu regla <code>iframe { border: 1px solid ... }</code> (lo de línea gana).</li>
-<li>⚠️ Clases sin regla en el CSS: <code>texto-destacado</code>, <code>subcaja</code>, <code>etiqueta-multimedia</code>, <code>pie-foto</code>, <code>insignia</code>, <code>enlace-nasa</code> (no rompen nada, pero no hacen nada).</li>
-<li>✅ Las reglas de las clases 1 a 6 de la guía están todas y bien (cajas, tabla, formulario, pie, media query).</li>
+<li>✗ En el HTML pusiste <code>class=&quot;botonmenu&quot;</code> y en el CSS <code>.boton-menu</code> → los botones del menú <strong>no cogen ningún estilo</strong>. Tienen que llamarse igual.</li>
+<li>El <code>&lt;iframe&gt;</code> lleva <code>style=&quot;border:0;&quot;</code> en el HTML → gana a tu regla <code>iframe { border: 1px solid ... }</code> (lo de línea gana).</li>
+<li>Clases sin regla en el CSS: <code>texto-destacado</code>, <code>subcaja</code>, <code>etiqueta-multimedia</code>, <code>pie-foto</code>, <code>insignia</code>, <code>enlace-nasa</code> (no rompen nada, pero no hacen nada).</li>
+<li>✓ Las reglas de las clases 1 a 6 de la guía están todas y bien (cajas, tabla, formulario, pie, media query).</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>padding vs margin</summary><p>padding: espacio dentro de la caja. margin: espacio fuera, entre cajas.</p>
@@ -408,7 +408,7 @@
 </details>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="03-css-flexbox-grid-y-responsive"><h2><a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>Flexbox</strong> coloca cosas <strong>en una fila</strong> (o columna). <strong>Grid</strong> hace <strong>filas y columnas</strong> a la vez. Con una <strong>media query</strong> cambias el diseño en móvil.</p>
+<section class="note" id="03-css-flexbox-grid-y-responsive"><h2><a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>Flexbox</strong> coloca cosas <strong>en una fila</strong> (o columna). <strong>Grid</strong> hace <strong>filas y columnas</strong> a la vez. Con una <strong>media query</strong> cambias el diseño en móvil.</p>
 </aside>
 <h3>Flexbox (el menú de botones)</h3>
 <pre><code class="language-css">.menu {
@@ -489,7 +489,7 @@
 </details>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="04-javascript-variables-tipos-y-operadores"><h2><a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>JavaScript es el lenguaje que da <strong>comportamiento</strong> a la página. Empezamos por guardar datos (variables) y operar con ellos.</p>
+<section class="note" id="04-javascript-variables-tipos-y-operadores"><h2><a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>JavaScript es el lenguaje que da <strong>comportamiento</strong> a la página. Empezamos por guardar datos (variables) y operar con ellos.</p>
 </aside>
 <h3>Lo básico</h3>
 <pre><code class="language-js">console.log(&quot;Hola&quot;, 5 + 2)   // muestra en la consola
@@ -579,10 +579,10 @@ const nombre = &quot;James&quot;       // const: no se puede reasignar
 </details>
 <h3>Fallos en tus archivos</h3>
 <ul>
-<li>❌ <strong>04-operadores.js no se ejecuta entero</strong>: <code>console.log(5 = &quot;5&quot;)</code> y <code>a !=== &quot;6&quot;</code> son errores de sintaxis (<code>=</code> asigna, no compara, y <code>!===</code> no existe). Un solo error de sintaxis para <strong>todo</strong> el archivo.</li>
-<li>❌ Comentario &quot;<code>==</code> compara que los valores son exactamente iguales&quot; → eso es <code>===</code>. Y &quot;<code>!=</code> desigualdad por tipo y valor&quot; → eso es <code>!==</code>.</li>
-<li>⚠️ &quot;Elementos de distintos tipos no pueden ser comparados&quot;: sí pueden; <code>==</code> convierte y <code>===</code> dice <code>false</code>.</li>
-<li>⚠️ En 11-Preparacionexam pide &quot;una variable sin asignarle ningún valor&quot; → es <code>let dato</code>, no <code>let dato = undefined</code>.</li>
+<li>✗ <strong>04-operadores.js no se ejecuta entero</strong>: <code>console.log(5 = &quot;5&quot;)</code> y <code>a !=== &quot;6&quot;</code> son errores de sintaxis (<code>=</code> asigna, no compara, y <code>!===</code> no existe). Un solo error de sintaxis para <strong>todo</strong> el archivo.</li>
+<li>✗ Comentario &quot;<code>==</code> compara que los valores son exactamente iguales&quot; → eso es <code>===</code>. Y &quot;<code>!=</code> desigualdad por tipo y valor&quot; → eso es <code>!==</code>.</li>
+<li>&quot;Elementos de distintos tipos no pueden ser comparados&quot;: sí pueden; <code>==</code> convierte y <code>===</code> dice <code>false</code>.</li>
+<li>En 11-Preparacionexam pide &quot;una variable sin asignarle ningún valor&quot; → es <code>let dato</code>, no <code>let dato = undefined</code>.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary><code>let</code> vs <code>const</code></summary><p><code>let</code> se puede reasignar; <code>const</code> no.</p>
@@ -593,7 +593,7 @@ const nombre = &quot;James&quot;       // const: no se puede reasignar
 </details>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings y condicionales</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="05-javascript-strings-y-condicionales"><h2><a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings y condicionales</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>Strings</strong> = texto, con métodos para cortarlo, buscar y cambiarlo. <strong>Condicionales</strong> = el programa decide qué hacer según una condición.</p>
+<section class="note" id="05-javascript-strings-y-condicionales"><h2><a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings y condicionales</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>Strings</strong> = texto, con métodos para cortarlo, buscar y cambiarlo. <strong>Condicionales</strong> = el programa decide qué hacer según una condición.</p>
 </aside>
 <h3>Strings</h3>
 <pre><code class="language-js">let nombre = &quot;James&quot;
@@ -663,10 +663,10 @@ else { console.log(&quot;Suspenso&quot;) }
 </code></pre>
 <h3>Fallos en tus archivos</h3>
 <ul>
-<li>❌ <strong>06-strings</strong>: <code>${myname}</code> pero la variable es <code>myName</code> → error y el programa se para.</li>
-<li>❌ <strong>07-condicionales</strong>: el <code>switch</code> empieza en <code>case 0: &quot;Lunes&quot;</code> y luego salta a <code>case 2</code> → el día 1 da &quot;incorrecto&quot;. Del 1 al 7 sin huecos.</li>
-<li>❌ <strong>11-Preparacionexam, ej. 3</strong>: &quot;nota inferior a 5&quot; la pusiste como <code>&lt;= 5</code> → con un 5 sale &quot;Aprobado&quot; <strong>y</strong> &quot;Necesitas recuperar&quot;. Es <code>&lt; 5</code>. &quot;Menos de 3 faltas&quot; es <code>&lt; 3</code>, no <code>&lt;= 3</code>. Y pedía usar también <code>||</code> y <code>!</code>.</li>
-<li>✅ 08 (strings) y 09 (condicionales con switch agrupado) bien.</li>
+<li>✗ <strong>06-strings</strong>: <code>${myname}</code> pero la variable es <code>myName</code> → error y el programa se para.</li>
+<li>✗ <strong>07-condicionales</strong>: el <code>switch</code> empieza en <code>case 0: &quot;Lunes&quot;</code> y luego salta a <code>case 2</code> → el día 1 da &quot;incorrecto&quot;. Del 1 al 7 sin huecos.</li>
+<li>✗ <strong>11-Preparacionexam, ej. 3</strong>: &quot;nota inferior a 5&quot; la pusiste como <code>&lt;= 5</code> → con un 5 sale &quot;Aprobado&quot; <strong>y</strong> &quot;Necesitas recuperar&quot;. Es <code>&lt; 5</code>. &quot;Menos de 3 faltas&quot; es <code>&lt; 3</code>, no <code>&lt;= 3</code>. Y pedía usar también <code>||</code> y <code>!</code>.</li>
+<li>✓ 08 (strings) y 09 (condicionales con switch agrupado) bien.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué devuelve <code>&quot;Hola Mundo&quot;.slice(0, 4)</code>?</summary><p><code>&quot;Hola&quot;</code> (del 0 al 3).</p>
@@ -677,7 +677,7 @@ else { console.log(&quot;Suspenso&quot;) }
 </details>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="06-javascript-arrays-set-y-map"><h2><a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Tres formas de guardar <strong>muchos datos</strong>: <strong>array</strong> = lista ordenada por posición · <strong>Set</strong> = valores <strong>sin repetir</strong> · <strong>Map</strong> = parejas <strong>clave → valor</strong>.</p>
+<section class="note" id="06-javascript-arrays-set-y-map"><h2><a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Tres formas de guardar <strong>muchos datos</strong>: <strong>array</strong> = lista ordenada por posición · <strong>Set</strong> = valores <strong>sin repetir</strong> · <strong>Map</strong> = parejas <strong>clave → valor</strong>.</p>
 </aside>
 <h3>Array</h3>
 <pre><code class="language-js">let frutas = [&quot;manzana&quot;, &quot;pera&quot;]     // posiciones 0, 1
@@ -740,9 +740,9 @@ alumno.keys()  alumno.values()  alumno.entries()
 </ul>
 <h3>Fallos en tus archivos</h3>
 <ul>
-<li>❌ <strong>Tarea 3, tarea2.js</strong>: la primera línea es <code>meses.delete(12)</code> <strong>antes</strong> de <code>let meses = ...</code> → error &quot;Cannot access 'meses' before initialization&quot; y no sigue.</li>
-<li>❌ Además el paso 6 (&quot;elimina uno concreto&quot;) va justo después del Set de libros: es <strong><code>libros.delete(...)</code></strong>, no del Map de meses.</li>
-<li>✅ tarea1.js bien (unshift, push, <code>splice(2, 1)</code> para la tercera posición, libro repetido que no se duplica).</li>
+<li>✗ <strong>Tarea 3, tarea2.js</strong>: la primera línea es <code>meses.delete(12)</code> <strong>antes</strong> de <code>let meses = ...</code> → error &quot;Cannot access 'meses' before initialization&quot; y no sigue.</li>
+<li>✗ Además el paso 6 (&quot;elimina uno concreto&quot;) va justo después del Set de libros: es <strong><code>libros.delete(...)</code></strong>, no del Map de meses.</li>
+<li>✓ tarea1.js bien (unshift, push, <code>splice(2, 1)</code> para la tercera posición, libro repetido que no se duplica).</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>slice vs splice</summary><p><code>slice</code> copia un trozo sin tocar el original; <code>splice</code> borra (o mete) en el original.</p>
@@ -753,7 +753,7 @@ alumno.keys()  alumno.values()  alumno.entries()
 </details>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#07-javascript-bucles">07 JavaScript - bucles</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="07-javascript-bucles"><h2><a href="#07-javascript-bucles">07 JavaScript - bucles</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Un bucle <strong>repite</strong> un bloque mientras se cumpla una condición (o una vez por cada elemento).</p>
+<section class="note" id="07-javascript-bucles"><h2><a href="#07-javascript-bucles">07 JavaScript - bucles</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Un bucle <strong>repite</strong> un bloque mientras se cumpla una condición (o una vez por cada elemento).</p>
 </aside>
 <h3>Los 5 bucles</h3>
 <div class="tbl"><table>
@@ -796,10 +796,10 @@ for (let [clave, valor] of miMap) { console.log(clave, valor) }   // Map da pare
 </ul>
 <h3>Fallos típicos (y en tus archivos)</h3>
 <ul>
-<li>❌ <strong>14-loops</strong>: <code>i &lt;= numbers.length</code> → una vuelta de más y el último sale <code>undefined</code>. Es <code>i &lt; length</code> (la última posición es <code>length - 1</code>).</li>
-<li>⚠️ En un <code>while</code> con <code>continue</code>, el <code>i++</code> tiene que ir <strong>antes</strong> del <code>continue</code>; si no, se queda atascado para siempre (en tu ejercicio evaluado 2 lo pusiste bien ✅).</li>
-<li>⚠️ Si en un <code>while</code> olvidas cambiar la variable → bucle infinito.</li>
-<li>✅ <strong>Ejercicios evaluados 1 y 2</strong> (inventario con Map + Set, contraseña con <code>do while</code>, token con <code>while</code>) correctos.</li>
+<li>✗ <strong>14-loops</strong>: <code>i &lt;= numbers.length</code> → una vuelta de más y el último sale <code>undefined</code>. Es <code>i &lt; length</code> (la última posición es <code>length - 1</code>).</li>
+<li>En un <code>while</code> con <code>continue</code>, el <code>i++</code> tiene que ir <strong>antes</strong> del <code>continue</code>; si no, se queda atascado para siempre (en tu ejercicio evaluado 2 lo pusiste bien ✓).</li>
+<li>Si en un <code>while</code> olvidas cambiar la variable → bucle infinito.</li>
+<li>✓ <strong>Ejercicios evaluados 1 y 2</strong> (inventario con Map + Set, contraseña con <code>do while</code>, token con <code>while</code>) correctos.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary><code>while</code> vs <code>do while</code></summary><p><code>do while</code> siempre hace al menos una vuelta porque comprueba al final.</p>
@@ -810,7 +810,7 @@ for (let [clave, valor] of miMap) { console.log(clave, valor) }   // Map da pare
 </details>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="08-javascript-funciones-y-objetos"><h2><a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>Función</strong> = bloque de código con nombre que reutilizas. <strong>Objeto</strong> = un &quot;paquete&quot; de datos con nombre (<code>clave: valor</code>), que también puede tener funciones (métodos).</p>
+<section class="note" id="08-javascript-funciones-y-objetos"><h2><a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>Función</strong> = bloque de código con nombre que reutilizas. <strong>Objeto</strong> = un &quot;paquete&quot; de datos con nombre (<code>clave: valor</code>), que también puede tener funciones (métodos).</p>
 </aside>
 <h3>Funciones</h3>
 <pre><code class="language-js">function suma(a = 0, b = 0) {   // parámetros con valor por defecto
@@ -875,11 +875,11 @@ let p = new Persona(&quot;James&quot;, 19)               // función constructor
 </ul>
 <h3>Fallos en tus archivos</h3>
 <ul>
-<li>❌ <strong>16-functions</strong>: en <code>extern()</code> pones <code>intern</code> sin paréntesis → no se ejecuta. Es <code>intern()</code>.</li>
-<li>❌ <strong>16-functions</strong>: declaras <code>function sum</code> <strong>dos veces</strong>. En JS gana la última <strong>para todo el archivo</strong> (las funciones se &quot;suben&quot; arriba antes de ejecutar), así que <code>sum(5)</code> da <strong>5</strong>, no <code>NaN</code> como dice tu comentario (lo ejecuté). No repitas nombres.</li>
-<li>⚠️ <strong>17-ejerciciofunciones</strong>: los enunciados dicen &quot;<strong>devuelva</strong>&quot; y usas <code>console.log</code> dentro. Es <code>return</code> y el <code>console.log</code> fuera: <code>console.log(mayorNumero([4, 9, 20]))</code>. Solo el factorial está con <code>return</code>.</li>
-<li>⚠️ Contar vocales: solo cuenta minúsculas sin tilde (<code>&quot;HOLA&quot;</code> daría 0). Pasa el texto por <code>.toLowerCase()</code> y añade <code>á é í ó ú</code> al Set.</li>
-<li>✅ <strong>Tarea 23 (reservas)</strong> bien: objetos con métodos, Set, Map, funciones con defaults, <code>for of</code>, <code>switch</code> y ternarios.</li>
+<li>✗ <strong>16-functions</strong>: en <code>extern()</code> pones <code>intern</code> sin paréntesis → no se ejecuta. Es <code>intern()</code>.</li>
+<li>✗ <strong>16-functions</strong>: declaras <code>function sum</code> <strong>dos veces</strong>. En JS gana la última <strong>para todo el archivo</strong> (las funciones se &quot;suben&quot; arriba antes de ejecutar), así que <code>sum(5)</code> da <strong>5</strong>, no <code>NaN</code> como dice tu comentario (lo ejecuté). No repitas nombres.</li>
+<li><strong>17-ejerciciofunciones</strong>: los enunciados dicen &quot;<strong>devuelva</strong>&quot; y usas <code>console.log</code> dentro. Es <code>return</code> y el <code>console.log</code> fuera: <code>console.log(mayorNumero([4, 9, 20]))</code>. Solo el factorial está con <code>return</code>.</li>
+<li>Contar vocales: solo cuenta minúsculas sin tilde (<code>&quot;HOLA&quot;</code> daría 0). Pasa el texto por <code>.toLowerCase()</code> y añade <code>á é í ó ú</code> al Set.</li>
+<li>✓ <strong>Tarea 23 (reservas)</strong> bien: objetos con métodos, Set, Map, funciones con defaults, <code>for of</code>, <code>switch</code> y ternarios.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué devuelve una función sin <code>return</code>?</summary><p><code>undefined</code>.</p>
@@ -890,7 +890,7 @@ let p = new Persona(&quot;James&quot;, 19)               // función constructor
 </details>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="09-javascript-en-la-web-el-dom"><h2><a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>El <strong>DOM</strong> es la página vista desde JavaScript: cada etiqueta es un objeto que puedes <strong>buscar, crear, cambiar</strong> y al que puedes <strong>poner eventos</strong> (clic, enviar…).</p>
+<section class="note" id="09-javascript-en-la-web-el-dom"><h2><a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>El <strong>DOM</strong> es la página vista desde JavaScript: cada etiqueta es un objeto que puedes <strong>buscar, crear, cambiar</strong> y al que puedes <strong>poner eventos</strong> (clic, enviar…).</p>
 </aside>
 <h3>Conectar el JS</h3>
 <p><code>&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;</code> justo antes de <code>&lt;/body&gt;</code> → cuando se ejecuta, el HTML ya existe. (Dentro del head no encontraría los elementos, salvo con <code>defer</code>.)</p>
@@ -970,7 +970,7 @@ document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () 
   input.value = &quot;&quot;
 })
 </code></pre>
-<aside class="callout info"><p class="callout-title">ℹ️ La guía del examen</p><p>Plantea 4 retos para <code>mision.js</code> (crear filas de una tabla con bucles, pesos con Map en una función, validar un formulario, resaltar elementos con <code>classList</code>). Esta nota solo explica las herramientas; el código de los retos lo haces tú.</p>
+<aside class="callout info"><p class="callout-title">ℹLa guía del examen</p><p>Plantea 4 retos para <code>mision.js</code> (crear filas de una tabla con bucles, pesos con Map en una función, validar un formulario, resaltar elementos con <code>classList</code>). Esta nota solo explica las herramientas; el código de los retos lo haces tú.</p>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué pasa si olvidas <code>preventDefault()</code> en un submit?</summary><p>El navegador envía el formulario y recarga la página: lo que muestres desaparece.</p>

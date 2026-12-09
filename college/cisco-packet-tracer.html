@@ -111,9 +111,9 @@
 <li><a href="#labs-de-packet-tracer-redes">Labs de Packet Tracer (redes)</a></li>
 <li><a href="#chuleta-de-comandos-cisco">Chuleta de comandos Cisco</a></li>
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
-<h1 class="class-title">🌐 Cisco Packet Tracer (ASIR 2026-2027)</h1>
+<h1 class="class-title">Cisco Packet Tracer (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> montar redes en Packet Tracer. Configurar routers y switches, que todos lleguen a todos (rutas estáticas, RIP, OSPF), VLAN, switches multicapa, SSH, ACL, DHCP y NAT. Es temario de Cisco CCNA (ENSA). Las diapos de arranque son del módulo <strong>Servicios de Red e Internet</strong>.</p>
-<h2>📚 Teoría</h2>
+<h2>Teoría</h2>
 <ol>
 <li><a href="#01-router-y-switch-configuracion-basica">01 Router y switch - configuración básica</a> — modos, hostname, contraseñas, interfaces, guardar</li>
 <li><a href="#02-vlsm-y-subredes">02 VLSM y subredes</a> — tu método de la libreta, máscaras, wildcard</li>
@@ -132,19 +132,19 @@
 <li><a href="#chuleta-de-comandos-cisco">Chuleta de comandos Cisco</a> — todos los comandos en una página</li>
 </ul>
 <p>Relacionado con Ciberseguridad: <a href="ciberseguridad.html#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a> · <a href="ciberseguridad.html#09-seguridad-de-puertos-mac">09 Seguridad de puertos (MAC)</a>.</p>
-<h2>✅ Antes del examen</h2>
+<h2>Antes del examen</h2>
 <ul>
-<li>☐ Sé hacer un VLSM de memoria (tabla 2ⁿ − 2) → <a href="#02-vlsm-y-subredes">02 VLSM y subredes</a></li>
-<li>☐ Sé qué ruta gana: más específica y luego AD (0 / 1 / 110 / 120) → <a href="#03-rutas-estaticas">03 Rutas estáticas</a></li>
-<li>☐ Sé configurar OSPF con wildcard, router-id y comprobar FULL → <a href="#05-ospf">05 OSPF</a></li>
-<li>☐ Sé router-on-a-stick y SVI con <code>ip routing</code> → <a href="#06-vlan-trunk-y-router-on-a-stick">06 VLAN, trunk y router-on-a-stick</a> · <a href="#07-switch-multicapa-svi-y-puertos-enrutados">07 Switch multicapa - SVI y puertos enrutados</a></li>
-<li>☐ Sé los 6 pasos de SSH + access-class → <a href="#08-ssh-y-acceso-remoto">08 SSH y acceso remoto</a></li>
-<li>☐ Sé dónde va cada ACL y las wildcards de &quot;las N primeras&quot; e impares → <a href="#09-acl">09 ACL</a></li>
-<li>☐ Arreglé los fallos de mis labs → <a href="#labs-de-packet-tracer-redes">Labs de Packet Tracer (redes)</a></li>
+<li>Sé hacer un VLSM de memoria (tabla 2ⁿ − 2) → <a href="#02-vlsm-y-subredes">02 VLSM y subredes</a></li>
+<li>Sé qué ruta gana: más específica y luego AD (0 / 1 / 110 / 120) → <a href="#03-rutas-estaticas">03 Rutas estáticas</a></li>
+<li>Sé configurar OSPF con wildcard, router-id y comprobar FULL → <a href="#05-ospf">05 OSPF</a></li>
+<li>Sé router-on-a-stick y SVI con <code>ip routing</code> → <a href="#06-vlan-trunk-y-router-on-a-stick">06 VLAN, trunk y router-on-a-stick</a> · <a href="#07-switch-multicapa-svi-y-puertos-enrutados">07 Switch multicapa - SVI y puertos enrutados</a></li>
+<li>Sé los 6 pasos de SSH + access-class → <a href="#08-ssh-y-acceso-remoto">08 SSH y acceso remoto</a></li>
+<li>Sé dónde va cada ACL y las wildcards de &quot;las N primeras&quot; e impares → <a href="#09-acl">09 ACL</a></li>
+<li>Arreglé los fallos de mis labs → <a href="#labs-de-packet-tracer-redes">Labs de Packet Tracer (redes)</a></li>
 </ul>
 
 <p class="lang-note" data-en="Notes are in Spanish, the language of the course. Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p><p class="actions"><a class="btn" href="cisco-packet-tracer-lab/index.html" data-en="Try my Packet Tracer labs →" data-es="Probar mis labs de Packet Tracer →">Probar mis labs de Packet Tracer →</a></p></header>
-<section class="note" id="01-router-y-switch-configuracion-basica"><h2><a href="#01-router-y-switch-configuracion-basica">01 Router y switch - configuración básica</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Lo primero en <strong>todos</strong> los labs (&quot;configuración básica&quot;): nombre, contraseñas, IPs en las interfaces y guardar.</p>
+<section class="note" id="01-router-y-switch-configuracion-basica"><h2><a href="#01-router-y-switch-configuracion-basica">01 Router y switch - configuración básica</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Lo primero en <strong>todos</strong> los labs (&quot;configuración básica&quot;): nombre, contraseñas, IPs en las interfaces y guardar.</p>
 </aside>
 <h3>Los modos del IOS</h3>
 <div class="tbl"><table>
@@ -266,7 +266,7 @@ ip default-gateway 192.168.1.1     ! sin esto solo le llegas desde su misma red
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#02-vlsm-y-subredes">02 VLSM y subredes</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="02-vlsm-y-subredes"><h2><a href="#02-vlsm-y-subredes">02 VLSM y subredes</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>VLSM</strong> = cortar una red en subredes <strong>de distinto tamaño</strong>, cada una justa para sus hosts. Se empieza siempre por la <strong>más grande</strong>.</p>
+<section class="note" id="02-vlsm-y-subredes"><h2><a href="#02-vlsm-y-subredes">02 VLSM y subredes</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>VLSM</strong> = cortar una red en subredes <strong>de distinto tamaño</strong>, cada una justa para sus hosts. Se empieza siempre por la <strong>más grande</strong>.</p>
 </aside>
 <h3>El método (el de tu libreta)</h3>
 <ol>
@@ -310,7 +310,7 @@ ip default-gateway 192.168.1.1     ! sin esto solo le llegas desde su misma red
 </tr>
 </tbody>
 </table></div>
-<h3>Tu ejercicio: 172.16.0.0/16 (está bien hecho ✅)</h3>
+<h3>Tu ejercicio: 172.16.0.0/16 (está bien hecho ✓)</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -367,7 +367,7 @@ ip default-gateway 192.168.1.1     ! sin esto solo le llegas desde su misma red
 </tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹ️ Te faltaban</p><p>En la libreta dejaste en blanco los rangos de las /30: son los de las 3 últimas filas. Y en la nota del lab pone <code>172.10.0.0/16</code>: es <strong>172.16</strong>.</p>
+<aside class="callout info"><p class="callout-title">ℹTe faltaban</p><p>En la libreta dejaste en blanco los rangos de las /30: son los de las 3 últimas filas. Y en la nota del lab pone <code>172.10.0.0/16</code>: es <strong>172.16</strong>.</p>
 </aside>
 <h3>Wildcard (para OSPF y ACL)</h3>
 <ul>
@@ -396,7 +396,7 @@ ip default-gateway 192.168.1.1     ! sin esto solo le llegas desde su misma red
 </tr>
 </tbody>
 </table></div>
-<aside class="callout warning"><p class="callout-title">⚠️ Ojo</p><p>En la nota de la evaluación pusiste <code>192.168.10.0/48</code>. En IPv4 el máximo es <strong>/32</strong>: era /24. (/48 y /64 son de IPv6.)</p>
+<aside class="callout warning"><p class="callout-title">Ojo</p><p>En la nota de la evaluación pusiste <code>192.168.10.0/48</code>. En IPv4 el máximo es <strong>/32</strong>: era /24. (/48 y /64 son de IPv6.)</p>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Cuántos hosts caben en una /27?</summary><p>2⁵ − 2 = 30.</p>
@@ -407,7 +407,7 @@ ip default-gateway 192.168.1.1     ! sin esto solo le llegas desde su misma red
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#03-rutas-estaticas">03 Rutas estáticas</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="03-rutas-estaticas"><h2><a href="#03-rutas-estaticas">03 Rutas estáticas</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Le dices tú al router <strong>por dónde</strong> llegar a cada red que no tiene conectada. Sirve en redes pequeñas; si algo cambia, lo cambias a mano.</p>
+<section class="note" id="03-rutas-estaticas"><h2><a href="#03-rutas-estaticas">03 Rutas estáticas</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Le dices tú al router <strong>por dónde</strong> llegar a cada red que no tiene conectada. Sirve en redes pequeñas; si algo cambia, lo cambias a mano.</p>
 </aside>
 <h3>Sintaxis</h3>
 <pre><code>ip route 192.168.5.0 255.255.255.0 192.168.7.9     ! red, máscara, IP del SIGUIENTE router
@@ -457,13 +457,13 @@ ipv6 route 2001:DB8:ACAD:12::/64 2001:DB8:ACAD:20::2
 <li>Primero gana la <strong>más específica</strong> (/26 antes que /24).</li>
 <li>Si es la misma red, gana la <strong>AD más baja</strong>.</li>
 </ol>
-<aside class="callout info"><p class="callout-title">ℹ️ No viene en tus apuntes</p><p>La tabla de AD y la ruta flotante no salen en el material, pero en tus labs se nota: en <code>Ejercicio2_mt</code> tienes RIP <strong>y</strong> OSPF a la vez → la tabla solo enseña las <strong>O</strong> (110 &lt; 120) y la estática <strong>S</strong> gana a las dos.</p>
+<aside class="callout info"><p class="callout-title">ℹNo viene en tus apuntes</p><p>La tabla de AD y la ruta flotante no salen en el material, pero en tus labs se nota: en <code>Ejercicio2_mt</code> tienes RIP <strong>y</strong> OSPF a la vez → la tabla solo enseña las <strong>O</strong> (110 &lt; 120) y la estática <strong>S</strong> gana a las dos.</p>
 </aside>
 <h3>Tus labs</h3>
 <ul>
-<li><strong>Ejercicio1_james</strong> (3 routers en triángulo): todas las rutas bien ✅. Falta lo de &quot;configuración básica&quot; (los nombres).</li>
-<li><strong>Ejercicio 2 (carpeta Ejercicio1)</strong>: la estática para ir de R1 a 192.168.1.0 por <strong>R4 → R3 → R2</strong> está bien en los tres routers ✅. Haz <code>tracert 192.168.1.2</code> desde PC0 y verás R4, R3, R2.</li>
-<li><strong>VLSM</strong> y la <strong>evaluación</strong> (4 switches multicapa en malla): estáticas por el camino más corto, todas correctas ✅.</li>
+<li><strong>Ejercicio1_james</strong> (3 routers en triángulo): todas las rutas bien ✓. Falta lo de &quot;configuración básica&quot; (los nombres).</li>
+<li><strong>Ejercicio 2 (carpeta Ejercicio1)</strong>: la estática para ir de R1 a 192.168.1.0 por <strong>R4 → R3 → R2</strong> está bien en los tres routers ✓. Haz <code>tracert 192.168.1.2</code> desde PC0 y verás R4, R3, R2.</li>
+<li><strong>VLSM</strong> y la <strong>evaluación</strong> (4 switches multicapa en malla): estáticas por el camino más corto, todas correctas ✓.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Tengo una estática y OSPF hacia la misma red. ¿Cuál se usa?</summary><p>La estática (AD 1 &lt; 110).</p>
@@ -474,7 +474,7 @@ ipv6 route 2001:DB8:ACAD:12::/64 2001:DB8:ACAD:20::2
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#04-rip">04 RIP</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="04-rip"><h2><a href="#04-rip">04 RIP</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Protocolo <strong>vector distancia</strong>: cada router le cuenta a sus vecinos qué redes conoce y a cuántos <strong>saltos</strong>. Gana el camino con menos saltos (máximo 15).</p>
+<section class="note" id="04-rip"><h2><a href="#04-rip">04 RIP</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Protocolo <strong>vector distancia</strong>: cada router le cuenta a sus vecinos qué redes conoce y a cuántos <strong>saltos</strong>. Gana el camino con menos saltos (máximo 15).</p>
 </aside>
 <h3>Configuración (RIPv2)</h3>
 <pre><code>router rip
@@ -520,10 +520,10 @@ ipv6 route 2001:DB8:ACAD:12::/64 2001:DB8:ACAD:20::2
 <p><code>show ip route</code> (líneas <strong>R</strong>, <code>[120/2]</code> = AD/saltos) · <code>show ip protocols</code> (versión, redes, AD 120).</p>
 <h3>Tu Ejercicio 2 con RIP (4 routers en anillo)</h3>
 <ul>
-<li>❌ <strong>Te falta <code>version 2</code></strong> en los 4 routers: funciona porque todo es v1 por defecto, pero el ejercicio pide RIP <strong>v2</strong>.</li>
-<li>❌ <strong>R4 no tiene IP en Gi0/0/1</strong>: los PCs 18–20 (192.168.6.0/24, gateway .6.1) no llegan a nada. Lo pusiste en el <code>network 192.168.6.0</code> del RIP, pero sin IP en la interfaz no hay nada que anunciar.</li>
-<li>⚠️ Todos se llaman <code>Router</code> (falta el hostname) y R4 no tiene <code>security passwords min-length 8</code>.</li>
-<li>✅ Contraseñas cifradas (<code>password 7 ...</code>) y la ruta estática R1→R4→R3→R2 bien.</li>
+<li>✗ <strong>Te falta <code>version 2</code></strong> en los 4 routers: funciona porque todo es v1 por defecto, pero el ejercicio pide RIP <strong>v2</strong>.</li>
+<li>✗ <strong>R4 no tiene IP en Gi0/0/1</strong>: los PCs 18–20 (192.168.6.0/24, gateway .6.1) no llegan a nada. Lo pusiste en el <code>network 192.168.6.0</code> del RIP, pero sin IP en la interfaz no hay nada que anunciar.</li>
+<li>Todos se llaman <code>Router</code> (falta el hostname) y R4 no tiene <code>security passwords min-length 8</code>.</li>
+<li>✓ Contraseñas cifradas (<code>password 7 ...</code>) y la ruta estática R1→R4→R3→R2 bien.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Por qué RIP no sirve para redes grandes?</summary><p>Máximo 15 saltos, converge lento y solo mira saltos (no la velocidad del enlace).</p>
@@ -534,7 +534,7 @@ ipv6 route 2001:DB8:ACAD:12::/64 2001:DB8:ACAD:20::2
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#05-ospf">05 OSPF</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="05-ospf"><h2><a href="#05-ospf">05 OSPF</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Protocolo de <strong>estado de enlace</strong>: cada router conoce el mapa entero del área y calcula el mejor camino con <strong>SPF (Dijkstra)</strong> según el <strong>costo</strong>. Converge rápido y escala mejor que RIP.</p>
+<section class="note" id="05-ospf"><h2><a href="#05-ospf">05 OSPF</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Protocolo de <strong>estado de enlace</strong>: cada router conoce el mapa entero del área y calcula el mejor camino con <strong>SPF (Dijkstra)</strong> según el <strong>costo</strong>. Converge rápido y escala mejor que RIP.</p>
 </aside>
 <h3>Configuración (área única)</h3>
 <pre><code>router ospf 1                              ! el 1 es local: puede ser distinto en cada router
@@ -608,11 +608,11 @@ interface g0/0/0
 </code></pre>
 <h3>Tus labs</h3>
 <ul>
-<li><strong>ejercicio3</strong> y <strong>Ejercicio2_mt</strong>: OSPF perfecto ✅ (router-id 1.1.1.1 / 2.2.2.2 / 3.3.3.3, wildcards bien).</li>
+<li><strong>ejercicio3</strong> y <strong>Ejercicio2_mt</strong>: OSPF perfecto ✓ (router-id 1.1.1.1 / 2.2.2.2 / 3.3.3.3, wildcards bien).</li>
 <li><strong>SSH_mt</strong>, <strong>James-Laude-1</strong> y el <strong>Repaso</strong>: usas <strong>area 1</strong> en todos → funciona (es un área única), pero lo correcto en área única es <strong>area 0</strong>.</li>
-<li>Tus notas de OSPF (<code>mis-notas-ospf</code>) están bien. Corrigen justo los fallos de los apuntes del profe 👇</li>
+<li>Tus notas de OSPF (<code>mis-notas-ospf</code>) están bien. Corrigen justo los fallos de los apuntes del profe ↓</li>
 </ul>
-<aside class="callout warning"><p class="callout-title">⚠️ Errores en los apuntes de clase</p><ul>
+<aside class="callout warning"><p class="callout-title">Errores en los apuntes de clase</p><ul>
 <li>&quot;El process-id tiene que ser el mismo en todos&quot;: <strong>no</strong>, es local.</li>
 <li>&quot;Hello/dead no tienen que coincidir&quot;: <strong>sí tienen que coincidir</strong> (lo copiaron de EIGRP).</li>
 <li>&quot;costo 1562 kbps&quot;: el costo <strong>no tiene unidades</strong> (1562 = 100 000 ÷ 64).</li>
@@ -631,7 +631,7 @@ interface g0/0/0
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#06-vlan-trunk-y-router-on-a-stick">06 VLAN, trunk y router-on-a-stick</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="06-vlan-trunk-y-router-on-a-stick"><h2><a href="#06-vlan-trunk-y-router-on-a-stick">06 VLAN, trunk y router-on-a-stick</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p><strong>VLAN</strong> = partir un switch en varias redes separadas. Para que dos VLAN se hablen hace falta <strong>routing</strong>: un router con subinterfaces (router-on-a-stick) o un switch multicapa (ver <a href="#07-switch-multicapa-svi-y-puertos-enrutados">07 Switch multicapa - SVI y puertos enrutados</a>).</p>
+<section class="note" id="06-vlan-trunk-y-router-on-a-stick"><h2><a href="#06-vlan-trunk-y-router-on-a-stick">06 VLAN, trunk y router-on-a-stick</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>VLAN</strong> = partir un switch en varias redes separadas. Para que dos VLAN se hablen hace falta <strong>routing</strong>: un router con subinterfaces (router-on-a-stick) o un switch multicapa (ver <a href="#07-switch-multicapa-svi-y-puertos-enrutados">07 Switch multicapa - SVI y puertos enrutados</a>).</p>
 </aside>
 <h3>En una línea</h3>
 <div class="tbl"><table>
@@ -689,13 +689,13 @@ interface g0/0/0.20
 <p><code>show vlan brief</code> (VLAN y puertos de acceso) · <code>show interfaces trunk</code> · en el router <code>show ip interface brief</code> (las .10, .20…).</p>
 <h3>Tus labs</h3>
 <ul>
-<li><strong>Repaso (OSPF + VLAN)</strong>: router-on-a-stick en R1, R2 y R3, trunks, VLAN con nombre en todos los switches ✅. Inter-VLAN y redes remotas funcionan.
+<li><strong>Repaso (OSPF + VLAN)</strong>: router-on-a-stick en R1, R2 y R3, trunks, VLAN con nombre en todos los switches ✓. Inter-VLAN y redes remotas funcionan.
 <ul>
-<li>⚠️ Los switches de gestión (Sw1–Sw5, SL3-1/2) tienen IP en su SVI pero <strong>ningún <code>ip default-gateway</code></strong> → desde otra VLAN no puedes hacerles SSH ni ping (la respuesta no vuelve). Pruébalo en el lab interactivo: PC6 → 192.168.90.254.</li>
-<li>⚠️ SL3-1 no tiene <code>ip ssh version 2</code> (los demás sí).</li>
+<li>Los switches de gestión (Sw1–Sw5, SL3-1/2) tienen IP en su SVI pero <strong>ningún <code>ip default-gateway</code></strong> → desde otra VLAN no puedes hacerles SSH ni ping (la respuesta no vuelve). Pruébalo en el lab interactivo: PC6 → 192.168.90.254.</li>
+<li>SL3-1 no tiene <code>ip ssh version 2</code> (los demás sí).</li>
 </ul>
 </li>
-<li><strong>VLSM</strong>: subinterfaces .8 a .18 con IPv4 e IPv6 y trunk en los multicapa ✅.</li>
+<li><strong>VLSM</strong>: subinterfaces .8 a .18 con IPv4 e IPv6 y trunk en los multicapa ✓.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué pasa si el puerto del switch hacia el router está en acceso?</summary><p>Solo pasa una VLAN sin etiqueta: las subinterfaces no reciben nada.</p>
@@ -706,7 +706,7 @@ interface g0/0/0.20
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#07-switch-multicapa-svi-y-puertos-enrutados">07 Switch multicapa - SVI y puertos enrutados</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="07-switch-multicapa-svi-y-puertos-enrutados"><h2><a href="#07-switch-multicapa-svi-y-puertos-enrutados">07 Switch multicapa - SVI y puertos enrutados</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Un <strong>switch multicapa</strong> (3560/3650) es switch <strong>y</strong> router a la vez: hace las VLAN y además enruta entre ellas sin necesitar un router aparte.</p>
+<section class="note" id="07-switch-multicapa-svi-y-puertos-enrutados"><h2><a href="#07-switch-multicapa-svi-y-puertos-enrutados">07 Switch multicapa - SVI y puertos enrutados</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Un <strong>switch multicapa</strong> (3560/3650) es switch <strong>y</strong> router a la vez: hace las VLAN y además enruta entre ellas sin necesitar un router aparte.</p>
 </aside>
 <h3>¿Cuál uso?</h3>
 <div class="tbl"><table>
@@ -751,16 +751,16 @@ ip route 0.0.0.0 0.0.0.0 192.168.100.2   ! con ip routing se usa esto, no ip def
 <h3>Tus labs</h3>
 <p><strong>James-Macalintal-Laude-1</strong> (3 multicapa + OSPF + SSH + ACL):</p>
 <ul>
-<li>❌ <strong>MS2 <code>interface Vlan40</code> sin IP</strong> → los PCs de la VLAN 40 (gateway 192.168.40.1) no salen de su VLAN. Arreglo: <code>interface vlan 40</code> → <code>ip address 192.168.40.1 255.255.255.0</code>.</li>
-<li>✅ SVIs, puertos enrutados con OSPF punto a punto, SSH y VLAN con nombre.</li>
-<li>⚠️ OSPF en area 1 (mejor area 0) y la VLAN 40 se llama <code>RRH</code> (en tu tabla pone RRHH).</li>
+<li>✗ <strong>MS2 <code>interface Vlan40</code> sin IP</strong> → los PCs de la VLAN 40 (gateway 192.168.40.1) no salen de su VLAN. Arreglo: <code>interface vlan 40</code> → <code>ip address 192.168.40.1 255.255.255.0</code>.</li>
+<li>✓ SVIs, puertos enrutados con OSPF punto a punto, SSH y VLAN con nombre.</li>
+<li>OSPF en area 1 (mejor area 0) y la VLAN 40 se llama <code>RRH</code> (en tu tabla pone RRHH).</li>
 </ul>
 <p><strong>Evaluación (RESUMEN-1)</strong>, 4 multicapa en malla con estáticas:</p>
 <ul>
-<li>❌ <strong>PC7 = 192.160.100.3</strong> y <strong>PC10 = 192.160.120.2</strong> → pusiste <strong>160</strong> en vez de <strong>168</strong>. No llegan ni a su gateway.</li>
-<li>❌ <strong>SM2 no tiene <code>ipv6 unicast-routing</code></strong> (los otros 3 sí) → el IPv6 de las VLAN 40-50-60 no se enruta.</li>
-<li>⚠️ Tu nota dice <code>ipv6 route ::/2001:DB8:ACAD:60::1/64</code>. Está mal escrito: sería <code>ipv6 route ::/0 2001:DB8:DCAD:60::1</code> (y es <strong>DCAD</strong>, no ACAD). En un multicapa con <code>ipv6 unicast-routing</code> ni siquiera hace falta, porque ya enruta.</li>
-<li>✅ Las 9 estáticas de cada switch van por el camino más corto.</li>
+<li>✗ <strong>PC7 = 192.160.100.3</strong> y <strong>PC10 = 192.160.120.2</strong> → pusiste <strong>160</strong> en vez de <strong>168</strong>. No llegan ni a su gateway.</li>
+<li>✗ <strong>SM2 no tiene <code>ipv6 unicast-routing</code></strong> (los otros 3 sí) → el IPv6 de las VLAN 40-50-60 no se enruta.</li>
+<li>Tu nota dice <code>ipv6 route ::/2001:DB8:ACAD:60::1/64</code>. Está mal escrito: sería <code>ipv6 route ::/0 2001:DB8:DCAD:60::1</code> (y es <strong>DCAD</strong>, no ACAD). En un multicapa con <code>ipv6 unicast-routing</code> ni siquiera hace falta, porque ya enruta.</li>
+<li>✓ Las 9 estáticas de cada switch van por el camino más corto.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué hace <code>no switchport</code>?</summary><p>Convierte el puerto en un puerto de capa 3 (como el de un router), donde se puede poner una IP.</p>
@@ -771,7 +771,7 @@ ip route 0.0.0.0 0.0.0.0 192.168.100.2   ! con ip routing se usa esto, no ip def
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#08-ssh-y-acceso-remoto">08 SSH y acceso remoto</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="08-ssh-y-acceso-remoto"><h2><a href="#08-ssh-y-acceso-remoto">08 SSH y acceso remoto</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Entrar a un router o switch <strong>desde otro equipo</strong> para configurarlo. <strong>SSH</strong> va cifrado; Telnet va en claro (no usarlo).</p>
+<section class="note" id="08-ssh-y-acceso-remoto"><h2><a href="#08-ssh-y-acceso-remoto">08 SSH y acceso remoto</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Entrar a un router o switch <strong>desde otro equipo</strong> para configurarlo. <strong>SSH</strong> va cifrado; Telnet va en claro (no usarlo).</p>
 </aside>
 <h3>Los 6 pasos (router o switch)</h3>
 <pre><code>hostname R1                          ! 1. nombre (no vale &quot;Router&quot;)
@@ -821,14 +821,14 @@ line vty 0 4
 </table></div>
 <h3>Tus labs</h3>
 <ul>
-<li><strong>ejemplo ssh / SSH_mt</strong>: los 6 pasos bien en routers y switches ✅.
+<li><strong>ejemplo ssh / SSH_mt</strong>: los 6 pasos bien en routers y switches ✓.
 <ul>
-<li>⚠️ En <strong>SSH_mt</strong> el usuario es <code>password 0 1234</code> (en claro). Usa <code>secret</code>.</li>
-<li>❌ En <strong>SSH_mt</strong> dos PCs están mal: <strong>PC10</strong> tiene 192.168.3.2 con gateway <strong>192.168.3.2</strong> (¡él mismo!) y <strong>PC11</strong> tiene 192.168.3.3, pero los dos están en el switch de <strong>192.168.2.0</strong> (R3). Además repiten las IPs de PC14 y PC13.</li>
+<li>En <strong>SSH_mt</strong> el usuario es <code>password 0 1234</code> (en claro). Usa <code>secret</code>.</li>
+<li>✗ En <strong>SSH_mt</strong> dos PCs están mal: <strong>PC10</strong> tiene 192.168.3.2 con gateway <strong>192.168.3.2</strong> (¡él mismo!) y <strong>PC11</strong> tiene 192.168.3.3, pero los dos están en el switch de <strong>192.168.2.0</strong> (R3). Además repiten las IPs de PC14 y PC13.</li>
 </ul>
 </li>
-<li><strong>VLSM</strong>: <code>access-class ADMIN-SSH</code> bien hecho ✅, pero creaste <code>ADMIN-SSH6</code> y <strong>no la aplicaste</strong> (falta <code>ipv6 access-class ADMIN-SSH6 in</code>) → por IPv6 entra cualquiera.</li>
-<li><strong>Evaluación</strong>: <code>ADMIN-VTY-IPV4</code> bien ✅, pero <code>ADMIN-VTY-IPV6</code> es <code>permit ipv6 any any</code> → no filtra nada. Debería permitir solo 2001:DB8:DCAD:30::/64, :60::, :90:: y :120::.</li>
+<li><strong>VLSM</strong>: <code>access-class ADMIN-SSH</code> bien hecho ✓, pero creaste <code>ADMIN-SSH6</code> y <strong>no la aplicaste</strong> (falta <code>ipv6 access-class ADMIN-SSH6 in</code>) → por IPv6 entra cualquiera.</li>
+<li><strong>Evaluación</strong>: <code>ADMIN-VTY-IPV4</code> bien ✓, pero <code>ADMIN-VTY-IPV6</code> es <code>permit ipv6 any any</code> → no filtra nada. Debería permitir solo 2001:DB8:DCAD:30::/64, :60::, :90:: y :120::.</li>
 <li><strong>ejercicio3</strong>: el SSH está por hacer: aplica los 6 pasos en los 3 routers y los 6 switches.</li>
 </ul>
 <h3>Test rápido</h3>
@@ -840,7 +840,7 @@ line vty 0 4
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#09-acl">09 ACL</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="09-acl"><h2><a href="#09-acl">09 ACL</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Lista de reglas <strong>permit / deny</strong> que el router mira en orden para dejar pasar o tirar paquetes. <strong>La primera que coincide manda</strong>, y al final hay un <strong>deny any invisible</strong>.</p>
+<section class="note" id="09-acl"><h2><a href="#09-acl">09 ACL</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Lista de reglas <strong>permit / deny</strong> que el router mira en orden para dejar pasar o tirar paquetes. <strong>La primera que coincide manda</strong>, y al final hay un <strong>deny any invisible</strong>.</p>
 </aside>
 <h3>Los dos tipos</h3>
 <div class="tbl"><table>
@@ -968,9 +968,9 @@ interface g0/0/1
 </details>
 <h3>Tus labs</h3>
 <ul>
-<li><strong>James-Laude-1, 8.1</strong>: las 17 primeras IP con <code>0.0.0.15</code> + <code>host .16</code> ✅, cerca del origen ✅.</li>
-<li><strong>James-Laude-1, 8.2</strong>: ❌ pusiste <code>192.168.70.0 0.0.0.63</code> = <strong>64</strong> direcciones (.0–.63), y te piden los 36 primeros. Usa las 3 líneas de la tabla de arriba.</li>
-<li><strong>Evaluación</strong>: <code>BLOCK-10-2-TO-80</code> (DNS udp+tcp, www, telnet) en la Vlan10 <code>in</code> ✅.</li>
+<li><strong>James-Laude-1, 8.1</strong>: las 17 primeras IP con <code>0.0.0.15</code> + <code>host .16</code> ✓, cerca del origen ✓.</li>
+<li><strong>James-Laude-1, 8.2</strong>: ✗ pusiste <code>192.168.70.0 0.0.0.63</code> = <strong>64</strong> direcciones (.0–.63), y te piden los 36 primeros. Usa las 3 líneas de la tabla de arriba.</li>
+<li><strong>Evaluación</strong>: <code>BLOCK-10-2-TO-80</code> (DNS udp+tcp, www, telnet) en la Vlan10 <code>in</code> ✓.</li>
 <li>Pruébalo en el lab interactivo: <code>test http 192.168.70.2</code> desde VLAN50 → bloqueado por ACL_8_2.</li>
 </ul>
 <h3>Ejercicio 3 resuelto (ACL que faltan)</h3>
@@ -1004,7 +1004,7 @@ ip access-list extended ACL3
 interface g0/0/0
  ip access-group ACL3 in
 </code></pre>
-<aside class="callout warning"><p class="callout-title">⚠️ Errores en los apuntes</p><ul>
+<aside class="callout warning"><p class="callout-title">Errores en los apuntes</p><ul>
 <li>Diapo 22: <code>access-list 1 permit ip 192.168.10.0 ...</code> → una estándar <strong>no lleva protocolo</strong>: <code>access-list 1 permit 192.168.10.0 0.0.0.255</code>.</li>
 <li>&quot;la sentencia explícita deny all&quot;: lo explícito es el <code>permit ip any any</code>; el deny all es <strong>implícito</strong>.</li>
 </ul>
@@ -1018,7 +1018,7 @@ interface g0/0/0
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#10-dhcp">10 DHCP</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="10-dhcp"><h2><a href="#10-dhcp">10 DHCP</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>El router reparte solo IP, máscara, puerta de enlace y DNS a los PCs. Si el servidor DHCP está en <strong>otra red</strong>, el router hace de <strong>relay</strong>.</p>
+<section class="note" id="10-dhcp"><h2><a href="#10-dhcp">10 DHCP</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>El router reparte solo IP, máscara, puerta de enlace y DNS a los PCs. Si el servidor DHCP está en <strong>otra red</strong>, el router hace de <strong>relay</strong>.</p>
 </aside>
 <h3>DORA (cómo pide IP un PC)</h3>
 <div class="tbl"><table>
@@ -1080,7 +1080,7 @@ interface g0/0/0
  ipv6 dhcp server V6
  ipv6 nd managed-config-flag        ! flag M: &quot;pide la dirección por DHCPv6&quot;
 </code></pre>
-<aside class="callout info"><p class="callout-title">ℹ️ Ojo con los apuntes</p><p>Al DHCPv6 le faltan los dos últimos comandos (asociar el pool y el flag M). Y es <code>dns-server</code>, con guion, y <code>show ip dhcp server statistics</code>, completo.</p>
+<aside class="callout info"><p class="callout-title">ℹOjo con los apuntes</p><p>Al DHCPv6 le faltan los dos últimos comandos (asociar el pool y el flag M). Y es <code>dns-server</code>, con guion, y <code>show ip dhcp server statistics</code>, completo.</p>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Para qué sirve <code>ip helper-address</code>?</summary><p>Para reenviar los DHCP Discover (broadcast) a un servidor que está en otra red.</p>
@@ -1089,7 +1089,7 @@ interface g0/0/0
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a> · Siguiente: <a href="#11-nat-y-pat">11 NAT y PAT</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="11-nat-y-pat"><h2><a href="#11-nat-y-pat">11 NAT y PAT</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Las IP privadas (192.168.x.x…) no salen a Internet: el router de frontera las <strong>cambia por una pública</strong>. Así se ahorran IPv4 públicas y de paso se esconde la red interna.</p>
+<section class="note" id="11-nat-y-pat"><h2><a href="#11-nat-y-pat">11 NAT y PAT</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Las IP privadas (192.168.x.x…) no salen a Internet: el router de frontera las <strong>cambia por una pública</strong>. Así se ahorran IPv4 públicas y de paso se esconde la red interna.</p>
 </aside>
 <h3>Privadas (RFC 1918)</h3>
 <p><code>10.0.0.0/8</code> · <code>172.16.0.0/12</code> · <code>192.168.0.0/16</code>.</p>
@@ -1168,14 +1168,14 @@ ip nat inside source static tcp 192.168.10.254 80 209.165.200.225 8080   ! reenv
 </code></pre>
 <h3>Comprobar</h3>
 <p><code>show ip nat translations</code> · <code>show ip nat statistics</code> · <code>clear ip nat translation *</code> · <code>debug ip nat</code>.</p>
-<aside class="callout warning"><p class="callout-title">⚠️ Errores en los apuntes</p><ul>
+<aside class="callout warning"><p class="callout-title">Errores en los apuntes</p><ul>
 <li>Al pool del &quot;método 2&quot; le falta la máscara: <code>... netmask 255.255.255.224</code>.</li>
 <li>Es <code>clear ip nat translation *</code> (en <strong>singular</strong>).</li>
 <li>&quot;misma IP global <strong>externa</strong>&quot; → es global <strong>interna</strong> (inside global).</li>
 <li>En el ejemplo de R2 el pool empieza en .128 (dirección de red de esa /30) y la estática usa .131 (su broadcast). En tu lab usa direcciones válidas.</li>
 </ul>
 </aside>
-<aside class="callout info"><p class="callout-title">ℹ️ No lo simula el lab interactivo</p><p>Ninguno de tus .pkt de esta clase tiene NAT, y el simulador del portfolio tampoco lo hace.</p>
+<aside class="callout info"><p class="callout-title">ℹNo lo simula el lab interactivo</p><p>Ninguno de tus .pkt de esta clase tiene NAT, y el simulador del portfolio tampoco lo hace.</p>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>NAT vs PAT</summary><p>NAT cambia solo la IP (1:1). PAT cambia IP y puerto, y así mete a muchos en una sola pública.</p>
@@ -1186,7 +1186,7 @@ ip nat inside source static tcp 192.168.10.254 80 209.165.200.225 8080   ! reenv
 </details>
 <p>Related: <a href="cisco-packet-tracer.html">Cisco Packet Tracer</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="labs-de-packet-tracer-redes"><h2><a href="#labs-de-packet-tracer-redes">Labs de Packet Tracer (redes)</a></h2><p>Tus <code>.pkt</code> de esta clase, qué es cada uno y cómo está. 🎮 = está en el <a href="cisco-packet-tracer-lab/index.html">lab interactivo</a>.</p>
+<section class="note" id="labs-de-packet-tracer-redes"><h2><a href="#labs-de-packet-tracer-redes">Labs de Packet Tracer (redes)</a></h2><p>Tus <code>.pkt</code> de esta clase, qué es cada uno y cómo está. [lab] = está en el <a href="cisco-packet-tracer-lab/index.html">lab interactivo</a>.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1197,29 +1197,29 @@ ip nat inside source static tcp 192.168.10.254 80 209.165.200.225 8080   ! reenv
 </thead>
 <tbody>
 <tr>
-<td>🎮 <strong>Premier_dia</strong></td>
+<td>[lab] <strong>Premier_dia</strong></td>
 <td>2 PCs + switch + router: el primer día</td>
-<td>✅ contraseñas y hostname <code>r1</code></td>
+<td>✓ contraseñas y hostname <code>r1</code></td>
 </tr>
 <tr>
-<td>🎮 <strong>ejemplo ssh</strong></td>
+<td>[lab] <strong>ejemplo ssh</strong></td>
 <td>R1 + S1 + PC0 con SSH (el ejemplo del profe)</td>
-<td>✅ solo SSH (Telnet rechazado). R1 sin <code>ip ssh version 2</code> (va igual, en 1.99)</td>
+<td>✓ solo SSH (Telnet rechazado). R1 sin <code>ip ssh version 2</code> (va igual, en 1.99)</td>
 </tr>
 <tr>
-<td>🎮 <strong>Ejercicio1_james</strong></td>
+<td>[lab] <strong>Ejercicio1_james</strong></td>
 <td>3 routers en triángulo, 6 LAN, rutas estáticas</td>
-<td>✅ rutas completas · ⚠️ falta la configuración básica (nombres, contraseñas)</td>
+<td>✓ rutas completas · falta la configuración básica (nombres, contraseñas)</td>
 </tr>
 <tr>
-<td>🎮 <strong>Ejercicio2_mt</strong> (carpeta Ejercicio1)</td>
+<td>[lab] <strong>Ejercicio2_mt</strong> (carpeta Ejercicio1)</td>
 <td>4 routers en anillo con RIP + estática R1→R4→R3→R2</td>
-<td>❌ falta <code>version 2</code> · ❌ R4 Gi0/0/1 sin IP → PCs 18–20 aislados</td>
+<td>✗ falta <code>version 2</code> · ✗ R4 Gi0/0/1 sin IP → PCs 18–20 aislados</td>
 </tr>
 <tr>
-<td>🎮 <strong>Ejercicio2_mt</strong> (PacketTraccer)</td>
+<td>[lab] <strong>Ejercicio2_mt</strong> (PacketTraccer)</td>
 <td>3 routers por Gigabit con RIP <strong>y</strong> OSPF + estática a 192.168.40.0</td>
-<td>✅ funciona. Gana OSPF (110) a RIP (120) y la estática a los dos</td>
+<td>✓ funciona. Gana OSPF (110) a RIP (120) y la estática a los dos</td>
 </tr>
 <tr>
 <td><strong>Ejercicio2_mt_copia</strong></td>
@@ -1227,34 +1227,34 @@ ip nat inside source static tcp 192.168.10.254 80 209.165.200.225 8080   ! reenv
 <td>sin configurar</td>
 </tr>
 <tr>
-<td>🎮 <strong>ejercicio3_mt</strong></td>
+<td>[lab] <strong>ejercicio3_mt</strong></td>
 <td>OSPF entre 3 routers</td>
-<td>✅ OSPF · ❌ faltan el SSH y las 3 ACL → solución en <a href="#09-acl">09 ACL</a></td>
+<td>✓ OSPF · ✗ faltan el SSH y las 3 ACL → solución en <a href="#09-acl">09 ACL</a></td>
 </tr>
 <tr>
-<td>🎮 <strong>SSH_mt</strong></td>
+<td>[lab] <strong>SSH_mt</strong></td>
 <td>OSPF (area 1) + SSH en 3 routers y 6 switches</td>
-<td>✅ SSH · ❌ PC10 y PC11 con IPs de otra red (PC10 tiene de gateway su propia IP) · ⚠️ <code>password 0</code> en claro</td>
+<td>✓ SSH · ✗ PC10 y PC11 con IPs de otra red (PC10 tiene de gateway su propia IP) · <code>password 0</code> en claro</td>
 </tr>
 <tr>
-<td>🎮 <strong>EJER_REPASO_OSPF_VLAN_SWMULTICAPA</strong></td>
+<td>[lab] <strong>EJER_REPASO_OSPF_VLAN_SWMULTICAPA</strong></td>
 <td>router-on-a-stick con 9 VLAN + OSPF</td>
-<td>✅ inter-VLAN y redes remotas · ⚠️ switches sin <code>ip default-gateway</code> (no se gestionan desde otra VLAN)</td>
+<td>✓ inter-VLAN y redes remotas · switches sin <code>ip default-gateway</code> (no se gestionan desde otra VLAN)</td>
 </tr>
 <tr>
-<td>🎮 <strong>James-Macalintal-Laude-VLSM</strong></td>
+<td>[lab] <strong>James-Macalintal-Laude-VLSM</strong></td>
 <td>VLSM 172.16.0.0/16 + router-on-a-stick + estáticas IPv4/IPv6 + SSH solo ADMIN</td>
-<td>✅ todo conecta · ⚠️ <code>ADMIN-SSH6</code> creada pero sin aplicar</td>
+<td>✓ todo conecta · <code>ADMIN-SSH6</code> creada pero sin aplicar</td>
 </tr>
 <tr>
-<td>🎮 <strong>James-Macalintal-Laude-1</strong></td>
+<td>[lab] <strong>James-Macalintal-Laude-1</strong></td>
 <td>3 multicapa: VLAN + SVI + puertos enrutados + OSPF + SSH + ACL</td>
-<td>❌ MS2 Vlan40 sin IP · ❌ ACL 8.2 con <code>0.0.0.63</code> (son 36 equipos)</td>
+<td>✗ MS2 Vlan40 sin IP · ✗ ACL 8.2 con <code>0.0.0.63</code> (son 36 equipos)</td>
 </tr>
 <tr>
-<td>🎮 <strong>…RESUMEN-1-EVALUACION</strong></td>
+<td>[lab] <strong>…RESUMEN-1-EVALUACION</strong></td>
 <td>4 multicapa en malla, dual-stack, estáticas, SSH solo ADMIN, ACL</td>
-<td>❌ PC7 y PC10 con <code>192.160.x</code> · ❌ SM2 sin <code>ipv6 unicast-routing</code> · ⚠️ ACL IPv6 de la vty = permit any</td>
+<td>✗ PC7 y PC10 con <code>192.160.x</code> · ✗ SM2 sin <code>ipv6 unicast-routing</code> · ACL IPv6 de la vty = permit any</td>
 </tr>
 </tbody>
 </table></div>

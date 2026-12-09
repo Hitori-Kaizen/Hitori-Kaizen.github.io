@@ -104,31 +104,31 @@
 <li><a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a></li>
 <li><a href="#chuleta-sql-oracle">Chuleta SQL Oracle</a></li>
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
-<h1 class="class-title">🗄️ Base de datos (ASIR 2026-2027)</h1>
+<h1 class="class-title">Base de datos (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> administrar <strong>Oracle</strong> (SQL Developer, conectado como SYSTEM): tablespaces, tipos de datos, tablas con restricciones y, lo siguiente que toca, <strong>tipos de usuarios y contenedores</strong> (CDB y PDB).</p>
-<h2>📚 Teoría</h2>
+<h2>Teoría</h2>
 <ol>
 <li><a href="#01-oracle-por-dentro-arquitectura-y-sql">01 Oracle por dentro - arquitectura y SQL</a> — instancia, tablespace, datafile, esquema, DDL/DML/DCL/TCL</li>
 <li><a href="#02-tablespaces-y-datafiles">02 Tablespaces y datafiles</a> — crear, crecer, solo lectura, borrar</li>
 <li><a href="#03-tipos-de-datos-en-oracle">03 Tipos de datos en Oracle</a> — texto, números, fechas, intervalos</li>
 <li><a href="#04-crear-tablas-y-restricciones">04 Crear tablas y restricciones</a> — NOT NULL, CHECK, UNIQUE, PRIMARY KEY, FOREIGN KEY, IDENTITY</li>
-<li><a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a> — ⭐ lo que dijo el profe: CDB, PDB, usuarios comunes y locales, permisos</li>
+<li><a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a> — lo que dijo el profe: CDB, PDB, usuarios comunes y locales, permisos</li>
 </ol>
 <ul>
 <li><a href="#chuleta-sql-oracle">Chuleta SQL Oracle</a> — todos los comandos en una página</li>
 </ul>
-<h2>✅ Antes del examen</h2>
+<h2>Antes del examen</h2>
 <ul>
-<li>☐ Sé qué es tablespace, datafile, esquema, control file y redo log → <a href="#01-oracle-por-dentro-arquitectura-y-sql">01 Oracle por dentro - arquitectura y SQL</a></li>
-<li>☐ Sé crear un tablespace con autoextend y borrarlo con sus archivos → <a href="#02-tablespaces-y-datafiles">02 Tablespaces y datafiles</a></li>
-<li>☐ Sé escribir fechas bien (<code>DATE '2026-11-01'</code>) y los intervalos → <a href="#03-tipos-de-datos-en-oracle">03 Tipos de datos en Oracle</a></li>
-<li>☐ Sé las 5 restricciones y crear dos tablas con FOREIGN KEY → <a href="#04-crear-tablas-y-restricciones">04 Crear tablas y restricciones</a></li>
-<li>☐ Sé qué es CDB$ROOT, PDB$SEED y una PDB, y cómo saber dónde estoy → <a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a></li>
-<li>☐ Sé crear un usuario común (<code>C##</code>) y uno local (dentro de la PDB) y darles permisos → <a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a></li>
+<li>Sé qué es tablespace, datafile, esquema, control file y redo log → <a href="#01-oracle-por-dentro-arquitectura-y-sql">01 Oracle por dentro - arquitectura y SQL</a></li>
+<li>Sé crear un tablespace con autoextend y borrarlo con sus archivos → <a href="#02-tablespaces-y-datafiles">02 Tablespaces y datafiles</a></li>
+<li>Sé escribir fechas bien (<code>DATE '2026-11-01'</code>) y los intervalos → <a href="#03-tipos-de-datos-en-oracle">03 Tipos de datos en Oracle</a></li>
+<li>Sé las 5 restricciones y crear dos tablas con FOREIGN KEY → <a href="#04-crear-tablas-y-restricciones">04 Crear tablas y restricciones</a></li>
+<li>Sé qué es CDB$ROOT, PDB$SEED y una PDB, y cómo saber dónde estoy → <a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a></li>
+<li>Sé crear un usuario común (<code>C##</code>) y uno local (dentro de la PDB) y darles permisos → <a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a></li>
 </ul>
 
 <p class="lang-note" data-en="Notes are in Spanish, the language of the course. Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p></header>
-<section class="note" id="01-oracle-por-dentro-arquitectura-y-sql"><h2><a href="#01-oracle-por-dentro-arquitectura-y-sql">01 Oracle por dentro - arquitectura y SQL</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Una base de datos Oracle son <strong>archivos en disco</strong> (los datos) + una <strong>instancia</strong> (memoria y procesos que los manejan). Tú le hablas en <strong>SQL</strong>.</p>
+<section class="note" id="01-oracle-por-dentro-arquitectura-y-sql"><h2><a href="#01-oracle-por-dentro-arquitectura-y-sql">01 Oracle por dentro - arquitectura y SQL</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Una base de datos Oracle son <strong>archivos en disco</strong> (los datos) + una <strong>instancia</strong> (memoria y procesos que los manejan). Tú le hablas en <strong>SQL</strong>.</p>
 </aside>
 <h3>Las piezas</h3>
 <div class="tbl"><table>
@@ -208,7 +208,7 @@
 <ul>
 <li>Estructura ≠ datos: la tabla es la estructura; las filas que metes son los datos.</li>
 </ul>
-<aside class="callout warning"><p class="callout-title">⚠️ Ojo en SQL Developer</p><p>Los <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code> <strong>no se guardan</strong> hasta que haces <code>COMMIT</code> (otra sesión no los ve). Los DDL (<code>CREATE</code>, <code>DROP</code>…) sí se guardan solos.</p>
+<aside class="callout warning"><p class="callout-title">Ojo en SQL Developer</p><p>Los <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code> <strong>no se guardan</strong> hasta que haces <code>COMMIT</code> (otra sesión no los ve). Los DDL (<code>CREATE</code>, <code>DROP</code>…) sí se guardan solos.</p>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Tablespace vs datafile</summary><p>El tablespace es lógico (el cajón); el datafile es el archivo físico donde van los datos.</p>
@@ -221,7 +221,7 @@
 </details>
 <p>Related: <a href="base-de-datos.html">Base de datos</a> · Siguiente: <a href="#02-tablespaces-y-datafiles">02 Tablespaces y datafiles</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="02-tablespaces-y-datafiles"><h2><a href="#02-tablespaces-y-datafiles">02 Tablespaces y datafiles</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Un <strong>tablespace</strong> es un cajón con nombre donde Oracle guarda tablas. Por debajo, cada cajón son uno o más <strong>datafiles</strong> (<code>.dbf</code>) en el disco.</p>
+<section class="note" id="02-tablespaces-y-datafiles"><h2><a href="#02-tablespaces-y-datafiles">02 Tablespaces y datafiles</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Un <strong>tablespace</strong> es un cajón con nombre donde Oracle guarda tablas. Por debajo, cada cajón son uno o más <strong>datafiles</strong> (<code>.dbf</code>) en el disco.</p>
 </aside>
 <h3>Los tipos</h3>
 <div class="tbl"><table>
@@ -272,12 +272,12 @@ SELECT file_name, tablespace_name, bytes/1024/1024 AS mb FROM dba_data_files;  -
 </code></pre>
 <h3>Ojo en tus apuntes</h3>
 <ul>
-<li>❌ <code>ALTER TABLESPACE tbs_01 ADD DATAFILE 'tbs_f1.dbf'</code> → <strong>ese archivo ya existe</strong> (es el del CREATE): da <strong>ORA-01537</strong>. El nuevo necesita otro nombre.</li>
-<li>⚠️ <code>ALTER DATABASE DATAFILE 'tbs_f1.dbf' OFFLINE</code> solo funciona si la BD está en modo <strong>ARCHIVELOG</strong>. Si no (XE viene en NOARCHIVELOG), da <strong>ORA-01145</strong>. Usa <code>ALTER TABLESPACE tbs_01 OFFLINE</code>.</li>
-<li>⚠️ <code>RESIZE 50M</code> (más pequeño) falla si ya hay datos más allá de los 50 MB.</li>
-<li>⚠️ <code>DROP TABLESPACE tbs_01</code> a secas falla si tiene tablas y deja el <code>.dbf</code> en el disco → <code>INCLUDING CONTENTS AND DATAFILES</code>.</li>
-<li>ℹ️ <code>'diskb:tbs_f2.dbf'</code> viene del ejemplo de la documentación de Oracle (rutas de otro sistema). En Windows/Linux pon solo el nombre o una ruta normal.</li>
-<li>ℹ️ Los tablespaces son <strong>de cada contenedor</strong>: si estás conectado a la raíz (CDB$ROOT) se crean ahí, no en la PDB → <a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a>.</li>
+<li>✗ <code>ALTER TABLESPACE tbs_01 ADD DATAFILE 'tbs_f1.dbf'</code> → <strong>ese archivo ya existe</strong> (es el del CREATE): da <strong>ORA-01537</strong>. El nuevo necesita otro nombre.</li>
+<li><code>ALTER DATABASE DATAFILE 'tbs_f1.dbf' OFFLINE</code> solo funciona si la BD está en modo <strong>ARCHIVELOG</strong>. Si no (XE viene en NOARCHIVELOG), da <strong>ORA-01145</strong>. Usa <code>ALTER TABLESPACE tbs_01 OFFLINE</code>.</li>
+<li><code>RESIZE 50M</code> (más pequeño) falla si ya hay datos más allá de los 50 MB.</li>
+<li><code>DROP TABLESPACE tbs_01</code> a secas falla si tiene tablas y deja el <code>.dbf</code> en el disco → <code>INCLUDING CONTENTS AND DATAFILES</code>.</li>
+<li>ℹ<code>'diskb:tbs_f2.dbf'</code> viene del ejemplo de la documentación de Oracle (rutas de otro sistema). En Windows/Linux pon solo el nombre o una ruta normal.</li>
+<li>ℹLos tablespaces son <strong>de cada contenedor</strong>: si estás conectado a la raíz (CDB$ROOT) se crean ahí, no en la PDB → <a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a>.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué tablespace usa un <code>ORDER BY</code> enorme?</summary><p>El temporal (TEMP).</p>
@@ -288,7 +288,7 @@ SELECT file_name, tablespace_name, bytes/1024/1024 AS mb FROM dba_data_files;  -
 </details>
 <p>Related: <a href="base-de-datos.html">Base de datos</a> · Siguiente: <a href="#03-tipos-de-datos-en-oracle">03 Tipos de datos en Oracle</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="03-tipos-de-datos-en-oracle"><h2><a href="#03-tipos-de-datos-en-oracle">03 Tipos de datos en Oracle</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Cada columna tiene un <strong>tipo</strong>: qué se puede guardar en ella y cuánto ocupa.</p>
+<section class="note" id="03-tipos-de-datos-en-oracle"><h2><a href="#03-tipos-de-datos-en-oracle">03 Tipos de datos en Oracle</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Cada columna tiene un <strong>tipo</strong>: qué se puede guardar en ella y cuánto ocupa.</p>
 </aside>
 <h3>Texto</h3>
 <div class="tbl"><table>
@@ -400,11 +400,11 @@ SYSDATE · SYSTIMESTAMP · CURRENT_TIMESTAMP     -- ahora (servidor / con zona /
 </code></pre>
 <h3>Ojo en tus apuntes</h3>
 <ul>
-<li>❌ <code>date'26-11-01'</code> <strong>no</strong> es 2026: el literal <code>DATE</code> siempre es <code>AAAA-MM-DD</code>, así que es el año <strong>26</strong> (hace 2000 años). Escribe <code>DATE '2026-11-01'</code>.</li>
-<li>⚠️ <code>'01-nov-26'</code> funciona porque Oracle lo convierte con tu configuración (<code>NLS_DATE_FORMAT</code>). En otro PC puede fallar. Mejor <code>DATE '…'</code> o <code>TO_DATE('01/11/2026', 'DD/MM/YYYY')</code>.</li>
-<li>❌ En <code>TIMESTAMP WITH LOCAL TIME ZONE</code>, el <code>+08:00</code> <strong>no &quot;suma horas&quot;</strong>: dice en qué zona estaba esa hora y Oracle la <strong>convierte</strong> a la tuya. Las 10:00 en +08:00 son las 03:00 en España en noviembre (+01:00): resta 7 horas.</li>
-<li>❌ &quot;Más opciones&quot;: <code>INTERVAL '10 10:05:02.111' DAY TO SECOND(3)</code> y <code>INTERVAL '9:30' HOUR TO MINUTE</code> en la columna <code>exp_emp</code>, que es <code>YEAR TO MONTH</code> → error de tipos. Necesitan una columna <code>INTERVAL DAY TO SECOND</code>.</li>
-<li>ℹ️ &quot;nvarchar2 es el principal&quot;: lo es en clase; en general Oracle recomienda <code>VARCHAR2</code> (con una BD en AL32UTF8 también guarda tildes y emojis).</li>
+<li>✗ <code>date'26-11-01'</code> <strong>no</strong> es 2026: el literal <code>DATE</code> siempre es <code>AAAA-MM-DD</code>, así que es el año <strong>26</strong> (hace 2000 años). Escribe <code>DATE '2026-11-01'</code>.</li>
+<li><code>'01-nov-26'</code> funciona porque Oracle lo convierte con tu configuración (<code>NLS_DATE_FORMAT</code>). En otro PC puede fallar. Mejor <code>DATE '…'</code> o <code>TO_DATE('01/11/2026', 'DD/MM/YYYY')</code>.</li>
+<li>✗ En <code>TIMESTAMP WITH LOCAL TIME ZONE</code>, el <code>+08:00</code> <strong>no &quot;suma horas&quot;</strong>: dice en qué zona estaba esa hora y Oracle la <strong>convierte</strong> a la tuya. Las 10:00 en +08:00 son las 03:00 en España en noviembre (+01:00): resta 7 horas.</li>
+<li>✗ &quot;Más opciones&quot;: <code>INTERVAL '10 10:05:02.111' DAY TO SECOND(3)</code> y <code>INTERVAL '9:30' HOUR TO MINUTE</code> en la columna <code>exp_emp</code>, que es <code>YEAR TO MONTH</code> → error de tipos. Necesitan una columna <code>INTERVAL DAY TO SECOND</code>.</li>
+<li>ℹ&quot;nvarchar2 es el principal&quot;: lo es en clase; en general Oracle recomienda <code>VARCHAR2</code> (con una BD en AL32UTF8 también guarda tildes y emojis).</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>CHAR(10) vs VARCHAR2(10) guardando &quot;hola&quot;</summary><p>CHAR ocupa 10 (rellena con espacios); VARCHAR2 ocupa 4.</p>
@@ -415,7 +415,7 @@ SYSDATE · SYSTIMESTAMP · CURRENT_TIMESTAMP     -- ahora (servidor / con zona /
 </details>
 <p>Related: <a href="base-de-datos.html">Base de datos</a> · Siguiente: <a href="#04-crear-tablas-y-restricciones">04 Crear tablas y restricciones</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="04-crear-tablas-y-restricciones"><h2><a href="#04-crear-tablas-y-restricciones">04 Crear tablas y restricciones</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Una <strong>restricción</strong> (constraint) es una regla que Oracle comprueba en cada <code>INSERT</code>/<code>UPDATE</code>. Si no se cumple, la fila <strong>no entra</strong>.</p>
+<section class="note" id="04-crear-tablas-y-restricciones"><h2><a href="#04-crear-tablas-y-restricciones">04 Crear tablas y restricciones</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Una <strong>restricción</strong> (constraint) es una regla que Oracle comprueba en cada <code>INSERT</code>/<code>UPDATE</code>. Si no se cumple, la fila <strong>no entra</strong>.</p>
 </aside>
 <h3>Las restricciones</h3>
 <div class="tbl"><table>
@@ -502,10 +502,10 @@ SYSDATE · SYSTIMESTAMP · CURRENT_TIMESTAMP     -- ahora (servidor / con zona /
 <p><code>SELECT constraint_name, constraint_type, table_name FROM user_constraints;</code> (P = primaria, R = ajena, U = única, C = check / not null).</p>
 <h3>Ojo en tus apuntes</h3>
 <ul>
-<li>❌ <code>drop table;</code> sin nombre → error. Es <code>DROP TABLE emp;</code>.</li>
-<li>⚠️ El primer <code>drop table emp</code> y el insert del CHECK no llevan <code>;</code>: en SQL Developer, si ejecutas varias líneas juntas (F5), cada sentencia necesita su <code>;</code>.</li>
-<li>⚠️ <code>cor_emp NVARCHAR2(20)</code>: muchos correos no caben en 20 caracteres.</li>
-<li>✅ Bien: los nombres de restricción (<code>nom_emp_non</code>, <code>sal_emp_chk</code>, <code>cor_emp_uni</code>, <code>ide_emp_pk</code>), el CHECK que rechaza 900 € y el UNIQUE que rechaza el correo repetido.</li>
+<li>✗ <code>drop table;</code> sin nombre → error. Es <code>DROP TABLE emp;</code>.</li>
+<li>El primer <code>drop table emp</code> y el insert del CHECK no llevan <code>;</code>: en SQL Developer, si ejecutas varias líneas juntas (F5), cada sentencia necesita su <code>;</code>.</li>
+<li><code>cor_emp NVARCHAR2(20)</code>: muchos correos no caben en 20 caracteres.</li>
+<li>✓ Bien: los nombres de restricción (<code>nom_emp_non</code>, <code>sal_emp_chk</code>, <code>cor_emp_uni</code>, <code>ide_emp_pk</code>), el CHECK que rechaza 900 € y el UNIQUE que rechaza el correo repetido.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>PRIMARY KEY vs UNIQUE</summary><p>Las dos impiden repetidos; la PRIMARY KEY además no admite NULL y solo hay una por tabla.</p>
@@ -518,9 +518,9 @@ SYSDATE · SYSTIMESTAMP · CURRENT_TIMESTAMP     -- ahora (servidor / con zona /
 </details>
 <p>Related: <a href="base-de-datos.html">Base de datos</a> · Siguiente: <a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="05-usuarios-y-contenedores-cdb-y-pdb"><h2><a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Desde 12c, Oracle es como un <strong>edificio</strong> (la <strong>CDB</strong>) con <strong>pisos</strong> independientes (las <strong>PDB</strong>). Cada piso parece una base de datos entera. Los usuarios son <strong>comunes</strong> (llave de todo el edificio) o <strong>locales</strong> (llave de un solo piso).</p>
+<section class="note" id="05-usuarios-y-contenedores-cdb-y-pdb"><h2><a href="#05-usuarios-y-contenedores-cdb-y-pdb">05 Usuarios y contenedores (CDB y PDB)</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Desde 12c, Oracle es como un <strong>edificio</strong> (la <strong>CDB</strong>) con <strong>pisos</strong> independientes (las <strong>PDB</strong>). Cada piso parece una base de datos entera. Los usuarios son <strong>comunes</strong> (llave de todo el edificio) o <strong>locales</strong> (llave de un solo piso).</p>
 </aside>
-<h3>🏢 Los contenedores</h3>
+<h3>Los contenedores</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -597,7 +597,7 @@ ALTER PLUGGABLE DATABASE xepdb1 SAVE STATE;           -- que se quede abierta al
 <li>Una PDB <strong>MOUNTED</strong> está cerrada: si te da <strong>ORA-01109</strong> (database not open), ábrela.</li>
 <li>Haz <code>COMMIT</code> antes de cambiar de contenedor (una transacción no puede estar en dos).</li>
 </ul>
-<h3>👥 Los tipos de usuarios</h3>
+<h3>Los tipos de usuarios</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -647,23 +647,23 @@ ALTER PLUGGABLE DATABASE xepdb1 SAVE STATE;           -- que se quede abierta al
 <tbody>
 <tr>
 <td><code>CREATE USER pepe</code> estando en la <strong>raíz</strong></td>
-<td>❌ <strong>ORA-65096</strong>: invalid common user or role name (en la raíz solo hay comunes → falta <code>C##</code>)</td>
+<td>✗ <strong>ORA-65096</strong>: invalid common user or role name (en la raíz solo hay comunes → falta <code>C##</code>)</td>
 </tr>
 <tr>
 <td><code>CREATE USER c##pepe</code> estando en una <strong>PDB</strong></td>
-<td>❌ <strong>ORA-65094</strong>: invalid local user or role name (en una PDB los nombres no pueden empezar por <code>C##</code>)</td>
+<td>✗ <strong>ORA-65094</strong>: invalid local user or role name (en una PDB los nombres no pueden empezar por <code>C##</code>)</td>
 </tr>
 <tr>
 <td><code>CREATE USER c##pepe</code> en la raíz</td>
-<td>✅ usuario <strong>común</strong></td>
+<td>✓ usuario <strong>común</strong></td>
 </tr>
 <tr>
 <td><code>CREATE USER pepe</code> en XEPDB1</td>
-<td>✅ usuario <strong>local</strong></td>
+<td>✓ usuario <strong>local</strong></td>
 </tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹ️ Trucos de internet</p><p>Verás <code>ALTER SESSION SET &quot;_ORACLE_SCRIPT&quot;=TRUE;</code> para crear usuarios sin <code>c##</code> en la raíz. <strong>No lo uses</strong>: es un parámetro interno de Oracle y el usuario queda marcado como &quot;de Oracle&quot;. Lo correcto es entrar en la PDB.</p>
+<aside class="callout info"><p class="callout-title">ℹTrucos de internet</p><p>Verás <code>ALTER SESSION SET &quot;_ORACLE_SCRIPT&quot;=TRUE;</code> para crear usuarios sin <code>c##</code> en la raíz. <strong>No lo uses</strong>: es un parámetro interno de Oracle y el usuario queda marcado como &quot;de Oracle&quot;. Lo correcto es entrar en la PDB.</p>
 </aside>
 <h3>La cláusula CONTAINER</h3>
 <div class="tbl"><table>
@@ -684,7 +684,7 @@ ALTER PLUGGABLE DATABASE xepdb1 SAVE STATE;           -- que se quede abierta al
 </tr>
 <tr>
 <td><strong><code>GRANT</code> en la raíz</strong></td>
-<td>⚠️ <strong><code>CONTAINER = CURRENT</code></strong>: el permiso <strong>solo vale en la raíz</strong></td>
+<td><strong><code>CONTAINER = CURRENT</code></strong>: el permiso <strong>solo vale en la raíz</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -753,12 +753,12 @@ GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW TO matthewlocal
 <p><strong>SYSDBA</strong> todo (arrancar, parar, crear la BD) · <strong>SYSOPER</strong> arrancar/parar sin ver datos · <strong>SYSBACKUP</strong> copias con RMAN · <strong>SYSDG</strong> Data Guard · <strong>SYSKM</strong> claves de cifrado (TDE).</p>
 <h3>Ojo en tus apuntes</h3>
 <ul>
-<li>❌ <strong><code>c##matthewlocal</code> no es un usuario local</strong>: todo lo que empieza por <code>C##</code> es <strong>común</strong>. Lo creasteis en la raíz igual que el común. Un local de verdad se crea <strong>dentro de XEPDB1</strong> y <strong>sin</strong> <code>c##</code>.</li>
-<li>❌ &quot;RESOURCE no da permisos para crear tablas&quot;: <strong>sí</strong> incluye <code>CREATE TABLE</code> (y <code>CREATE SEQUENCE</code>). Lo que no da es <code>CREATE VIEW</code> ni la cuota. Los <code>GRANT CREATE TABLE/SEQUENCE</code> sobran (no hacen daño); el de <code>CREATE VIEW</code> sí hace falta.</li>
-<li>❌ El <code>ALTER USER … QUOTA</code> lo copiaste con el usuario del profe: el tuyo es <code>c##matthewcomun</code>.</li>
-<li>⚠️ &quot;Usuarios locales (PDF)&quot; → <strong>PDB</strong>. &quot;Contenedores multiusuario&quot; → <strong>multitenant / multiinquilino</strong>.</li>
-<li>⚠️ Los <code>GRANT</code> que hacéis en la raíz, sin <code>CONTAINER = ALL</code>, <strong>solo valen en la raíz</strong>.</li>
-<li>✅ Bien: SYS, SYSTEM y PDBADMIN como los de Oracle, y <code>DEFAULT TABLESPACE users</code> para no usar SYSTEM.</li>
+<li>✗ <strong><code>c##matthewlocal</code> no es un usuario local</strong>: todo lo que empieza por <code>C##</code> es <strong>común</strong>. Lo creasteis en la raíz igual que el común. Un local de verdad se crea <strong>dentro de XEPDB1</strong> y <strong>sin</strong> <code>c##</code>.</li>
+<li>✗ &quot;RESOURCE no da permisos para crear tablas&quot;: <strong>sí</strong> incluye <code>CREATE TABLE</code> (y <code>CREATE SEQUENCE</code>). Lo que no da es <code>CREATE VIEW</code> ni la cuota. Los <code>GRANT CREATE TABLE/SEQUENCE</code> sobran (no hacen daño); el de <code>CREATE VIEW</code> sí hace falta.</li>
+<li>✗ El <code>ALTER USER … QUOTA</code> lo copiaste con el usuario del profe: el tuyo es <code>c##matthewcomun</code>.</li>
+<li>&quot;Usuarios locales (PDF)&quot; → <strong>PDB</strong>. &quot;Contenedores multiusuario&quot; → <strong>multitenant / multiinquilino</strong>.</li>
+<li>Los <code>GRANT</code> que hacéis en la raíz, sin <code>CONTAINER = ALL</code>, <strong>solo valen en la raíz</strong>.</li>
+<li>✓ Bien: SYS, SYSTEM y PDBADMIN como los de Oracle, y <code>DEFAULT TABLESPACE users</code> para no usar SYSTEM.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué tres contenedores tiene como mínimo una CDB con una PDB?</summary><p>CDB$ROOT (1), PDB$SEED (2) y la PDB (3).</p>

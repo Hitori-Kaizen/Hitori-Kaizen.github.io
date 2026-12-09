@@ -106,9 +106,9 @@
 <li><a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a></li>
 <li><a href="#chuleta-de-comandos-windows-server">Chuleta de comandos Windows Server</a></li>
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
-<h1 class="class-title">🖥️ Administración de sistemas operativos (ASIR 2026-2027)</h1>
+<h1 class="class-title">Administración de sistemas operativos (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> montar y gestionar Windows Server: ediciones y roles, Active Directory (dominio, usuarios, grupos, equipos), PowerShell y DHCP.</p>
-<h2>📚 Temas</h2>
+<h2>Temas</h2>
 <ol>
 <li><a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - ediciones, roles y Core</a> — Tema 1</li>
 <li><a href="#02-active-directory-componentes">02 Active Directory - componentes</a> — Tema 2: DC, bosque, dominio, OU, particiones</li>
@@ -121,23 +121,23 @@
 <li><a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a> — tus 5 VMs y cómo las uniste al dominio</li>
 <li><a href="#chuleta-de-comandos-windows-server">Chuleta de comandos Windows Server</a> — todos los comandos en una página</li>
 </ul>
-<h2>📝 Tus entregas</h2>
+<h2>Tus entregas</h2>
 <ul>
-<li><strong>Automatización de usuarios con PowerShell</strong> ✅ completa (script, capturas, verificación, reflexión sobre IA) → <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></li>
-<li><strong>Esquema del laboratorio</strong> ✅ → <a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a></li>
+<li><strong>Automatización de usuarios con PowerShell</strong> ✓ completa (script, capturas, verificación, reflexión sobre IA) → <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></li>
+<li><strong>Esquema del laboratorio</strong> ✓ → <a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a></li>
 </ul>
-<h2>✅ Antes del examen</h2>
+<h2>Antes del examen</h2>
 <ul>
-<li>☐ Sé la tabla de ediciones y la diferencia rol / característica</li>
-<li>☐ Sé los componentes físicos y lógicos de AD y las 4 particiones</li>
-<li>☐ Sé los 5 roles FSMO (cuáles son de bosque y cuáles de dominio)</li>
-<li>☐ Sé los ámbitos de grupo y la estrategia IGDLA</li>
-<li>☐ Sé crear un usuario, grupo, equipo y OU con PowerShell y escribir un DN</li>
-<li>☐ Sé DORA, ámbito, exclusión, reserva y filtro de DHCP</li>
+<li>Sé la tabla de ediciones y la diferencia rol / característica</li>
+<li>Sé los componentes físicos y lógicos de AD y las 4 particiones</li>
+<li>Sé los 5 roles FSMO (cuáles son de bosque y cuáles de dominio)</li>
+<li>Sé los ámbitos de grupo y la estrategia IGDLA</li>
+<li>Sé crear un usuario, grupo, equipo y OU con PowerShell y escribir un DN</li>
+<li>Sé DORA, ámbito, exclusión, reserva y filtro de DHCP</li>
 </ul>
 
 <p class="lang-note" data-en="Notes are in Spanish, the language of the course. Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p></header>
-<section class="note" id="01-windows-server-ediciones-roles-y-core"><h2><a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - ediciones, roles y Core</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Eliges la <strong>edición</strong> según el tamaño de la empresa, y le añades <strong>roles</strong> (servicios para la red) y <strong>características</strong> (herramientas para el propio servidor).</p>
+<section class="note" id="01-windows-server-ediciones-roles-y-core"><h2><a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - ediciones, roles y Core</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Eliges la <strong>edición</strong> según el tamaño de la empresa, y le añades <strong>roles</strong> (servicios para la red) y <strong>características</strong> (herramientas para el propio servidor).</p>
 </aside>
 <h3>Ediciones (Windows Server 2012, Tema 1)</h3>
 <div class="tbl"><table>
@@ -181,7 +181,7 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹ️ Ojo</p><p>En la práctica la gran diferencia Standard vs Datacenter es la <strong>virtualización</strong>: Standard da derecho a 2 VMs, Datacenter a ilimitadas. Tu lab usa <strong>Windows Server 2019</strong>; Foundation y MultiPoint ya no existen en versiones nuevas.</p>
+<aside class="callout info"><p class="callout-title">ℹOjo</p><p>En la práctica la gran diferencia Standard vs Datacenter es la <strong>virtualización</strong>: Standard da derecho a 2 VMs, Datacenter a ilimitadas. Tu lab usa <strong>Windows Server 2019</strong>; Foundation y MultiPoint ya no existen en versiones nuevas.</p>
 </aside>
 <h3>Rol vs característica</h3>
 <ul>
@@ -248,7 +248,7 @@
 </details>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#02-active-directory-componentes">02 Active Directory - componentes</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="02-active-directory-componentes"><h2><a href="#02-active-directory-componentes">02 Active Directory - componentes</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>AD es la <strong>base de datos de cuentas</strong> de la empresa (usuarios, equipos, grupos). Con una cuenta del dominio entras en cualquier PC del dominio y se configura todo a la vez.</p>
+<section class="note" id="02-active-directory-componentes"><h2><a href="#02-active-directory-componentes">02 Active Directory - componentes</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>AD es la <strong>base de datos de cuentas</strong> de la empresa (usuarios, equipos, grupos). Con una cuenta del dominio entras en cualquier PC del dominio y se configura todo a la vez.</p>
 </aside>
 <h3>Componentes físicos</h3>
 <div class="tbl"><table>
@@ -362,7 +362,7 @@
 </details>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="03-roles-fsmo-sid-y-papelera-de-ad"><h2><a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Hay 5 tareas que solo puede hacer <strong>un DC a la vez</strong> (roles FSMO). Dos son del <strong>bosque</strong> y tres de <strong>cada dominio</strong>.</p>
+<section class="note" id="03-roles-fsmo-sid-y-papelera-de-ad"><h2><a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Hay 5 tareas que solo puede hacer <strong>un DC a la vez</strong> (roles FSMO). Dos son del <strong>bosque</strong> y tres de <strong>cada dominio</strong>.</p>
 </aside>
 <h3>Los 5 roles FSMO</h3>
 <div class="tbl"><table>
@@ -414,7 +414,7 @@
 <li><strong>Con SID</strong> (se les dan permisos): usuarios, equipos, grupos de <strong>seguridad</strong>.</li>
 <li><strong>Sin SID</strong> (no admiten permisos): grupos de <strong>distribución</strong>.</li>
 </ul>
-<aside class="callout info"><p class="callout-title">ℹ️ Ojo con el apunte</p><p>El tema dice &quot;500 identificadores relativos (SID)&quot;: lo que se reparte son <strong>RID</strong> (la última parte del SID).</p>
+<aside class="callout info"><p class="callout-title">ℹOjo con el apunte</p><p>El tema dice &quot;500 identificadores relativos (SID)&quot;: lo que se reparte son <strong>RID</strong> (la última parte del SID).</p>
 </aside>
 <h3>Papelera de reciclaje de AD</h3>
 <ul>
@@ -433,7 +433,7 @@
 </details>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="04-usuarios-grupos-y-equipos-en-ad"><h2><a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Usuarios a <strong>grupos</strong>, permisos a los <strong>grupos</strong> (nunca a usuarios sueltos), equipos a <strong>OUs</strong>.</p>
+<section class="note" id="04-usuarios-grupos-y-equipos-en-ad"><h2><a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Usuarios a <strong>grupos</strong>, permisos a los <strong>grupos</strong> (nunca a usuarios sueltos), equipos a <strong>OUs</strong>.</p>
 </aside>
 <h3>Consolas (Herramientas)</h3>
 <div class="tbl"><table>
@@ -553,7 +553,7 @@ Reset-ComputerMachinePassword     # repara (PowerShell como administrador)
 </details>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="05-active-directory-con-powershell"><h2><a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>Todo lo que haces con clics en AD se hace con <strong>un comando</strong>, y con un <strong>CSV + bucle</strong> creas 200 usuarios en segundos.</p>
+<section class="note" id="05-active-directory-con-powershell"><h2><a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>Todo lo que haces con clics en AD se hace con <strong>un comando</strong>, y con un <strong>CSV + bucle</strong> creas 200 usuarios en segundos.</p>
 </aside>
 <h3>Los comandos (verbo-AD-cosa)</h3>
 <div class="tbl"><table>
@@ -668,7 +668,7 @@ foreach ($u in $usuarios) {
 </details>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · <a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a> · Siguiente: <a href="#06-dhcp">06 DHCP</a></p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="06-dhcp"><h2><a href="#06-dhcp">06 DHCP</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>DHCP <strong>reparte la IP</strong> (y máscara, puerta de enlace, DNS) a los equipos sin que la pongas a mano.</p>
+<section class="note" id="06-dhcp"><h2><a href="#06-dhcp">06 DHCP</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>DHCP <strong>reparte la IP</strong> (y máscara, puerta de enlace, DNS) a los equipos sin que la pongas a mano.</p>
 </aside>
 <ul>
 <li><strong>Ventajas</strong>: automático · sin IPs duplicadas · ideal para portátiles que se mueven · ves quién tiene cada IP.</li>
@@ -727,7 +727,7 @@ foreach ($u in $usuarios) {
 <li>Renueva al <strong>50 %</strong> (REQUEST + ACK). Si falla, lo intenta otra vez más tarde.</li>
 <li>Si caduca sin renovar → se queda sin IP y vuelve a empezar (DORA).</li>
 </ul>
-<aside class="callout info"><p class="callout-title">ℹ️ Ojo</p><p>El tema dice que el segundo intento es al <strong>75 %</strong>. Según el estándar (RFC 2131) y Windows es al <strong>87,5 %</strong>. En el examen usa lo que diga tu profe.</p>
+<aside class="callout info"><p class="callout-title">ℹOjo</p><p>El tema dice que el segundo intento es al <strong>75 %</strong>. Según el estándar (RFC 2131) y Windows es al <strong>87,5 %</strong>. En el examen usa lo que diga tu profe.</p>
 </aside>
 <h3>Configuración</h3>
 <div class="tbl"><table>
@@ -776,7 +776,7 @@ foreach ($u in $usuarios) {
 </details>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Va con <a href="ciberseguridad.html#04-ataques-de-red">04 Ataques de red</a> (DHCP spoofing, Ciberseguridad)</p>
 <p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="mi-laboratorio-formacion-local"><h2><a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a></h2><aside class="callout tip"><p class="callout-title">💡 La idea</p><p>5 máquinas virtuales (VirtualBox) en la red <code>192.168.13.0/24</code>: un controlador de dominio, tres servidores y un cliente, todos en el dominio <strong>Formacion.local</strong>.</p>
+<section class="note" id="mi-laboratorio-formacion-local"><h2><a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a></h2><aside class="callout tip"><p class="callout-title">La idea</p><p>5 máquinas virtuales (VirtualBox) en la red <code>192.168.13.0/24</code>: un controlador de dominio, tres servidores y un cliente, todos en el dominio <strong>Formacion.local</strong>.</p>
 </aside>
 <div class="tbl"><table>
 <thead>
@@ -849,7 +849,7 @@ netdom query fsmo
 <li>Para unir sin red al DC: <strong>djoin</strong> (fichero de aprovisionamiento).</li>
 <li>En Core, todo por comandos o desde otro servidor (Server Manager → grupo de servidores).</li>
 </ul>
-<aside class="callout warning"><p class="callout-title">⚠️ Ojo con la interfaz en Core</p><p>Añadir la GUI a un Core (<code>Server-Gui-Shell</code>) es cosa de <strong>Windows Server 2012</strong>. Desde <strong>2016</strong> Microsoft no deja pasar de Core a &quot;con escritorio&quot;: hay que reinstalar. Si en el examen te lo preguntan con 2012, la respuesta es la del tema.</p>
+<aside class="callout warning"><p class="callout-title">Ojo con la interfaz en Core</p><p>Añadir la GUI a un Core (<code>Server-Gui-Shell</code>) es cosa de <strong>Windows Server 2012</strong>. Desde <strong>2016</strong> Microsoft no deja pasar de Core a &quot;con escritorio&quot;: hay que reinstalar. Si en el examen te lo preguntan con 2012, la respuesta es la del tema.</p>
 </aside>
 <details class="callout question"><summary>¿Por qué el cliente no se une al dominio si su DNS es 8.8.8.8?</summary><p>Porque busca el dominio en el DNS: tiene que apuntar al DC (AD1).</p>
 </details>
