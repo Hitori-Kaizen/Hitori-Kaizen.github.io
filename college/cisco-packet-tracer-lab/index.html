@@ -57,21 +57,28 @@
   footer { padding:6px 18px 18px; color:var(--mute); font-size:12px; }
   #test { white-space:pre-wrap; font:12px ui-monospace, monospace; }
   .sr { position:absolute; left:-9999px; }
-  /* portfolio dark theme (added by notes_to_site.py) */
-  :root { --bg:#080808; --card:#101010; --ink:#efece6; --mute:#8f8c86; --line:rgba(239,236,230,.16); --acc:#e8442e; --term:#050505; }
-  body { font-family:'Archivo','Segoe UI',system-ui,sans-serif; }
-  select, input, button { background:#161616; color:var(--ink); }
-  .lang button[aria-pressed="true"] { background:var(--ink); color:#080808; border-color:var(--ink); }
-  #why { background:#1c0f0d; border-color:#5a2a22; }
-  #why.ok { background:#0e1a12; border-color:#245a37; }
-  #page { background:#0c0c0c; }
-  .dev rect { stroke:#080808; }
+  /* portfolio zine theme (added by notes_to_site.py): black, white and gray; green/red stay only as pass/fail signals */
+  :root { --bg:#e8e6e1; --card:#f7f6f2; --ink:#0d0d0d; --mute:#5c5a57; --line:#bdbab4; --acc:#0d0d0d; --vpn:#5c5a57; --term:#0d0d0d; }
+  body { font-family:'Courier Prime','Courier New',monospace; }
+  header { background:var(--bg); border-bottom:2px dashed var(--ink); }
+  header h1 { font-family:'Archivo Black','Arial Black',sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:-.01em; }
+  .card { border:0; border-radius:0; box-shadow:0 14px 26px -16px rgba(0,0,0,.5); }
+  select, input, button { background:var(--card); color:var(--ink); border:2px solid var(--ink); border-radius:0; }
+  button:hover { background:var(--ink); color:var(--card); }
+  .lang button[aria-pressed="true"], .tabs button[aria-selected="true"] { background:var(--ink); color:var(--card); border-color:var(--ink); }
+  #term { border-radius:0; color:#e8e6e1; }
+  #why { border-radius:0; background:var(--card); border:2px solid var(--ink); }
+  #why.ok { background:var(--card); border-style:dashed; }
+  #page { border-radius:0; background:var(--card); }
+  .dev rect { stroke:var(--bg); filter:grayscale(1) contrast(1.15); }
   .dev.sel rect { stroke:var(--ink); }
-  .notebg { fill:#3a3410; } .note { fill:#f1df8a; }
-  header .back { font:12px 'JetBrains Mono',Consolas,monospace; text-transform:uppercase; letter-spacing:.1em; color:var(--mute); text-decoration:none; }
-  header .back:hover { color:var(--acc); }
+  .link { stroke:#7d7a75; } .link.serial { stroke:#3a3936; } .link.wifi { stroke:#9a9792; }
+  .notebg { fill:#d9d6cf; } .note { fill:#2b2a28; }
+  header .back { font:15px 'Special Elite','Courier New',monospace; color:var(--ink); background:var(--ink); color:var(--card); padding:4px 10px 3px; text-decoration:none; }
+  header .back:hover { transform:rotate(-1.5deg); }
 
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>

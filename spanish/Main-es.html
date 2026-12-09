@@ -3,380 +3,286 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matthew Macalintal — Portfolio Obsidian</title>
-  <meta name="description" content="Matthew Macalintal — estudiante de ASIR en Madrid. Sistemas, redes, web e IA. Un portfolio cinematográfico de una sola página.">
-  <meta name="theme-color" content="#080808">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23080808'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial Narrow, Arial' font-weight='bold' text-anchor='middle' fill='%23efece6'%3EM%3C/text%3E%3C/svg%3E">
+  <title>Matthew Macalintal — Portfolio</title>
+  <meta name="description" content="Matthew Macalintal: estudiante de segundo de ASIR en Madrid. Redes, sistemas, bases de datos, web e IA. Proyectos, labs de clase y CV.">
+  <meta name="theme-color" content="#e8e6e1">
+  <link rel="alternate" hreflang="en" href="https://hitori-kaizen.github.io/english/Main.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0d0d'/%3E%3Ctext x='50' y='74' font-size='66' font-family='Arial Black, Arial' font-weight='900' text-anchor='middle' fill='%23e8e6e1'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Saltar al contenido</a>
 
-  <header class="topbar">
-    <a class="logo" href="#top">Macalintal <em>— portfolio</em></a>
-    <nav class="top-links">
-      <a href="https://github.com/Hitori-Kaizen" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/james-macalintal-099469302/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:macalintaljames26@gmail.com">Mail</a>
-      <a class="lang" href="../english/Main.html">EN</a>
-      <button class="menu-btn" id="menu-btn" aria-label="Menú" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-    </nav>
+  <header class="nav">
+    <div class="wrap">
+      <a class="home" href="#top">M. Macalintal</a>
+      <nav aria-label="Secciones">
+        <ul>
+          <li><a href="#about">Sobre mí</a></li>
+          <li><a href="#work">Proyectos</a></li>
+          <li><a href="#college">Clase</a></li>
+          <li><a href="#skills">Habilidades</a></li>
+          <li><a href="#path">Trayectoria</a></li>
+          <li><a href="#contact">Contacto</a></li>
+          <li><a class="lang" href="../english/Main.html" lang="en" hreflang="en">EN</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <div class="menu-overlay" id="menu-overlay">
-    <a class="m-link" style="--i:0" href="#about"><i>01</i>Sobre mí</a>
-    <a class="m-link" style="--i:1" href="#skills"><i>02</i>Habilidades</a>
-    <a class="m-link" style="--i:2" href="#work"><i>03</i>Proyectos</a>
-    <a class="m-link" style="--i:3" href="#education"><i>04</i>Formación</a>
-    <a class="m-link" style="--i:4" href="#contact"><i>05</i>Contacto</a>
-    <div class="m-foot">
-      <span>Madrid, España</span>
-      <a href="../english/Main.html">English →</a>
-    </div>
-  </div>
+  <main id="main">
 
-  <nav class="rail" aria-label="Secciones">
-    <a href="#about">Sobre mí</a>
-    <a href="#skills">Habilidades</a>
-    <a href="#work">Proyectos</a>
-    <a href="#education">Formación</a>
-    <a href="#contact">Contacto</a>
-  </nav>
+    <!-- ============ HERO ============ -->
+    <section class="hero wrap" aria-label="Inicio">
+      <h1><span>Matthew</span><span class="strip">Macalintal</span></h1>
 
-  <div class="readout" aria-hidden="true">
-    <span class="rec"></span>
-    <b id="ro-idx">01/06</b>
-    <span id="ro-label">Intro</span>
-  </div>
-
-  <main id="top">
-
-    <!-- ================= HERO ================= -->
-    <section class="hero" id="intro" data-label="Intro">
-      <img class="hero-img" src="../images/me_bro.jpg" alt="Matthew Macalintal" data-parallax="0.06">
-      <div class="hero-img-fade" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div class="hero-badge" data-reveal>
-          <span class="rec"></span> Abierto a prácticas — 2026
+      <div class="hero-grid">
+        <div class="hero-left">
+          <span class="stamp">Busco prácticas</span>
+          <ul class="hero-links">
+            <li><a href="#college">labs de clase</a></li>
+            <li><a href="#work">proyectos</a></li>
+            <li><a href="#path">experiencia en prácticas</a></li>
+            <li><a href="../files/CV.pdf" download>descargar CV</a></li>
+          </ul>
+          <div class="note clip">
+            <span class="label">¿Quién es?</span>
+            <p>Estudiante de segundo de ASIR en Madrid. Configuro routers y servidores, construyo cosas para la web, tengo mi propia IA en casa y lo pongo todo aquí con el código fuente.</p>
+          </div>
         </div>
-        <p class="hero-over" data-reveal>un portfolio de</p>
-        <h1>
-          <span class="l" data-split>Matthew</span>
-          <span class="l" data-split>Macalintal</span>
-        </h1>
-        <div class="hero-roles" data-reveal data-reveal-delay="300">
-          <span class="dash"></span>
-          <span class="rotator" data-rotate='["Estudiante de sistemas y redes","Desarrollador web","Entusiasta de la IA","Usuario de Linux"]'></span>
-        </div>
-      </div>
-      <div class="hero-foot">
-        <span class="hero-loc">40.4168° N — Madrid, ES</span>
-        <span class="scroll-cue">Scroll<span class="line"></span></span>
-        <span id="local-time">—</span>
+
+        <figure class="polaroid clip">
+          <img class="xerox" src="../images/me_bro.jpg" alt="Matthew sentado en el suelo de un vagón de metro con chaqueta universitaria blanca, gafas de sol y cascos" width="1220" height="1959">
+          <figcaption>madrid, 2026 — yo.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Sistemas</span><span class="fill">—</span><span>Redes</span><span class="fill">—</span>
-        <span>Web</span><span class="fill">—</span><span>IA</span><span class="fill">—</span>
-        <span>Sistemas</span><span class="fill">—</span><span>Redes</span><span class="fill">—</span>
-        <span>Web</span><span class="fill">—</span><span>IA</span><span class="fill">—</span>
-      </div>
-    </div>
+    <!-- ============ ABOUT ============ -->
+    <section class="sec wrap" id="about" aria-labelledby="about-h">
+      <h2 class="cut" id="about-h">Sobre <mark>mí</mark></h2>
 
-    <!-- ================= SOBRE MÍ ================= -->
-    <section class="sec" id="about" data-label="Sobre mí">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-idx">( 01 )</span>
-          <h2 class="sec-title" data-split>Sobre mí</h2>
-          <p class="sec-note">estudiante de día,<br>constructor de noche.</p>
+      <div class="about-grid">
+        <div class="letter clip tape">
+          <p>Estudio <strong>ASIR, Administración de Sistemas Informáticos en Red</strong>, en DIGITECH Madrid, ya en segundo curso, después de terminar SMR. Me gusta desmontar las cosas hasta entenderlas: una red que no enruta, un servidor que no arranca, una web que no se comporta.</p>
+          <p>En mis prácticas FCT volví a poner en marcha el servidor averiado de una empresa y configuré sus dispositivos de red. Es el tipo de trabajo que quiero seguir haciendo.</p>
+          <p>Uso las <strong>herramientas de IA como acelerador de aprendizaje</strong>: para avanzar rápido y estar al día, pero entendiendo la respuesta en vez de copiarla.</p>
+          <p>Lejos del teclado: videojuegos, cine, diseño y fotografía.</p>
+          <p class="sign">— Matthew</p>
         </div>
-        <div class="about-grid">
+
+        <div class="about-side">
+          <div class="card-facts clip">
+            <dl>
+              <dt>Ubicación</dt><dd>Madrid, España</dd>
+              <dt>Estudios</dt><dd>ASIR @ DIGITECH, 2º curso</dd>
+              <dt>Estado</dt><dd>Abierto a prácticas</dd>
+              <dt>Idiomas</dt><dd>Inglés · Español · Filipino</dd>
+            </dl>
+            <a class="btn" href="../files/CV.pdf" download>Descargar CV
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg></a>
+          </div>
+          <span class="stamp">Hecho en Madrid</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="sec wrap" id="work" aria-labelledby="work-h">
+      <h2 class="cut" id="work-h">Los <mark>proyectos</mark></h2>
+      <p class="sec-intro">Código fuente incluido. Descárgalo, ábrelo, rómpelo.</p>
+
+      <article class="feature clip">
+        <div class="shot">
+          <p class="count">21<small>labs reales de Cisco Packet Tracer,<br>funcionando en tu navegador</small></p>
+          <p class="term" aria-hidden="true">
+            <b>PC0&gt;</b> ping 10.0.2.10 (por VPN IPsec)<br>
+            Reply from 10.0.2.10: bytes=32 time=6ms<br>
+            <b>ASA&gt;</b> webvpn login · OK<br>
+            <b>R1#</b> show ip route · 4 rutas
+          </p>
+        </div>
+        <div class="body">
+          <span class="label">Destacado</span>
+          <h3>Apuntes y Labs de Clase</h3>
+          <p>Mis apuntes de ASIR, cortos y al grano, y mis labs reales como páginas interactivas: haz ping por una VPN IPsec, entra al portal WebVPN de un ASA y mira por qué se pierde un paquete.</p>
+          <div class="tags"><span>7 asignaturas</span><span>Ciberseguridad</span><span>Packet Tracer</span><span>Bases de datos</span></div>
+          <div class="actions">
+            <a class="btn" href="../college/index.html?lang=es">Abrir los apuntes →</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="projects">
+        <article class="project clip lifts tape">
+          <div class="pic"><img class="xerox-soft" src="../images/portfolio-1.png" alt="Página de inicio de Vagabond, una web de reservas de hoteles" loading="lazy" width="1746" height="1009"></div>
+          <h3>Base de datos y Backend</h3>
+          <p>Proxy inverso Nginx delante de servicios Python Flask y FastAPI, con MySQL: endpoints REST, configuración de servicios y despliegue.</p>
+          <div class="tags"><span>Nginx</span><span>FastAPI</span><span>MySQL</span></div>
+          <a class="go" href="../files/pro01-Nginx-Python-Flask-FastAPI-MySQL.zip" download>Descargar zip ↓</a>
+        </article>
+
+        <article class="project clip lifts tape">
+          <div class="pic"><img class="xerox-soft" src="../images/portfolio-2.png" alt="Topología de Packet Tracer con ocho redes de departamento de colores alrededor de un router central" loading="lazy" width="935" height="723"></div>
+          <h3>Diseño de Red</h3>
+          <p>Red de estilo empresarial en Cisco Packet Tracer: segmentación con VLANs, enrutamiento inter-VLAN y cada router y switch configurado desde cero.</p>
+          <div class="tags"><span>VLANs</span><span>802.1Q</span><span>Enrutamiento</span></div>
+          <a class="go" href="../files/trabajo_final_mm.zip" download>Descargar zip ↓</a>
+        </article>
+
+        <article class="project clip lifts tape">
+          <div class="pic"><img class="xerox-soft" src="../images/portfolio-3.png" alt="Interfaz de Azelonicur AI: pantalla oscura con una esfera luminosa y un chat" loading="lazy" width="1745" height="1010"></div>
+          <h3>Azelonicur AI</h3>
+          <p>Asistente de IA multiagente con modelos locales vía Ollama y backend FastAPI: chat, herramientas y orquestación, todo autoalojado.</p>
+          <div class="tags"><span>Ollama</span><span>FastAPI</span><span>Agentes</span></div>
+          <span class="go off">Código bajo petición</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ COLLEGE ============ -->
+    <section class="sec wrap" id="college" aria-labelledby="college-h">
+      <h2 class="cut" id="college-h">Apuntes de <mark>clase</mark></h2>
+      <p class="sec-intro">Todas mis asignaturas de ASIR, en apuntes cortos. Las tarjetas negras también tienen labs interactivos.</p>
+
+      <ul class="classes">
+        <li class="class clip lifts has-lab">
+          <h3>Ciberseguridad</h3>
+          <p>VPNs, cortafuegos, ASA, ataques y cómo frenarlos.</p>
+          <span class="meta">apuntes + 10 labs</span>
+          <div class="actions"><a href="../college/ciberseguridad.html?lang=es">Apuntes</a><a href="../college/ciberseguridad-lab/index.html">Labs →</a></div>
+        </li>
+        <li class="class clip lifts has-lab">
+          <h3>Cisco Packet Tracer</h3>
+          <p>Switching, VLANs, enrutamiento, NAT, ACLs y DHCP.</p>
+          <span class="meta">apuntes + 11 labs</span>
+          <div class="actions"><a href="../college/cisco-packet-tracer.html?lang=es">Apuntes</a><a href="../college/cisco-packet-tracer-lab/index.html">Labs →</a></div>
+        </li>
+        <li class="class clip lifts">
+          <h3>Sistemas Operativos</h3>
+          <p>Windows Server, Linux, usuarios, permisos, RAID y cuotas.</p>
+          <span class="meta">apuntes</span>
+          <div class="actions"><a href="../college/sistemas-operativos.html?lang=es">Apuntes →</a></div>
+        </li>
+        <li class="class clip lifts">
+          <h3>Seguridad y Alta Disponibilidad</h3>
+          <p>Copias de seguridad, redundancia y servicios siempre en marcha.</p>
+          <span class="meta">apuntes</span>
+          <div class="actions"><a href="../college/seguridad-alta-disponibilidad.html?lang=es">Apuntes →</a></div>
+        </li>
+        <li class="class clip lifts">
+          <h3>Bases de Datos</h3>
+          <p>Diseño E/R, normalización, SQL y PL/SQL en Oracle.</p>
+          <span class="meta">apuntes</span>
+          <div class="actions"><a href="../college/base-de-datos.html?lang=es">Apuntes →</a></div>
+        </li>
+        <li class="class clip lifts">
+          <h3>Lenguaje de Marcas</h3>
+          <p>HTML, XML, DTD y cómo se estructuran los documentos.</p>
+          <span class="meta">apuntes</span>
+          <div class="actions"><a href="../college/lenguaje-de-marcas.html?lang=es">Apuntes →</a></div>
+        </li>
+        <li class="class clip lifts">
+          <h3>Digitalización</h3>
+          <p>Cómo las empresas pasan su trabajo a herramientas digitales.</p>
+          <span class="meta">apuntes</span>
+          <div class="actions"><a href="../college/digitalizacion.html?lang=es">Apuntes →</a></div>
+        </li>
+      </ul>
+      <p class="lang-tip">Los apuntes están en inglés y en español. Cambia con el botón de arriba en cada página.</p>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="sec wrap" id="skills" aria-labelledby="skills-h">
+      <h2 class="cut" id="skills-h">Las <mark>herramientas</mark></h2>
+
+      <div class="ruled clip">
+        <div class="skill-cols">
+          <div class="skill"><h3>Redes</h3><p>Switches y routers Cisco, VLANs y troncales 802.1Q, enrutamiento estático y RIP, NAT/PAT, ACLs, DHCP, Packet Tracer.</p></div>
+          <div class="skill"><h3>Sistemas</h3><p>Windows 10/11, Windows Server 2019 y máquinas virtuales Linux. Usuarios, grupos y permisos, dominios LDAP, Samba y NFS, RAID 1/5 por software, cuotas, políticas de seguridad.</p></div>
+          <div class="skill"><h3>Bases de datos</h3><p>Diseño E/R, normalización, SQL en MySQL y Oracle, PL/SQL, copias de seguridad.</p></div>
+          <div class="skill"><h3>Web y código</h3><p>HTML5, CSS3, Bootstrap, XML/DTD, JavaScript, Python.</p></div>
+          <div class="skill"><h3>Hardware</h3><p>Montaje, reparación y ampliación de PCs.</p></div>
+          <div class="skill"><h3>IA</h3><p>Modelos locales con Ollama, asistentes multiagente, IA como herramienta de aprendizaje.</p></div>
+          <div class="skill"><h3>Ofimática</h3><p>Microsoft Office: Word, Excel, PowerPoint.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PATH ============ -->
+    <section class="sec wrap" id="path" aria-labelledby="path-h">
+      <h2 class="cut" id="path-h">La <mark>trayectoria</mark></h2>
+
+      <ol class="path">
+        <li class="step clip">
+          <span class="when">2025 —</span>
           <div>
-            <p class="pull-quote" data-reveal>
-              «Cada proyecto es una oportunidad para aprender algo nuevo — <em>desde configurar
-              un router hasta montar un asistente de IA.</em>»
-            </p>
-            <div class="about-copy">
-              <p data-reveal>
-                Soy estudiante de programación, actualmente cursando <strong>ASIR —
-                Administración de Sistemas Informáticos en Red</strong> en DIGITECH Madrid.
-                Me encanta programar y crear cosas para la web, y siempre estoy buscando
-                la próxima habilidad que me haga mejor en esto.
-              </p>
-              <p data-reveal>
-                Mi enfoque combina <strong>precisión técnica</strong> con resolución creativa
-                de problemas. También uso <strong>herramientas de IA como acelerador de
-                aprendizaje</strong> — avanzando rápido, al día con lo nuevo, y entendiendo
-                a fondo en lugar de copiar respuestas.
-              </p>
-              <p data-reveal>
-                Fuera del teclado: videojuegos, cine, diseño, fotografía y cualquier
-                tecnología nueva que salga.
-              </p>
-            </div>
-            <div style="margin-top: 44px;" data-reveal>
-              <a href="../files/CV.pdf" class="btn" download data-cursor="pdf ↓">Descargar CV ↓</a>
-            </div>
+            <h3>ASIR — Administración de Sistemas Informáticos en Red</h3>
+            <p class="where">DIGITECH, Madrid · 2º curso</p>
+            <p>Grado superior: servidores, redes, bases de datos, seguridad y servicios.</p>
           </div>
-          <div class="about-side" data-reveal>
-            <div class="about-portrait">
-              <img src="../images/me_bro.jpg" alt="Retrato de Matthew Macalintal">
-              <span class="cap"><span>Fig. 01 — Retrato</span><span>Madrid</span></span>
-            </div>
-            <div class="index-table">
-              <div class="index-row"><span class="k">Ubicación</span><span class="v">Madrid, España</span></div>
-              <div class="index-row"><span class="k">Actualmente</span><span class="v">ASIR @ DIGITECH</span></div>
-              <div class="index-row"><span class="k">Estado</span><span class="v">Abierto a prácticas</span></div>
-              <div class="index-row"><span class="k">Idiomas</span><span class="v">Inglés · Español · Filipino</span></div>
-            </div>
+        </li>
+        <li class="step clip">
+          <span class="when">2025</span>
+          <div>
+            <h3>Prácticas FCT — Soporte informático</h3>
+            <p class="where">Centro de Formación Butarque, Valdemoro (Madrid)</p>
+            <ul>
+              <li>Volví a poner en servicio el servidor averiado de la empresa.</li>
+              <li>Conecté y configuré dispositivos de red, incluidas las impresoras de la oficina.</li>
+              <li>Diseñé una propuesta de nuevo icono para la web.</li>
+              <li>Redacté documentos de la empresa y monté mobiliario de oficina.</li>
+            </ul>
           </div>
-        </div>
+        </li>
+        <li class="step clip">
+          <span class="when">2023 — 25</span>
+          <div>
+            <h3>SMR — Sistemas Microinformáticos y Redes</h3>
+            <p class="where">Completado</p>
+            <p>Hardware, sistemas operativos, redes locales y fundamentos de web.</p>
+          </div>
+        </li>
+        <li class="step clip">
+          <span class="when">2026 —</span>
+          <div>
+            <h3>JavaScript Essentials 1</h3>
+            <p class="where">Cisco Networking Academy · en curso</p>
+            <p>Certificado de fundamentos de JavaScript.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-        <div class="stats-strip" data-reveal>
-          <div class="stat"><b data-count="4" data-pad="2">00</b><span>años metido en IT</span></div>
-          <div class="stat"><b data-count="3" data-pad="2">00</b><span>proyectos con código completo</span></div>
-          <div class="stat"><b data-count="4" data-pad="2">00</b><span>experimentos en el lab</span></div>
-          <div class="stat"><b data-count="24" data-pad="2">00</b><span>horas de tiempo de respuesta</span></div>
+    <!-- ============ CONTACT ============ -->
+    <section class="sec wrap contact" id="contact" aria-labelledby="contact-h">
+      <h2 class="cut" id="contact-h"><mark>Hablemos</mark></h2>
+
+      <div class="contact-sheet clip tape">
+        <div>
+          <a class="mail" href="mailto:macalintaljames26@gmail.com">macalintaljames26@gmail.com</a>
+          <ul class="lines">
+            <li><a href="https://github.com/Hitori-Kaizen" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/james-macalintal-099469302/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/mt_jsm/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="facts">Madrid, España (CET)<br>Respondo normalmente en 24h<br>Busco prácticas y puestos junior</p>
+          <span class="stamp">Buzón abierto</span>
         </div>
       </div>
     </section>
-
-    <!-- ================= HABILIDADES ================= -->
-    <section class="sec" id="skills" data-label="Habilidades">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-idx">( 02 )</span>
-          <h2 class="sec-title" data-split>Habilidades</h2>
-          <p class="sec-note">el índice de mi<br>caja de herramientas.</p>
-        </div>
-
-        <div class="skill-block" data-reveal>
-          <div class="skill-block-label"><i>A</i> Programación web</div>
-          <div class="skill-list">
-            <div class="skill-item"><span class="no">A·01</span><span class="nm">HTML / CSS</span><span class="lv">Avanzado</span></div>
-            <div class="skill-item"><span class="no">A·02</span><span class="nm">JavaScript</span><span class="lv">Competente</span></div>
-            <div class="skill-item"><span class="no">A·03</span><span class="nm">Python</span><span class="lv">Competente</span></div>
-          </div>
-        </div>
-
-        <div class="skill-block" data-reveal>
-          <div class="skill-block-label"><i>B</i> Redes</div>
-          <div class="skill-list">
-            <div class="skill-item"><span class="no">B·01</span><span class="nm">Config. Router y Switch</span><span class="lv">Avanzado</span></div>
-            <div class="skill-item"><span class="no">B·02</span><span class="nm">Packet Tracer</span><span class="lv">Avanzado</span></div>
-            <div class="skill-item"><span class="no">B·03</span><span class="nm">VLANs y Routing</span><span class="lv">Competente</span></div>
-          </div>
-        </div>
-
-        <div class="skill-block" data-reveal>
-          <div class="skill-block-label"><i>C</i> Sistemas</div>
-          <div class="skill-list">
-            <div class="skill-item"><span class="no">C·01</span><span class="nm">Linux</span><span class="lv">Avanzado</span></div>
-            <div class="skill-item"><span class="no">C·02</span><span class="nm">Windows 10 / 11</span><span class="lv">Avanzado</span></div>
-            <div class="skill-item"><span class="no">C·03</span><span class="nm">Windows Server 2019</span><span class="lv">Competente</span></div>
-          </div>
-        </div>
-
-        <div class="skill-block" data-reveal>
-          <div class="skill-block-label"><i>D</i> Ofimática y hardware</div>
-          <div class="skill-list">
-            <div class="skill-item"><span class="no">D·01</span><span class="nm">Suite MS Office</span><span class="lv">Avanzado</span></div>
-            <div class="skill-item"><span class="no">D·02</span><span class="nm">Montaje y reparación de PC</span><span class="lv">Avanzado</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PROYECTOS ================= -->
-    <section class="sec" id="work" data-label="Proyectos">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-idx">( 03 )</span>
-          <h2 class="sec-title" data-split>Proyectos</h2>
-          <p class="sec-note">código fuente incluido —<br>descarga y explora.</p>
-        </div>
-
-        <div class="work-list">
-          <a class="work-row" href="../files/pro01-Nginx-Python-Flask-FastAPI-MySQL.zip" download data-preview="../images/portfolio-1.png" data-cursor="llévate el zip ↓" data-reveal>
-            <div class="work-row-top">
-              <span class="no">/01</span>
-              <h3>Base de datos y Backend</h3>
-              <span class="arrow">→</span>
-            </div>
-            <p class="desc">Proxy inverso Nginx delante de servicios Python Flask y FastAPI, con MySQL — endpoints REST, configuración de servicios y despliegue.</p>
-            <div class="work-row-meta">
-              <span>Nginx</span><span>Flask / FastAPI</span><span>MySQL</span><span>Descargar ↓</span>
-            </div>
-          </a>
-
-          <a class="work-row" href="../files/trabajo_final_mm.zip" download data-preview="../images/portfolio-2.png" data-cursor="llévate el zip ↓" data-reveal>
-            <div class="work-row-top">
-              <span class="no">/02</span>
-              <h3>Diseño de Red</h3>
-              <span class="arrow">→</span>
-            </div>
-            <p class="desc">Red de estilo empresarial en Cisco Packet Tracer — segmentación con VLANs, enrutamiento inter-VLAN y configuración completa desde cero.</p>
-            <div class="work-row-meta">
-              <span>Cisco</span><span>VLANs</span><span>Routing</span><span>Descargar ↓</span>
-            </div>
-          </a>
-
-          <div class="work-row" data-preview="../images/portfolio-3.png" data-reveal>
-            <div class="work-row-top">
-              <span class="no">/03</span>
-              <h3>Azelonicur AI</h3>
-              <span class="arrow">→</span>
-            </div>
-            <p class="desc">Asistente de IA multiagente con modelos locales vía Ollama y backend FastAPI — chat, herramientas y orquestación, todo autoalojado.</p>
-            <div class="work-row-meta">
-              <span>FastAPI</span><span>Ollama</span><span>Python</span><span>Código a petición</span>
-            </div>
-          </div>
-
-          <a class="work-row" href="../college/index.html?lang=es" data-cursor="abrir los apuntes →" data-reveal>
-            <div class="work-row-top">
-              <span class="no">/04</span>
-              <h3>Apuntes y Labs de Clase</h3>
-              <span class="arrow">→</span>
-            </div>
-            <p class="desc">Mis apuntes de ASIR, cortos y al grano, y mis labs reales de Cisco Packet Tracer funcionando en el navegador: haz ping por una VPN IPsec, entra al portal WebVPN de un ASA y mira por qué se pierde un paquete.</p>
-            <div class="work-row-meta">
-              <span>Ciberseguridad</span><span>Packet Tracer</span><span>JavaScript</span><span>Abrir →</span>
-            </div>
-          </a>
-
-          <div class="work-row soon" data-reveal>
-            <div class="work-row-top">
-              <span class="no">/05</span>
-              <h3>Próximamente</h3>
-              <span class="arrow"></span>
-            </div>
-            <div class="work-row-meta"><span>En producción</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CUARTO OSCURO (interludio) ================= -->
-    <section class="darkroom" aria-label="El cuarto oscuro">
-      <div class="wrap dk-head">
-        <span class="sec-idx">( interludio )</span>
-        <p class="dk-note">el cuarto oscuro — <em>arrastra las copias, lánzalas por ahí.</em></p>
-        <span class="dk-hint">física incluida</span>
-      </div>
-      <div class="deck-stage" id="deck-stage">
-        <figure class="print" data-rot="-7">
-          <img src="../images/me_bro.jpg" alt="Copia de retrato" draggable="false">
-          <figcaption><span>copia 01</span><span>retrato — madrid</span></figcaption>
-        </figure>
-        <figure class="print" data-rot="5">
-          <img src="../images/portfolio-1.png" alt="Copia del proyecto backend" draggable="false">
-          <figcaption><span>copia 02</span><span>stack backend</span></figcaption>
-        </figure>
-        <figure class="print" data-rot="-3">
-          <img src="../images/portfolio-2.png" alt="Copia del proyecto de red" draggable="false">
-          <figcaption><span>copia 03</span><span>plano de red</span></figcaption>
-        </figure>
-        <figure class="print" data-rot="8">
-          <img src="../images/portfolio-3.png" alt="Copia de Azelonicur AI" draggable="false">
-          <figcaption><span>copia 04</span><span>azelonicur ai</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ================= FORMACIÓN ================= -->
-    <section class="sec" id="education" data-label="Formación">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-idx">( 04 )</span>
-          <h2 class="sec-title" data-split>Formación</h2>
-          <p class="sec-note">tres años metido<br>en IT.</p>
-        </div>
-
-        <div class="edu-list">
-          <div class="edu-row" data-reveal>
-            <div class="yr">2025—</div>
-            <div>
-              <h3>ASIR — Administración de Sistemas Informáticos en Red</h3>
-              <div class="where">Digitech Madrid — en curso</div>
-              <p>Grado superior de administración de sistemas en red. Actualmente en primer curso — servidores, redes, bases de datos y servicios.</p>
-            </div>
-          </div>
-          <div class="edu-row" data-reveal>
-            <div class="yr">23—25</div>
-            <div>
-              <h3>SMR — Sistemas Microinformáticos y Redes</h3>
-              <div class="where">Digitech Madrid — completado</div>
-              <p>Grado medio completado — hardware, sistemas operativos, redes locales y fundamentos de aplicaciones web.</p>
-            </div>
-          </div>
-          <div class="edu-row" data-reveal>
-            <div class="yr">19—23</div>
-            <div>
-              <h3>Educación Secundaria</h3>
-              <div class="where">Centro de Formación Padre Piquer — completado</div>
-              <p>Educación secundaria obligatoria (4º de la ESO), Madrid, España.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CONTACTO ================= -->
-    <section class="sec" id="contact" data-label="Contacto">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-idx">( 05 )</span>
-          <h2 class="sec-title" data-split>Contacto</h2>
-          <p class="sec-note">la bandeja de entrada<br>está abierta.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-left" data-reveal>
-            <div class="contact-big">Habla<em>mos.</em></div>
-            <a class="contact-mail" href="mailto:macalintaljames26@gmail.com" data-cursor="escríbeme ✉">macalintaljames26@gmail.com</a>
-            <div class="contact-facts index-table">
-              <div class="index-row"><span class="k">Ubicación</span><span class="v">Madrid, España (CET)</span></div>
-              <div class="index-row"><span class="k">Respuesta</span><span class="v">Normalmente en 24h</span></div>
-              <div class="index-row"><span class="k">Busco</span><span class="v">Prácticas · Puestos junior</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CRÉDITOS ================= -->
-    <footer class="credits">
-      <div class="wrap">
-        <div class="eye-wrap" aria-hidden="true"><div class="eye"><div class="pupil"></div></div></div>
-        <p class="c-label">— fin —</p>
-        <p class="c-name">Matthew Macalintal</p>
-        <p class="c-role">dirigido, diseñado y construido en Madrid</p>
-        <div class="c-socials">
-          <a href="https://github.com/Hitori-Kaizen" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/james-macalintal-099469302/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.instagram.com/mt_jsm/" target="_blank" rel="noopener">Instagram</a>
-          <a href="mailto:macalintaljames26@gmail.com">Mail</a>
-        </div>
-        <div class="c-meta">
-          <span>© 2026 — todos los derechos reservados</span>
-          <span>Corte obsidian · sin frameworks</span>
-          <a class="to-top-link" href="#top">Volver arriba ↑</a>
-        </div>
-      </div>
-    </footer>
-
   </main>
 
-  <script src="../js/main.js"></script>
-  <script src="../js/fx.js"></script>
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 Matthew Macalintal · recortado, pegado y fotocopiado en Madrid</span>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
 </body>
 </html>
