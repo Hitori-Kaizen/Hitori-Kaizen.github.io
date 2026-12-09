@@ -150,18 +150,28 @@
 </ul>
 </div><div data-l="en" lang="en" hidden><h1 class="class-title">Markup Languages (ASIR 2026-2027)</h1>
 <p><strong>What it is about:</strong> building web pages. <strong>HTML</strong> = what each thing is · <strong>CSS</strong> = how it looks · <strong>JavaScript</strong> = what it does. Class project: the <strong>Space Mission</strong> website.</p>
+<aside class="callout abstract"><p class="callout-title">Where to start</p><ol>
+<li>Read note <strong>01 HTML</strong> (the skeleton).</li>
+<li>Do the quick test at the end of that note.</li>
+<li>Tick one box of &quot;Before the exam&quot; and move on to the next note.</li>
+</ol>
+</aside>
 <h2>Theory</h2>
+<p><strong>Web: HTML and CSS</strong></p>
 <ol>
 <li><a href="#01-html-estructura-y-etiquetas">01 HTML - structure and tags</a> — skeleton, text, lists, links, tables, forms</li>
 <li><a href="#02-css-reglas-selectores-y-caja">02 CSS - rules, selectors and box</a> — selectors, colors, padding/margin, which rule wins</li>
 <li><a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid and responsive</a> — menu in a row, two columns, media query</li>
-<li><a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, types and operators</a> — let/const, 7 types, <code>===</code></li>
-<li><a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings and conditionals</a> — text methods, if, switch</li>
-<li><a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set and Map</a></li>
-<li><a href="#07-javascript-bucles">07 JavaScript - loops</a> — for, while, do while, for of, break/continue</li>
-<li><a href="#08-javascript-funciones-y-objetos">08 JavaScript - functions and objects</a> — return, arrow, forEach, objects, this</li>
-<li><a href="#09-javascript-en-la-web-el-dom">09 JavaScript on the web - the DOM</a> — querySelector, events, classList</li>
 </ol>
+<p><strong>Basic JavaScript</strong>
+4. <a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, types and operators</a> — let/const, 7 types, <code>===</code>
+5. <a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings and conditionals</a> — text methods, if, switch
+6. <a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set and Map</a></p>
+<p><strong>JavaScript with more tools</strong>
+7. <a href="#07-javascript-bucles">07 JavaScript - loops</a> — for, while, do while, for of, break/continue
+8. <a href="#08-javascript-funciones-y-objetos">08 JavaScript - functions and objects</a> — return, arrow, forEach, objects, this
+9. <a href="#09-javascript-en-la-web-el-dom">09 JavaScript on the web - the DOM</a> — querySelector, events, classList</p>
+<p><strong>Assignments and summary</strong></p>
 <ul>
 <li><a href="#chuleta-html-css-y-javascript">HTML, CSS and JavaScript cheat sheet</a> — everything on one page</li>
 </ul>
@@ -353,6 +363,12 @@
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#02-css-reglas-selectores-y-caja">02 CSS - reglas, selectores y caja</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p><strong>HTML</strong> says <strong>what each thing is</strong> on the page (title, paragraph, list, form…). How it looks is decided by CSS.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong>Skeleton</strong> — <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code> (settings) and <code>&lt;body&gt;</code> (what you see).</li>
+<li><strong>radio</strong> = choose one · <strong>checkbox</strong> = choose several.</li>
+<li>Only <strong>one</strong> <code>&lt;main&gt;</code> per page and <code>alt</code> on every image.</li>
+</ul>
+</aside>
 <h3>The skeleton</h3>
 <pre><code class="language-html">&lt;!DOCTYPE html&gt;                 &lt;!-- &quot;this is HTML5&quot; --&gt;
 &lt;html lang=&quot;es&quot;&gt;                &lt;!-- language of the page --&gt;
@@ -404,6 +420,17 @@
 <td><code>&lt;br&gt;</code> / <code>&lt;hr&gt;</code></td>
 <td>line break / separator line</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Quotes</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>&lt;blockquote&gt;</code> + <code>&lt;cite&gt;</code></td>
 <td>quote and its author</td>
@@ -446,7 +473,14 @@
 </tbody>
 </table></div>
 <h3>Tables</h3>
-<p><code>&lt;table&gt;</code> → <code>&lt;thead&gt;</code> (header) + <code>&lt;tbody&gt;</code> (data) → <code>&lt;tr&gt;</code> (row) → <code>&lt;th&gt;</code> (heading cell) / <code>&lt;td&gt;</code> (normal cell).</p>
+<ul>
+<li><code>&lt;table&gt;</code> — the whole table.</li>
+<li><code>&lt;thead&gt;</code> — header.</li>
+<li><code>&lt;tbody&gt;</code> — data.</li>
+<li><code>&lt;tr&gt;</code> — row.</li>
+<li><code>&lt;th&gt;</code> — heading cell.</li>
+<li><code>&lt;td&gt;</code> — normal cell.</li>
+</ul>
 <h3>Forms</h3>
 <pre><code class="language-html">&lt;form action=&quot;#&quot; method=&quot;get&quot;&gt;
   &lt;label for=&quot;codigo&quot;&gt;Código:&lt;/label&gt;                 &lt;!-- for = id of the field --&gt;
@@ -462,18 +496,28 @@
 &lt;/form&gt;
 </code></pre>
 <ul>
-<li><strong>radio</strong> = choose <strong>one</strong> (all with the same <code>name</code>) · <strong>checkbox</strong> = choose <strong>several</strong>.</li>
-<li><code>name</code> = what the data is called when sent · <code>value</code> = what gets sent.</li>
+<li><strong>radio</strong> — choose <strong>one</strong> (all with the same <code>name</code>).</li>
+<li><strong>checkbox</strong> — choose <strong>several</strong>.</li>
+<li><code>name</code> — what the data is called when sent.</li>
+<li><code>value</code> — what gets sent.</li>
 </ul>
 <h3>Semantics (tags with meaning)</h3>
-<p><code>&lt;header&gt;</code> header · <code>&lt;nav&gt;</code> menu · <code>&lt;main&gt;</code> main content (<strong>only one</strong>) · <code>&lt;section&gt;</code> section · <code>&lt;footer&gt;</code> footer · <code>&lt;address&gt;</code> address.</p>
+<ul>
+<li><code>&lt;header&gt;</code> — header.</li>
+<li><code>&lt;nav&gt;</code> — menu.</li>
+<li><code>&lt;main&gt;</code> — main content (<strong>only one</strong>).</li>
+<li><code>&lt;section&gt;</code> — section.</li>
+<li><code>&lt;footer&gt;</code> — footer.</li>
+<li><code>&lt;address&gt;</code> — address.</li>
+</ul>
 <h3>Mistakes in your assignments</h3>
 <ul>
-<li><strong>EJ1</strong>: <code>content=&quot;width=, initial-scale=1.0&quot;</code> → <code>device-width</code> is missing.</li>
-<li><strong>EJ1–EJ4</strong>: <code>lang=&quot;en&quot;</code> with the page in Spanish → <code>lang=&quot;es&quot;</code>.</li>
-<li><strong>EJ2</strong>: ~70 <code>&lt;br&gt;</code> in a row to push the content down. Space is done with CSS (<code>margin</code>). Your CSS hides them with <code>br { display: none }</code>: it works, but it is a workaround.</li>
-<li><strong>EJ2</strong>: <code>width=&quot;200xp&quot;</code> → the attribute goes without a unit: <code>width=&quot;200&quot;</code>.</li>
-<li><strong>Ejercicio_WEB</strong>: you have an empty <code>&lt;main&gt;</code> <strong>inside the <code>&lt;header&gt;</code></strong> and another <code>&lt;main&gt;</code> after it → there can only be one <code>main</code> and it does not go inside the header.</li>
+<li>✗ <strong>EJ1</strong>: <code>content=&quot;width=, initial-scale=1.0&quot;</code> → <code>device-width</code> is missing.</li>
+<li>✗ <strong>EJ1–EJ4</strong>: <code>lang=&quot;en&quot;</code> with the page in Spanish → <code>lang=&quot;es&quot;</code>.</li>
+<li>✗ <strong>EJ2</strong>: ~70 <code>&lt;br&gt;</code> in a row to push the content down → space is done with CSS (<code>margin</code>).</li>
+<li><strong>EJ2</strong>: your CSS hides them with <code>br { display: none }</code> → it works, but it is a workaround.</li>
+<li>✗ <strong>EJ2</strong>: <code>width=&quot;200xp&quot;</code> → the attribute goes without a unit: <code>width=&quot;200&quot;</code>.</li>
+<li>✗ <strong>Ejercicio_WEB</strong>: you have an empty <code>&lt;main&gt;</code> <strong>inside the <code>&lt;header&gt;</code></strong> and another <code>&lt;main&gt;</code> after it → there can only be one <code>main</code> and it does not go inside the header.</li>
 <li><strong>Ejercicio_WEB</strong>: <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code> to give importance → better <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code>.</li>
 <li>✓ Good: the <code>label for</code> in the form, descriptive <code>alt</code>, <code>thead</code>/<code>tbody</code>, <code>rel=&quot;noopener&quot;</code> on external links.</li>
 </ul>
@@ -486,6 +530,8 @@
 </details>
 <details class="callout question"><summary>Why does the <code>&lt;script&gt;</code> go at the end of the <code>&lt;body&gt;</code>?</summary><p>So the HTML is already loaded when the JS looks for it (or use <code>defer</code> in the head).</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Write the HTML skeleton from memory (doctype, head with charset, viewport, title, link) and compare it with the one above.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a> · Next: <a href="#02-css-reglas-selectores-y-caja">02 CSS - rules, selectors and box</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="02-css-reglas-selectores-y-caja"><h2><a href="#02-css-reglas-selectores-y-caja" data-es="02 CSS - reglas, selectores y caja" data-en="02 CSS - rules, selectors and box">02 CSS - reglas, selectores y caja</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>CSS</strong> dice <strong>cómo se ve</strong> el HTML: colores, letras, espacios, bordes y distribución.</p>
@@ -664,14 +710,24 @@
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid y responsive</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p><strong>CSS</strong> says <strong>how the HTML looks</strong>: colors, fonts, spacing, borders and layout.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong>padding</strong> = space inside · <strong>margin</strong> = space outside.</li>
+<li><strong>Class</strong> (<code>.x</code>) is reusable · <strong>id</strong> (<code>#x</code>) is unique.</li>
+<li>Winner: inline style &gt; <code>#id</code> &gt; <code>.class</code> &gt; tag; if tied, the one lower down.</li>
+</ul>
+</aside>
 <h3>A rule</h3>
 <pre><code class="language-css">h2 {                      /* selector: who */
   color: #38bdf8;         /* property: value;  ← declaration */
   margin-top: 0;          /* 0 takes no unit */
 }
 </code></pre>
-<p>Connect: <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code> in the <code>&lt;head&gt;</code>. The name has to match the file <strong>letter by letter</strong>.</p>
+<ul>
+<li><strong>Connect</strong> — <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code> in the <code>&lt;head&gt;</code>.</li>
+<li>The name has to match the file <strong>letter by letter</strong>.</li>
+</ul>
 <h3>Selectors</h3>
+<h4>Basic</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -706,6 +762,18 @@
 <td><code>b</code> inside <code>a</code></td>
 <td><code>.tabla-datos td { }</code></td>
 </tr>
+</tbody>
+</table></div>
+<h4>Special</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Picks</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>:hover</code></td>
 <td>when you hover the mouse</td>
@@ -732,8 +800,12 @@
 <li>An element can have several classes: <code>class=&quot;dos-columnas caja&quot;</code>.</li>
 </ul>
 <h3>Colors</h3>
-<p><code>#38bdf8</code> (hexadecimal: red, green, blue) · <code>rgba(17, 24, 39, 0.8)</code> (the last number = opacity: 0 transparent, 1 opaque).</p>
+<ul>
+<li><code>#38bdf8</code> — hexadecimal: red, green, blue.</li>
+<li><code>rgba(17, 24, 39, 0.8)</code> — the last number is the opacity: 0 transparent, 1 opaque.</li>
+</ul>
 <h3>The box model</h3>
+<h4>Inside and border</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -754,6 +826,17 @@
 <td><code>border-radius</code></td>
 <td>rounded corners</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Outside and size</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>margin</code></td>
 <td>space <strong>outside</strong> (separates from other boxes)</td>
@@ -769,10 +852,14 @@
 </tbody>
 </table></div>
 <ul>
-<li>1 value = 4 sides · 2 values = top/bottom, sides (<code>padding: 10px 18px</code>).</li>
+<li><strong>1 value</strong> — applies to all 4 sides.</li>
+<li><strong>2 values</strong> — top/bottom, sides (<code>padding: 10px 18px</code>).</li>
 </ul>
 <h3>Fonts</h3>
-<p><code>font-family: 'Orbitron', sans-serif;</code> → tries Orbitron and, if it does not load, a system sans-serif. Google fonts are connected with another <code>&lt;link&gt;</code> in the head.</p>
+<ul>
+<li><code>font-family: 'Orbitron', sans-serif;</code> → tries Orbitron and, if it does not load, a system sans-serif.</li>
+<li>Google fonts are connected with another <code>&lt;link&gt;</code> in the head.</li>
+</ul>
 <h3>Which rule wins? (cascade)</h3>
 <ol>
 <li>Inline style (<code>style=&quot;...&quot;</code> in the HTML) &gt; <code>#id</code> &gt; <code>.class</code> &gt; tag.</li>
@@ -780,7 +867,7 @@
 </ol>
 <h3>Mistakes in your Ejercicio_WEB (Space Mission)</h3>
 <ul>
-<li>✗ In the HTML you put <code>class=&quot;botonmenu&quot;</code> and in the CSS <code>.boton-menu</code> → the menu buttons <strong>get no style at all</strong>. They have to be named the same.</li>
+<li>✗ HTML <code>class=&quot;botonmenu&quot;</code> and CSS <code>.boton-menu</code> → the menu buttons <strong>get no style at all</strong>; they have to be named the same.</li>
 <li>The <code>&lt;iframe&gt;</code> has <code>style=&quot;border:0;&quot;</code> in the HTML → it beats your rule <code>iframe { border: 1px solid ... }</code> (inline wins).</li>
 <li>Classes without a rule in the CSS: <code>texto-destacado</code>, <code>subcaja</code>, <code>etiqueta-multimedia</code>, <code>pie-foto</code>, <code>insignia</code>, <code>enlace-nasa</code> (they break nothing, but do nothing).</li>
 <li>✓ The rules for classes 1 to 6 of the guide are all there and correct (boxes, table, form, footer, media query).</li>
@@ -792,6 +879,8 @@
 </details>
 <details class="callout question"><summary>What wins: <code>#menu a</code> or <code>.boton</code>?</summary><p><code>#menu a</code> (an id weighs more than a class).</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Cover the answers and do the quick test above.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a> · Next: <a href="#03-css-flexbox-grid-y-responsive">03 CSS - Flexbox, Grid and responsive</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="03-css-flexbox-grid-y-responsive"><h2><a href="#03-css-flexbox-grid-y-responsive" data-es="03 CSS - Flexbox, Grid y responsive" data-en="03 CSS - Flexbox, Grid and responsive">03 CSS - Flexbox, Grid y responsive</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>Flexbox</strong> coloca cosas <strong>en una fila</strong> (o columna). <strong>Grid</strong> hace <strong>filas y columnas</strong> a la vez. Con una <strong>media query</strong> cambias el diseño en móvil.</p>
@@ -898,6 +987,12 @@
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, tipos y operadores</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p><strong>Flexbox</strong> places things <strong>in a row</strong> (or column). <strong>Grid</strong> makes <strong>rows and columns</strong> at the same time. With a <strong>media query</strong> you change the layout on mobile.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong>Flexbox</strong> — <code>display: flex</code> on the container, children in a row.</li>
+<li><strong>Grid</strong> — <code>grid-template-columns: 1fr 1fr</code> = two equal columns.</li>
+<li><strong>Media query</strong> — <code>@media (max-width: 768px)</code> changes the layout on mobile.</li>
+</ul>
+</aside>
 <h3>Flexbox (the button menu)</h3>
 <pre><code class="language-css">.menu {
   list-style: none;          /* removes the list bullets */
@@ -926,8 +1021,11 @@
   .dos-columnas { grid-template-columns: 1fr; }   /* a single column */
 }
 </code></pre>
-<p>Try it by narrowing the browser window.</p>
+<ul>
+<li>Try it by narrowing the browser window.</li>
+</ul>
 <h3>Tricks you used in Tarea 2</h3>
+<h4>Size and units</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -945,6 +1043,21 @@
 <td>the smaller of the two (does not overflow on mobile)</td>
 </tr>
 <tr>
+<td><code>rem</code> / <code>vw</code> / <code>%</code></td>
+<td>relative to the base font size / to the screen width / to the parent</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Effects</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td><code>transition: opacity 0.3s ease</code></td>
 <td>the <code>:hover</code> change is animated</td>
 </tr>
@@ -955,10 +1068,6 @@
 <tr>
 <td><code>box-shadow: 0 10px 24px rgb(0 0 0 / 30%)</code></td>
 <td>shadow</td>
-</tr>
-<tr>
-<td><code>rem</code> / <code>vw</code> / <code>%</code></td>
-<td>relative to the base font size / to the screen width / to the parent</td>
 </tr>
 </tbody>
 </table></div>
@@ -975,6 +1084,8 @@
 </details>
 <details class="callout question"><summary>When is <code>@media (max-width: 768px)</code> applied?</summary><p>When the window is 768 px wide or less.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Write the <code>.menu</code> with Flexbox from memory (display, justify-content, gap, flex-wrap).</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a> · Next: <a href="#04-javascript-variables-tipos-y-operadores">04 JavaScript - variables, types and operators</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="04-javascript-variables-tipos-y-operadores"><h2><a href="#04-javascript-variables-tipos-y-operadores" data-es="04 JavaScript - variables, tipos y operadores" data-en="04 JavaScript - variables, types and operators">04 JavaScript - variables, tipos y operadores</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>JavaScript es el lenguaje que da <strong>comportamiento</strong> a la página. Empezamos por guardar datos (variables) y operar con ellos.</p>
@@ -1100,6 +1211,12 @@ const nombre = &quot;James&quot;       // const: no se puede reasignar
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings y condicionales</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>JavaScript is the language that gives the page <strong>behavior</strong>. We start by storing data (variables) and operating on it.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong><code>const</code></strong> by default, <code>let</code> only if the value changes.</li>
+<li><strong>7 primitive types</strong>: string, number, bigint, boolean, undefined, null, symbol.</li>
+<li>Always use <strong><code>===</code></strong> (value and type), not <code>==</code>.</li>
+</ul>
+</aside>
 <h3>The basics</h3>
 <pre><code class="language-js">console.log(&quot;Hola&quot;, 5 + 2)   // shows in the console
 // one-line comment
@@ -1149,7 +1266,10 @@ const nombre = &quot;James&quot;       // const: cannot be reassigned
 </tr>
 </tbody>
 </table></div>
-<p><code>typeof x</code> tells you the type. Careful: <code>typeof null</code> gives <code>&quot;object&quot;</code> (historical JS mistake).</p>
+<ul>
+<li><code>typeof x</code> — tells you the type.</li>
+<li>Careful: <code>typeof null</code> gives <code>&quot;object&quot;</code> (historical JS mistake).</li>
+</ul>
 <h3>Operators</h3>
 <div class="tbl"><table>
 <thead>
@@ -1177,7 +1297,12 @@ const nombre = &quot;James&quot;       // const: cannot be reassigned
 </tr>
 </tbody>
 </table></div>
-<p>Logical: <code>&amp;&amp;</code> (and: both true) · <code>||</code> (or: at least one) · <code>!</code> (not: flips it).</p>
+<h4>Logical</h4>
+<ul>
+<li><code>&amp;&amp;</code> — and: both true.</li>
+<li><code>||</code> — or: at least one.</li>
+<li><code>!</code> — not: flips it.</li>
+</ul>
 <pre><code class="language-js">5 == &quot;5&quot;    // true  (converts the text to a number)
 5 === &quot;5&quot;   // false (number ≠ string) → always use ===
 </code></pre>
@@ -1188,8 +1313,10 @@ const nombre = &quot;James&quot;       // const: cannot be reassigned
 </details>
 <h3>Mistakes in your files</h3>
 <ul>
-<li>✗ <strong>04-operadores.js does not run at all</strong>: <code>console.log(5 = &quot;5&quot;)</code> and <code>a !=== &quot;6&quot;</code> are syntax errors (<code>=</code> assigns, it does not compare, and <code>!===</code> does not exist). A single syntax error breaks the <strong>whole</strong> file.</li>
-<li>✗ Comment &quot;<code>==</code> checks that the values are exactly equal&quot; → that is <code>===</code>. And &quot;<code>!=</code> inequality by type and value&quot; → that is <code>!==</code>.</li>
+<li>✗ <strong>04-operadores.js does not run at all</strong>: <code>console.log(5 = &quot;5&quot;)</code> and <code>a !=== &quot;6&quot;</code> are syntax errors → <code>=</code> assigns, it does not compare, and <code>!===</code> does not exist.</li>
+<li>✗ A single syntax error breaks the <strong>whole</strong> file.</li>
+<li>✗ Comment &quot;<code>==</code> checks that the values are exactly equal&quot; → that is <code>===</code>.</li>
+<li>✗ &quot;<code>!=</code> inequality by type and value&quot; → that is <code>!==</code>.</li>
 <li>&quot;Elements of different types cannot be compared&quot;: they can; <code>==</code> converts and <code>===</code> says <code>false</code>.</li>
 <li>In 11-Preparacionexam it asks for &quot;a variable without assigning it any value&quot; → it is <code>let dato</code>, not <code>let dato = undefined</code>.</li>
 </ul>
@@ -1200,6 +1327,8 @@ const nombre = &quot;James&quot;       // const: cannot be reassigned
 </details>
 <details class="callout question"><summary>What does <code>typeof null</code> give?</summary><p><code>&quot;object&quot;</code> (an old mistake in the language).</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Type <code>5 == &quot;5&quot;</code> and <code>5 === &quot;5&quot;</code> in the browser console and see what comes out.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a> · Next: <a href="#05-javascript-strings-y-condicionales">05 JavaScript - strings and conditionals</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="05-javascript-strings-y-condicionales"><h2><a href="#05-javascript-strings-y-condicionales" data-es="05 JavaScript - strings y condicionales" data-en="05 JavaScript - strings and conditionals">05 JavaScript - strings y condicionales</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>Strings</strong> = texto, con métodos para cortarlo, buscar y cambiarlo. <strong>Condicionales</strong> = el programa decide qué hacer según una condición.</p>
@@ -1312,11 +1441,18 @@ else { console.log(&quot;Suspenso&quot;) }
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set y Map</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p><strong>Strings</strong> = text, with methods to cut it, search it and change it. <strong>Conditionals</strong> = the program decides what to do depending on a condition.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong>Interpolate</strong> with backticks: <code>`Hola ${nombre}`</code>.</li>
+<li><strong><code>.slice(1, 4)</code></strong> — the end is <strong>not</strong> included.</li>
+<li><strong><code>switch</code></strong> — without <code>break</code> it continues to the next case.</li>
+</ul>
+</aside>
 <h3>Strings</h3>
 <pre><code class="language-js">let nombre = &quot;James&quot;
 &quot;Hola, &quot; + nombre + &quot;!&quot;          // concatenate
 `Hola, ${nombre}!`               // interpolate (backticks), also across several lines
 </code></pre>
+<h4>Measure and change</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1337,6 +1473,17 @@ else { console.log(&quot;Suspenso&quot;) }
 <td><code>.toUpperCase()</code> / <code>.toLowerCase()</code></td>
 <td>uppercase / lowercase</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Search and cut</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>.indexOf(&quot;x&quot;)</code></td>
 <td>position where it appears (or <code>-1</code>)</td>
@@ -1368,7 +1515,10 @@ else { console.log(&quot;Suspenso&quot;) }
 else if (nota &gt;= 5) { console.log(&quot;Aprobado&quot;) }
 else { console.log(&quot;Suspenso&quot;) }
 </code></pre>
-<p>It is checked from top to bottom and enters the <strong>first</strong> one that is true.</p>
+<ul>
+<li>It is checked from top to bottom.</li>
+<li>It enters the <strong>first</strong> one that is true.</li>
+</ul>
 <h3>switch</h3>
 <pre><code class="language-js">switch (mes) {
   case 12: case 1: case 2:      // several cases together
@@ -1381,8 +1531,10 @@ else { console.log(&quot;Suspenso&quot;) }
 <h3>Mistakes in your files</h3>
 <ul>
 <li>✗ <strong>06-strings</strong>: <code>${myname}</code> but the variable is <code>myName</code> → error and the program stops.</li>
-<li>✗ <strong>07-condicionales</strong>: the <code>switch</code> starts at <code>case 0: &quot;Lunes&quot;</code> and then jumps to <code>case 2</code> → day 1 gives &quot;incorrecto&quot;. From 1 to 7 with no gaps.</li>
-<li>✗ <strong>11-Preparacionexam, ex. 3</strong>: &quot;grade lower than 5&quot; you wrote as <code>&lt;= 5</code> → with a 5 it shows &quot;Aprobado&quot; <strong>and</strong> &quot;Necesitas recuperar&quot;. It is <code>&lt; 5</code>. &quot;Fewer than 3 absences&quot; is <code>&lt; 3</code>, not <code>&lt;= 3</code>. And it asked to also use <code>||</code> and <code>!</code>.</li>
+<li>✗ <strong>07-condicionales</strong>: the <code>switch</code> starts at <code>case 0: &quot;Lunes&quot;</code> and then jumps to <code>case 2</code> → day 1 gives &quot;incorrecto&quot;; it has to go from 1 to 7 with no gaps.</li>
+<li>✗ <strong>11-Preparacionexam, ex. 3</strong>: &quot;grade lower than 5&quot; as <code>&lt;= 5</code> → with a 5 it shows &quot;Aprobado&quot; <strong>and</strong> &quot;Necesitas recuperar&quot;; it is <code>&lt; 5</code>.</li>
+<li>✗ <strong>11-Preparacionexam, ex. 3</strong>: &quot;fewer than 3 absences&quot; is <code>&lt; 3</code>, not <code>&lt;= 3</code>.</li>
+<li><strong>11-Preparacionexam, ex. 3</strong>: it asked to also use <code>||</code> and <code>!</code>.</li>
 <li>✓ 08 (strings) and 09 (conditionals with grouped switch) are correct.</li>
 </ul>
 <h3>Quick test</h3>
@@ -1392,6 +1544,8 @@ else { console.log(&quot;Suspenso&quot;) }
 </details>
 <details class="callout question"><summary>Concatenating vs interpolating</summary><p><code>&quot;Hola &quot; + n</code> joins with <code>+</code>; <code>`Hola ${n}`</code> puts the variable inside backticks.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Cover the answers and do the quick test above.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a> · Next: <a href="#06-javascript-arrays-set-y-map">06 JavaScript - arrays, Set and Map</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="06-javascript-arrays-set-y-map"><h2><a href="#06-javascript-arrays-set-y-map" data-es="06 JavaScript - arrays, Set y Map" data-en="06 JavaScript - arrays, Set and Map">06 JavaScript - arrays, Set y Map</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Tres formas de guardar <strong>muchos datos</strong>: <strong>array</strong> = lista ordenada por posición · <strong>Set</strong> = valores <strong>sin repetir</strong> · <strong>Map</strong> = parejas <strong>clave → valor</strong>.</p>
@@ -1479,6 +1633,12 @@ alumno.keys()  alumno.values()  alumno.entries()
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#07-javascript-bucles">07 JavaScript - bucles</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Three ways to store <strong>lots of data</strong>: <strong>array</strong> = list ordered by position · <strong>Set</strong> = values <strong>without repeats</strong> · <strong>Map</strong> = <strong>key → value</strong> pairs.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong><code>slice</code></strong> copies (does not change the original) · <strong><code>splice</code></strong> deletes in the original.</li>
+<li><strong>Set</strong> does not repeat values: <code>Array.from(new Set(miArray))</code> removes repeats.</li>
+<li><strong>Map</strong> stores key → value pairs: <code>.set()</code> and <code>.get()</code>.</li>
+</ul>
+</aside>
 <h3>Array</h3>
 <pre><code class="language-js">let frutas = [&quot;manzana&quot;, &quot;pera&quot;]     // positions 0, 1
 frutas[0]                            // &quot;manzana&quot;
@@ -1520,8 +1680,8 @@ frutas[0]                            // &quot;manzana&quot;
 </tbody>
 </table></div>
 <ul>
-<li><code>new Array(3)</code> = <strong>empty array with 3 holes</strong>, not <code>[3]</code>.</li>
-<li>Empty it: <code>frutas = []</code> or <code>frutas.length = 0</code>.</li>
+<li><code>new Array(3)</code> — <strong>empty array with 3 holes</strong>, not <code>[3]</code>.</li>
+<li><strong>Empty it</strong> — <code>frutas = []</code> or <code>frutas.length = 0</code>.</li>
 <li>Your question &quot;unshift the same as push but the first?&quot; → <strong>yes</strong>, it adds at the start.</li>
 </ul>
 <h3>Set (no duplicates)</h3>
@@ -1541,7 +1701,7 @@ alumno.keys()  alumno.values()  alumno.entries()
 <h3>Mistakes in your files</h3>
 <ul>
 <li>✗ <strong>Tarea 3, tarea2.js</strong>: the first line is <code>meses.delete(12)</code> <strong>before</strong> <code>let meses = ...</code> → error &quot;Cannot access 'meses' before initialization&quot; and it does not continue.</li>
-<li>✗ Also step 6 (&quot;delete a specific one&quot;) comes right after the books Set: it is <strong><code>libros.delete(...)</code></strong>, not on the months Map.</li>
+<li>✗ Step 6 (&quot;delete a specific one&quot;): it comes right after the books Set → it is <strong><code>libros.delete(...)</code></strong>, not on the months Map.</li>
 <li>✓ tarea1.js correct (unshift, push, <code>splice(2, 1)</code> for the third position, repeated book that does not get duplicated).</li>
 </ul>
 <h3>Quick test</h3>
@@ -1551,6 +1711,8 @@ alumno.keys()  alumno.values()  alumno.entries()
 </details>
 <details class="callout question"><summary>What does <code>miMap.get(&quot;x&quot;)</code> return if it does not exist?</summary><p><code>undefined</code>.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>In the console type <code>let a = [1,2,3,4]</code>, try <code>a.slice(1,3)</code> and then <code>a.splice(1,1)</code>, and see what changes.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a> · Next: <a href="#07-javascript-bucles">07 JavaScript - loops</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="07-javascript-bucles"><h2><a href="#07-javascript-bucles" data-es="07 JavaScript - bucles" data-en="07 JavaScript - loops">07 JavaScript - bucles</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Un bucle <strong>repite</strong> un bloque mientras se cumpla una condición (o una vez por cada elemento).</p>
@@ -1621,6 +1783,12 @@ for (let [clave, valor] of miMap) { console.log(clave, valor) }   // Map da pare
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#08-javascript-funciones-y-objetos">08 JavaScript - funciones y objetos</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>A loop <strong>repeats</strong> a block while a condition holds (or once for each element).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong><code>for</code></strong> goes through by position up to <code>i &lt; length</code> (not <code>&lt;=</code>).</li>
+<li><strong><code>for of</code></strong> gives values · <strong><code>for in</code></strong> gives the keys of an object.</li>
+<li><strong><code>break</code></strong> stops the loop · <strong><code>continue</code></strong> skips one round.</li>
+</ul>
+</aside>
 <h3>The 5 loops</h3>
 <div class="tbl"><table>
 <thead>
@@ -1662,9 +1830,11 @@ for (let [clave, valor] of miMap) { console.log(clave, valor) }   // Map gives p
 </ul>
 <h3>Typical mistakes (and in your files)</h3>
 <ul>
-<li>✗ <strong>14-loops</strong>: <code>i &lt;= numbers.length</code> → one round too many and the last one comes out <code>undefined</code>. It is <code>i &lt; length</code> (the last position is <code>length - 1</code>).</li>
-<li>In a <code>while</code> with <code>continue</code>, the <code>i++</code> has to go <strong>before</strong> the <code>continue</code>; otherwise it gets stuck forever (in your graded exercise 2 you put it correctly ✓).</li>
-<li>If in a <code>while</code> you forget to change the variable → infinite loop.</li>
+<li>✗ <strong>14-loops</strong>: <code>i &lt;= numbers.length</code> → one round too many and the last one comes out <code>undefined</code>.</li>
+<li>✓ Fix: <code>i &lt; length</code> (the last position is <code>length - 1</code>).</li>
+<li><code>while</code> with <code>continue</code> → the <code>i++</code> has to go <strong>before</strong> the <code>continue</code>; otherwise it gets stuck forever.</li>
+<li>✓ In your graded exercise 2 you put it correctly.</li>
+<li><code>while</code> without changing the variable → infinite loop.</li>
 <li>✓ <strong>Graded exercises 1 and 2</strong> (inventory with Map + Set, password with <code>do while</code>, token with <code>while</code>) correct.</li>
 </ul>
 <h3>Quick test</h3>
@@ -1674,6 +1844,8 @@ for (let [clave, valor] of miMap) { console.log(clave, valor) }   // Map gives p
 </details>
 <details class="callout question"><summary><code>for of</code> vs <code>for in</code></summary><p><code>for of</code> gives the values (arrays, Set, Map, strings); <code>for in</code> gives the keys of an object.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Cover the answers and do the quick test above.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a> · Next: <a href="#08-javascript-funciones-y-objetos">08 JavaScript - functions and objects</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="08-javascript-funciones-y-objetos"><h2><a href="#08-javascript-funciones-y-objetos" data-es="08 JavaScript - funciones y objetos" data-en="08 JavaScript - functions and objects">08 JavaScript - funciones y objetos</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>Función</strong> = bloque de código con nombre que reutilizas. <strong>Objeto</strong> = un &quot;paquete&quot; de datos con nombre (<code>clave: valor</code>), que también puede tener funciones (métodos).</p>
@@ -1769,6 +1941,12 @@ let p = new Persona(&quot;James&quot;, 19)               // función constructor
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a> · Siguiente: <a href="#09-javascript-en-la-web-el-dom">09 JavaScript en la web - el DOM</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p><strong>Function</strong> = named block of code that you reuse. <strong>Object</strong> = a named &quot;package&quot; of data (<code>key: value</code>), which can also have functions (methods).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong><code>return</code></strong> delivers the value · <code>console.log</code> only shows it.</li>
+<li><strong>Object</strong> — <code>key: value</code>; inside a method, <code>this</code> is that object.</li>
+<li>Two objects with the same content are <strong>not equal</strong> with <code>===</code>.</li>
+</ul>
+</aside>
 <h3>Functions</h3>
 <pre><code class="language-js">function suma(a = 0, b = 0) {   // parameters with a default value
   return a + b                  // returns the result (and exits the function)
@@ -1778,6 +1956,7 @@ let r = suma(2, 7)              // 9
 const saludar = function (n) { console.log(`Hola ${n}`) }   // anonymous
 const saludar2 = (n) =&gt; console.log(`Hola ${n}`)            // arrow (one line, no braces)
 </code></pre>
+<h4>Function concepts</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1828,14 +2007,17 @@ function Persona(nombre, edad) { this.nombre = nombre; this.edad = edad }
 let p = new Persona(&quot;James&quot;, 19)               // constructor function
 </code></pre>
 <ul>
-<li>Two objects with the same content are <strong>not equal</strong> (<code>===</code> gives false): it checks whether they are <strong>the same</strong> object, not their content.</li>
+<li>Two objects with the same content are <strong>not equal</strong> (<code>===</code> gives false).</li>
+<li>It checks whether they are <strong>the same</strong> object, not their content.</li>
 </ul>
 <h3>Mistakes in your files</h3>
 <ul>
-<li>✗ <strong>16-functions</strong>: in <code>extern()</code> you write <code>intern</code> without parentheses → it does not run. It is <code>intern()</code>.</li>
-<li>✗ <strong>16-functions</strong>: you declare <code>function sum</code> <strong>twice</strong>. In JS the last one wins <strong>for the whole file</strong> (functions are &quot;hoisted&quot; to the top before running), so <code>sum(5)</code> gives <strong>5</strong>, not <code>NaN</code> as your comment says (I ran it). Do not repeat names.</li>
-<li><strong>17-ejerciciofunciones</strong>: the statements say &quot;<strong>return</strong>&quot; and you use <code>console.log</code> inside. It is <code>return</code> and the <code>console.log</code> outside: <code>console.log(mayorNumero([4, 9, 20]))</code>. Only the factorial uses <code>return</code>.</li>
-<li>Counting vowels: it only counts lowercase without accents (<code>&quot;HOLA&quot;</code> would give 0). Pass the text through <code>.toLowerCase()</code> and add <code>á é í ó ú</code> to the Set.</li>
+<li>✗ <strong>16-functions</strong>: in <code>extern()</code> you write <code>intern</code> without parentheses → it does not run; it is <code>intern()</code>.</li>
+<li>✗ <strong>16-functions</strong>: you declare <code>function sum</code> <strong>twice</strong> → in JS the last one wins <strong>for the whole file</strong> (functions are &quot;hoisted&quot; to the top before running).</li>
+<li>✗ That is why <code>sum(5)</code> gives <strong>5</strong>, not <code>NaN</code> as your comment says (I ran it) → do not repeat names.</li>
+<li><strong>17-ejerciciofunciones</strong>: the statements say &quot;<strong>return</strong>&quot; and you use <code>console.log</code> inside → use <code>return</code> and put the <code>console.log</code> outside: <code>console.log(mayorNumero([4, 9, 20]))</code>.</li>
+<li><strong>17-ejerciciofunciones</strong>: only the factorial uses <code>return</code>.</li>
+<li>Counting vowels: it only counts lowercase without accents (<code>&quot;HOLA&quot;</code> would give 0) → pass the text through <code>.toLowerCase()</code> and add <code>á é í ó ú</code> to the Set.</li>
 <li>✓ <strong>Tarea 23 (bookings)</strong> correct: objects with methods, Set, Map, functions with defaults, <code>for of</code>, <code>switch</code> and ternaries.</li>
 </ul>
 <h3>Quick test</h3>
@@ -1845,6 +2027,8 @@ let p = new Persona(&quot;James&quot;, 19)               // constructor function
 </details>
 <details class="callout question"><summary>Why does <code>{a: 1} === {a: 1}</code> give false?</summary><p>They are two different objects in memory; <code>===</code> checks whether they are the same one, not whether they look alike.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Write a <code>suma(a = 0, b = 0)</code> function from memory that returns with <code>return</code>, and test it with <code>console.log</code>.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a> · Next: <a href="#09-javascript-en-la-web-el-dom">09 JavaScript on the web - the DOM</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="09-javascript-en-la-web-el-dom"><h2><a href="#09-javascript-en-la-web-el-dom" data-es="09 JavaScript en la web - el DOM" data-en="09 JavaScript on the web - the DOM">09 JavaScript en la web - el DOM</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>El <strong>DOM</strong> es la página vista desde JavaScript: cada etiqueta es un objeto que puedes <strong>buscar, crear, cambiar</strong> y al que puedes <strong>poner eventos</strong> (clic, enviar…).</p>
@@ -1965,9 +2149,19 @@ document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () 
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>The <strong>DOM</strong> is the page seen from JavaScript: each tag is an object that you can <strong>search for, create, change</strong> and to which you can <strong>attach events</strong> (click, submit…).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong><code>querySelector</code></strong> searches · <strong><code>createElement</code></strong> creates · <strong><code>appendChild</code></strong> inserts.</li>
+<li><strong><code>addEventListener</code></strong> reacts to an event; <strong><code>preventDefault()</code></strong> stops the submit from reloading.</li>
+<li><strong><code>classList.toggle</code></strong> adds or removes a class.</li>
+</ul>
+</aside>
 <h3>Connecting the JS</h3>
-<p><code>&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;</code> right before <code>&lt;/body&gt;</code> → when it runs, the HTML already exists. (Inside the head it would not find the elements, unless you use <code>defer</code>.)</p>
+<ul>
+<li><code>&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;</code> right before <code>&lt;/body&gt;</code> → when it runs, the HTML already exists.</li>
+<li>Inside the head it would not find the elements, unless you use <code>defer</code>.</li>
+</ul>
 <h3>The toolbox (the one from the exam guide)</h3>
+<h4>Search and create</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1996,6 +2190,17 @@ document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () 
 <td><code>el.textContent = &quot;...&quot;</code></td>
 <td>changes the text</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Read, events and classes</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>input.value.trim()</code></td>
 <td>what was typed in a field, without spaces on the sides</td>
@@ -2023,7 +2228,8 @@ document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () 
 </tbody>
 </table></div>
 <ul>
-<li>Everything in English and in camelCase: <code>querySelector</code>, not <code>queryselector</code>. One wrong letter → it does not work.</li>
+<li>Everything in English and in camelCase: <code>querySelector</code>, not <code>queryselector</code>.</li>
+<li>One wrong letter → it does not work.</li>
 <li>Indexes start at 0: the <strong>second</strong> list on the page is <code>listas[1]</code>.</li>
 </ul>
 <h3>Example (generic, not the one from your assignment)</h3>
@@ -2054,6 +2260,8 @@ document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () 
 </details>
 <details class="callout question"><summary>Why <code>const</code> for an element and <code>let</code> for a counter?</summary><p>The element is not reassigned (it is always the same one); the counter changes.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Copy the example above into an HTML file and try it: add three tasks and cross them out with a click.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="chuleta-html-css-y-javascript"><h2><a href="#chuleta-html-css-y-javascript" data-es="Chuleta HTML, CSS y JavaScript" data-en="HTML, CSS and JavaScript cheat sheet">Chuleta HTML, CSS y JavaScript</a></h2><div data-l="es"><aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
@@ -2105,7 +2313,15 @@ document.querySelector(&quot;.c&quot;)  .querySelectorAll(&quot;li&quot;)  creat
 <aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Elige un bloque de la chuleta y escríbelo de memoria; luego compáralo.</p>
 </aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Lenguaje de Marcas</a></p>
-</div><div data-l="en" lang="en" hidden><h3>HTML</h3>
+</div><div data-l="en" lang="en" hidden><aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong>HTML</strong> says what each thing is · <strong>CSS</strong> how it looks · <strong>JS</strong> what it does.</li>
+<li>Use <code>===</code> and <code>const</code> by default.</li>
+<li><code>querySelector</code> + <code>addEventListener</code> is the base of the DOM.</li>
+</ul>
+</aside>
+<p>Three blocks: HTML, CSS and JavaScript.</p>
+<h3>HTML</h3>
+<h4>Skeleton, text, links, tables, forms and semantics</h4>
 <pre><code class="language-html">&lt;!DOCTYPE html&gt; &lt;html lang=&quot;es&quot;&gt; &lt;head&gt; &lt;meta charset=&quot;UTF-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
 &lt;title&gt;…&lt;/title&gt; &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt; &lt;/head&gt;
@@ -2119,7 +2335,8 @@ document.querySelector(&quot;.c&quot;)  .querySelectorAll(&quot;li&quot;)  creat
 &lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;   &lt;!-- at the end of the body --&gt;
 </code></pre>
 <h3>CSS</h3>
-<pre><code class="language-css">selector { property: value; }      p  .class  #id  h1, h2  .parent .child  a:hover  img:nth-of-type(2)  [href=&quot;#x&quot;]
+<h4>Selectors, box, Flexbox, Grid and media query</h4>
+<pre><code class="language-css">selector { propiedad: valor; }      p  .clase  #id  h1, h2  .padre .hijo  a:hover  img:nth-of-type(2)  [href=&quot;#x&quot;]
 color: #38bdf8;  background-color: rgba(0,0,0,.8);  font-family: 'Orbitron', sans-serif;
 padding / margin / border: 1px solid #333; / border-radius / max-width / margin: 0 auto;
 box-sizing: border-box;   text-align: center;   text-decoration: none;   list-style: none;
@@ -2129,6 +2346,7 @@ display: grid; grid-template-columns: 1fr 1fr;
 border-collapse: collapse;  cursor: pointer;  transition: all .3s;  clamp(min, ideal, max)
 </code></pre>
 <h3>JavaScript</h3>
+<h4>Variables, strings, arrays, loops, functions, objects and DOM</h4>
 <pre><code class="language-js">let x = 1; const y = 2;  typeof x   // string number bigint boolean undefined null symbol
 + - * / % **   += -=   === !== &gt; &lt;   &amp;&amp; || !   cond ? a : b
 `Hola ${n}`  .length [i] .toUpperCase() .includes() .slice(a,b) .replace() .split(&quot; &quot;) .join(&quot; &quot;)
@@ -2141,6 +2359,8 @@ obj.prop  obj[&quot;prop&quot;]  delete obj.prop  this   function P(n) { this.n 
 document.querySelector(&quot;.c&quot;)  .querySelectorAll(&quot;li&quot;)  createElement(&quot;td&quot;)  appendChild()
 .textContent  .value.trim()  addEventListener(&quot;click&quot;|&quot;submit&quot;, fn)  e.preventDefault()  classList.toggle(&quot;c&quot;)
 </code></pre>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Pick one block of the cheat sheet and write it from memory; then compare it.</p>
+</aside>
 <p>Related: <a href="lenguaje-de-marcas.html">Markup Languages</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section></main></div>
 <footer>ASIR · Madrid · <span data-en="notes written for studying, labs from my own Packet Tracer files" data-es="apuntes para estudiar, labs hechos con mis propios archivos de Packet Tracer">apuntes para estudiar</span></footer>

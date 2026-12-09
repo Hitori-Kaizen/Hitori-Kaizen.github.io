@@ -149,15 +149,26 @@
 </ul>
 </div><div data-l="en" lang="en" hidden><h1 class="class-title">Operating systems administration (ASIR 2026-2027)</h1>
 <p><strong>What it's about:</strong> setting up and managing Windows Server: editions and roles, Active Directory (domain, users, groups, computers), PowerShell and DHCP.</p>
+<aside class="callout abstract"><p class="callout-title">Where to start</p><ol>
+<li>Read <a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - editions, roles and Core</a>.</li>
+<li>Do the quick test at the end of each note.</li>
+<li>Open <a href="#mi-laboratorio-formacion-local">My Formacion.local lab</a> and repeat the commands in your VMs.</li>
+</ol>
+</aside>
 <h2>Topics</h2>
+<h3>Windows Server and AD (1-3)</h3>
 <ol>
 <li><a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - editions, roles and Core</a> — Topic 1</li>
 <li><a href="#02-active-directory-componentes">02 Active Directory - components</a> — Topic 2: DC, forest, domain, OU, partitions</li>
 <li><a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 FSMO roles, SID and AD recycle bin</a> — Topic 2: the 5 roles, SID/RID, recycle bin</li>
+</ol>
+<h3>Management and network (4-6)</h3>
+<ol start="4">
 <li><a href="#04-usuarios-grupos-y-equipos-en-ad">04 Users, groups and computers in AD</a> — Topic 3: consoles, group scopes, IGDLA, secure channel</li>
 <li><a href="#05-active-directory-con-powershell">05 Active Directory with PowerShell</a> — Topic 3 + your CSV practice</li>
 <li><a href="#06-dhcp">06 DHCP</a> — Topic 4: DORA, scope, reservations, filters</li>
 </ol>
+<h3>Extra</h3>
 <ul>
 <li><a href="#mi-laboratorio-formacion-local">My Formacion.local lab</a> — your 5 VMs and how you joined them to the domain</li>
 <li><a href="#chuleta-de-comandos-windows-server">Windows Server command cheat sheet</a> — all the commands on one page</li>
@@ -339,7 +350,14 @@
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#02-active-directory-componentes">02 Active Directory - componentes</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>You choose the <strong>edition</strong> according to the size of the company, and you add <strong>roles</strong> (services for the network) and <strong>features</strong> (tools for the server itself).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong>Role</strong> = service for the network; <strong>feature</strong> = tool for the server itself.</li>
+<li><strong>Datacenter</strong> = unlimited VMs; <strong>Standard</strong> = small and medium businesses (2 VMs).</li>
+<li><strong>Server Core</strong> = no graphical interface: fewer resources, fewer attacks.</li>
+</ul>
+</aside>
 <h3>Editions (Windows Server 2012, Topic 1)</h3>
+<h4>For companies</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -360,14 +378,26 @@
 <td>all roles + <strong>unlimited virtual machines</strong></td>
 </tr>
 <tr>
-<td><strong>Foundation</strong></td>
-<td>&lt; 15 users</td>
-<td>only DHCP, DNS and files; <strong>cannot</strong> join a domain</td>
-</tr>
-<tr>
 <td><strong>Essentials</strong></td>
 <td>≤ 25 users / 50 computers</td>
 <td>AD with a single DC; up to 64 GB RAM</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Special cases</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Edition</th>
+<th>Who it is for</th>
+<th>What matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Foundation</strong></td>
+<td>&lt; 15 users</td>
+<td>only DHCP, DNS and files; <strong>cannot</strong> join a domain</td>
 </tr>
 <tr>
 <td><strong>Storage Server</strong></td>
@@ -381,13 +411,18 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹCareful</p><p>In practice the big difference between Standard and Datacenter is <strong>virtualization</strong>: Standard gives the right to 2 VMs, Datacenter to unlimited. Your lab uses <strong>Windows Server 2019</strong>; Foundation and MultiPoint no longer exist in newer versions.</p>
+<aside class="callout info"><p class="callout-title">ℹCareful</p><ul>
+<li>In practice the big difference between Standard and Datacenter is <strong>virtualization</strong> → Standard gives the right to 2 VMs, Datacenter to unlimited.</li>
+<li>Your lab uses <strong>Windows Server 2019</strong> → Foundation and MultiPoint no longer exist in newer versions.</li>
+</ul>
 </aside>
 <h3>Role vs feature</h3>
 <ul>
 <li><strong>Role</strong> — service the server gives <strong>to the network</strong> (formerly &quot;services&quot;).</li>
-<li><strong>Feature</strong> — extra tool <strong>for the server itself</strong>, not for the users. Some install themselves with a role.</li>
+<li><strong>Feature</strong> — extra tool <strong>for the server itself</strong>, not for the users.</li>
+<li><strong>Feature, detail</strong> — some install themselves with a role.</li>
 </ul>
+<h4>Directory roles (AD)</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -412,6 +447,17 @@
 <td><strong>AD RMS</strong></td>
 <td>protects documents against unauthorized use</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Other roles</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Main roles</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Application server</td>
 <td>hosts apps (shared TCP ports, distributed transactions)</td>
@@ -430,15 +476,27 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Typical features</strong>: backups · cluster (high availability) · load balancing · graphical interface.</p>
+<h4>Typical features</h4>
+<ul>
+<li>Backups.</li>
+<li>Cluster (high availability).</li>
+<li>Load balancing.</li>
+<li>Graphical interface.</li>
+</ul>
 <h3>Server Core</h3>
 <ul>
-<li>Installation <strong>without a graphical interface</strong> (since 2008): managed with commands/PowerShell (<code>sconfig</code>).</li>
+<li>Installation <strong>without a graphical interface</strong> (since 2008).</li>
+<li>Managed with commands/PowerShell (<code>sconfig</code>).</li>
 <li>Fewer updates, less RAM and disk, smaller attack surface.</li>
-<li>In <strong>2012</strong> the interface can be added later as a feature (<code>Server-Gui-Shell</code>). Since <strong>2016</strong> it can't: Core or desktop is chosen at install time.</li>
+<li>In <strong>2012</strong> the interface can be added later as a feature (<code>Server-Gui-Shell</code>).</li>
+<li>Since <strong>2016</strong> it can't: Core or desktop is chosen at install time.</li>
 </ul>
 <h3>Consoles</h3>
-<p><strong>Server Manager</strong> (add/remove roles, manage servers remotely, name, domain, network) · Active Directory Users and Computers · DNS · DHCP → all under <strong>Tools</strong>.</p>
+<ul>
+<li><strong>Server Manager</strong> — add/remove roles, manage servers remotely, name, domain, network.</li>
+<li><strong>Other consoles</strong> — Active Directory Users and Computers, DNS, DHCP.</li>
+<li><strong>Where they are</strong> — all under <strong>Tools</strong>.</li>
+</ul>
 <h3>Quick test</h3>
 <details class="callout question"><summary>Role vs feature</summary><p>The role gives a service to the network; the feature adds tools to the server itself.</p>
 </details>
@@ -446,6 +504,8 @@
 </details>
 <details class="callout question"><summary>Two advantages of Server Core</summary><p>Fewer resources and fewer updates (and a smaller attack surface).</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Cover the answers and do the quick test above.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · Next: <a href="#02-active-directory-componentes">02 Active Directory - components</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="mi-laboratorio-formacion-local"><h2><a href="#mi-laboratorio-formacion-local" data-es="Mi laboratorio Formacion.local" data-en="My Formacion.local lab">Mi laboratorio Formacion.local</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>5 máquinas virtuales (VirtualBox) en la red <code>192.168.13.0/24</code>: un controlador de dominio, tres servidores y un cliente, todos en el dominio <strong>Formacion.local</strong>.</p>
@@ -560,6 +620,14 @@ netdom query fsmo
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>5 virtual machines (VirtualBox) on the network <code>192.168.13.0/24</code>: one domain controller, three servers and one client, all in the <strong>Formacion.local</strong> domain.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li>The <strong>client has to use AD1 as DNS</strong> (192.168.13.10) or it can't find the domain.</li>
+<li>To join without a network to the DC: <strong>djoin</strong> (provisioning file).</li>
+<li>On Core, everything by commands or from another server (Server Manager → server group).</li>
+</ul>
+</aside>
+<h3>The 5 machines</h3>
+<h4>Servers with interface</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -592,6 +660,20 @@ netdom query fsmo
 <td>secondary server</td>
 <td>normal (System Properties)</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Core and client</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>System</th>
+<th>IP</th>
+<th>What it does</th>
+<th>How it joined</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>SVCore</strong></td>
 <td>Windows Server 2019 <strong>without GUI</strong></td>
@@ -608,7 +690,9 @@ netdom query fsmo
 </tr>
 </tbody>
 </table></div>
-<p><strong>Grupo-Formacion</strong>: server group in Server Manager (AD1 + SVCore) to manage them from one place.</p>
+<ul>
+<li><strong>Grupo-Formacion</strong> — server group in Server Manager (AD1 + SVCore) to manage them from one place.</li>
+</ul>
 <h3>Commands you used</h3>
 <pre><code class="language-powershell">## Offline join (Offline Domain Join)
 djoin /provision /domain Formacion.local /machine Server1 /savefile c:\union.txt          # on AD1: creates the account and the file
@@ -631,12 +715,18 @@ netdom query fsmo
 <li>To join without a network to the DC: <strong>djoin</strong> (provisioning file).</li>
 <li>On Core, everything by commands or from another server (Server Manager → server group).</li>
 </ul>
-<aside class="callout warning"><p class="callout-title">Careful with the interface on Core</p><p>Adding the GUI to a Core (<code>Server-Gui-Shell</code>) is a <strong>Windows Server 2012</strong> thing. Since <strong>2016</strong> Microsoft doesn't allow going from Core to &quot;with desktop&quot;: you have to reinstall. If they ask you about it in the exam with 2012, the answer is the one from the topic.</p>
+<aside class="callout warning"><p class="callout-title">Careful with the interface on Core</p><ul>
+<li>Adding the GUI to a Core (<code>Server-Gui-Shell</code>) is a <strong>Windows Server 2012</strong> thing.</li>
+<li>Since <strong>2016</strong> Microsoft doesn't allow going from Core to &quot;with desktop&quot; → you have to reinstall.</li>
+<li>✓ If they ask you about it in the exam with 2012, the answer is the one from the topic.</li>
+</ul>
 </aside>
 <details class="callout question"><summary>Why doesn't the client join the domain if its DNS is 8.8.8.8?</summary><p>Because it looks for the domain in the DNS: it has to point to the DC (AD1).</p>
 </details>
 <details class="callout question"><summary>What is djoin for?</summary><p>To join a computer to the domain without a connection to the DC, using a file generated on the DC.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>On the <strong>Cliente</strong> VM, run <code>ping 192.168.13.10</code> (AD1) and then <code>nslookup Formacion.local</code>.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · <a href="#05-active-directory-con-powershell">05 Active Directory with PowerShell</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="02-active-directory-componentes"><h2><a href="#02-active-directory-componentes" data-es="02 Active Directory - componentes" data-en="02 Active Directory - components">02 Active Directory - componentes</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>AD es la <strong>base de datos de cuentas</strong> de la empresa (usuarios, equipos, grupos). Con una cuenta del dominio entras en cualquier PC del dominio y se configura todo a la vez.</p>
@@ -774,6 +864,12 @@ netdom query fsmo
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>AD is the company's <strong>database of accounts</strong> (users, computers, groups). With a domain account you log in on any PC of the domain and everything gets configured at once.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li>The AD database is <code>ntds.dit</code>; it lives on every <strong>DC</strong> and is replicated.</li>
+<li>From big to small: forest → tree → domain → OU.</li>
+<li><strong>Computers</strong> is not an OU → it does not accept GPO.</li>
+</ul>
+</aside>
 <h3>Physical components</h3>
 <div class="tbl"><table>
 <thead>
@@ -802,6 +898,7 @@ netdom query fsmo
 </tbody>
 </table></div>
 <h3>Logical components (from big to small)</h3>
+<h4>Structure</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -822,6 +919,17 @@ netdom query fsmo
 <td><strong>Domain</strong></td>
 <td>administrative boundary: user accounts, computer accounts and groups</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Organization</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>In one line</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>OU (Organizational Unit)</strong></td>
 <td>folder to organize objects, <strong>delegate</strong> tasks and apply <strong>GPO</strong>; they can be nested</td>
@@ -884,6 +992,8 @@ netdom query fsmo
 </details>
 <details class="callout question"><summary>Why can't you apply a GPO to &quot;Computers&quot;?</summary><p>Because it is a container, not an OU: you have to move the computers to an OU.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Cover the right-hand column of the tables and explain each component out loud.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · Next: <a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 FSMO roles, SID and AD recycle bin</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="03-roles-fsmo-sid-y-papelera-de-ad"><h2><a href="#03-roles-fsmo-sid-y-papelera-de-ad" data-es="03 Roles FSMO, SID y papelera de AD" data-en="03 FSMO roles, SID and AD recycle bin">03 Roles FSMO, SID y papelera de AD</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Hay 5 tareas que solo puede hacer <strong>un DC a la vez</strong> (roles FSMO). Dos son del <strong>bosque</strong> y tres de <strong>cada dominio</strong>.</p>
@@ -976,6 +1086,12 @@ netdom query fsmo
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>There are 5 tasks that only <strong>one DC at a time</strong> can do (FSMO roles). Two are for the <strong>forest</strong> and three for <strong>each domain</strong>.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li>Forest: schema master and naming master. Domain: RID, infrastructure and PDC emulator.</li>
+<li>More than <strong>5 minutes</strong> of time difference → it won't let you log in (Kerberos).</li>
+<li>The AD recycle bin comes disabled and, once enabled, it cannot be disabled.</li>
+</ul>
+</aside>
 <h3>The 5 FSMO roles</h3>
 <div class="tbl"><table>
 <thead>
@@ -1013,26 +1129,36 @@ netdom query fsmo
 </tr>
 </tbody>
 </table></div>
-<p>Trick: <strong>S</strong>chema + <strong>N</strong>aming (forest) + <strong>RIP</strong> (domain: <strong>R</strong>ID, <strong>I</strong>nfrastructure, <strong>P</strong>DC).</p>
 <ul>
-<li>The first DC has <strong>all 5</strong>. When you add DCs you can spread the 3 domain ones.</li>
-<li>See who has each role: <code>netdom query fsmo</code> (in your lab, all on <code>AD1.Formacion.local</code>).</li>
-<li><strong>Time</strong>: clients → their DC → PDC → Internet NTP server. If there is <strong>more than 5 minutes</strong> of difference, it <strong>won't let you log in</strong> (Kerberos).</li>
+<li><strong>Trick</strong> — <strong>S</strong>chema + <strong>N</strong>aming (forest) + <strong>RIP</strong> (domain: <strong>R</strong>ID, <strong>I</strong>nfrastructure, <strong>P</strong>DC).</li>
+<li><strong>First DC</strong> — it has <strong>all 5</strong>.</li>
+<li><strong>When you add DCs</strong> — you can spread the 3 domain ones.</li>
+<li><strong>See who has each role</strong> — <code>netdom query fsmo</code> (in your lab, all on <code>AD1.Formacion.local</code>).</li>
+</ul>
+<h4>Time and Kerberos</h4>
+<ul>
+<li><strong>Time chain</strong> — clients → their DC → PDC → Internet NTP server.</li>
+<li><strong>More than 5 minutes of difference</strong> — it <strong>won't let you log in</strong> (Kerberos).</li>
 </ul>
 <h3>SID and RID</h3>
 <ul>
 <li><strong>SID</strong> — unique identifier of an object that has permissions. E.g.: <code>S-1-5-21-448539723-413027322-839522115-</code><strong><code>1003</code></strong></li>
-<li>The last part (<strong>1003</strong>) is the <strong>RID</strong>; the rest is the domain's SID. That is why the RID master hands out RIDs.</li>
-<li><strong>With SID</strong> (they are given permissions): users, computers, <strong>security</strong> groups.</li>
-<li><strong>Without SID</strong> (they don't accept permissions): <strong>distribution</strong> groups.</li>
+<li><strong>RID</strong> — the last part (<strong>1003</strong>); the rest is the domain's SID.</li>
+<li><strong>Why there is a RID master</strong> — it hands out RIDs.</li>
+<li><strong>With SID</strong> (they are given permissions) — users, computers, <strong>security</strong> groups.</li>
+<li><strong>Without SID</strong> (they don't accept permissions) — <strong>distribution</strong> groups.</li>
 </ul>
-<aside class="callout info"><p class="callout-title">ℹCareful with the notes</p><p>The topic says &quot;500 relative identifiers (SID)&quot;: what is handed out are <strong>RIDs</strong> (the last part of the SID).</p>
+<aside class="callout info"><p class="callout-title">ℹCareful with the notes</p><ul>
+<li>The topic says &quot;500 relative identifiers (SID)&quot; → what is handed out are <strong>RIDs</strong> (the last part of the SID).</li>
+</ul>
 </aside>
 <h3>AD Recycle Bin</h3>
 <ul>
-<li>It comes <strong>disabled</strong>; it is enabled in the <strong>Active Directory Administrative Center</strong>.</li>
+<li>It comes <strong>disabled</strong>.</li>
+<li>It is enabled in the <strong>Active Directory Administrative Center</strong>.</li>
 <li>Once enabled, it <strong>cannot be disabled</strong>.</li>
-<li>What is deleted goes to <strong>Deleted Objects</strong> and can be restored.</li>
+<li>What is deleted goes to <strong>Deleted Objects</strong>.</li>
+<li>From there it can be restored.</li>
 </ul>
 <h3>Quick test</h3>
 <details class="callout question"><summary>Which FSMO roles exist once per forest?</summary><p>Schema master and domain naming master.</p>
@@ -1043,6 +1169,8 @@ netdom query fsmo
 </details>
 <details class="callout question"><summary>Does a distribution group have a SID?</summary><p>No, that is why it can't be given permissions.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Write the 5 FSMO roles from memory and mark which ones are forest-wide.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · Next: <a href="#04-usuarios-grupos-y-equipos-en-ad">04 Users, groups and computers in AD</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="04-usuarios-grupos-y-equipos-en-ad"><h2><a href="#04-usuarios-grupos-y-equipos-en-ad" data-es="04 Usuarios, grupos y equipos en AD" data-en="04 Users, groups and computers in AD">04 Usuarios, grupos y equipos en AD</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Usuarios a <strong>grupos</strong>, permisos a los <strong>grupos</strong> (nunca a usuarios sueltos), equipos a <strong>OUs</strong>.</p>
@@ -1198,6 +1326,12 @@ Reset-ComputerMachinePassword     # repara (PowerShell como administrador)
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Users into <strong>groups</strong>, permissions to the <strong>groups</strong> (never to individual users), computers into <strong>OUs</strong>.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong>IGDLA</strong>: Identities → Global group → Domain Local group → ACL.</li>
+<li>A <strong>security</strong> group has a SID and accepts permissions; a <strong>distribution</strong> group is only for email.</li>
+<li>Broken secure channel → <code>Test-ComputerSecureChannel</code> and <code>Reset-ComputerMachinePassword</code>.</li>
+</ul>
+</aside>
 <h3>Consoles (Tools)</h3>
 <div class="tbl"><table>
 <thead>
@@ -1231,13 +1365,18 @@ Reset-ComputerMachinePassword     # repara (PowerShell como administrador)
 </table></div>
 <h3>User accounts</h3>
 <ul>
-<li>Logon name <strong>unique</strong> in the forest: <code>alumno1@Formacion.local</code>.</li>
-<li>Password: temporary + <strong>change at first logon</strong>; or make it never expire (service accounts, backup).</li>
-<li><strong>Roaming profile</strong> — the desktop and documents follow you to any PC: <code>\\Servidor\PerfilUsuario\%username%</code>. Generates a lot of traffic: don't overuse.</li>
+<li><strong>Logon name</strong> — <strong>unique</strong> in the forest: <code>alumno1@Formacion.local</code>.</li>
+<li><strong>Password</strong> — temporary + <strong>change at first logon</strong>.</li>
+<li><strong>Password that never expires</strong> — for service accounts and backup.</li>
+<li><strong>Roaming profile</strong> — the desktop and documents follow you to any PC: <code>\\Servidor\PerfilUsuario\%username%</code>.</li>
+<li><strong>Roaming profile, warning</strong> — it generates a lot of traffic: don't overuse.</li>
 <li><strong>Member of</strong> — the user's groups.</li>
 </ul>
 <h3>Groups</h3>
-<p><strong>Recommended name</strong>: scope + department/resource + permission → <code>G_Contabilidad_w</code> (global, accounting, write).</p>
+<ul>
+<li><strong>Recommended name</strong> — scope + department/resource + permission → <code>G_Contabilidad_w</code> (global, accounting, write).</li>
+</ul>
+<h4>Group type</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1256,6 +1395,7 @@ Reset-ComputerMachinePassword     # repara (PowerShell como administrador)
 </tr>
 </tbody>
 </table></div>
+<h4>Group scope</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1287,23 +1427,41 @@ Reset-ComputerMachinePassword     # repara (PowerShell como administrador)
 </tr>
 </tbody>
 </table></div>
-<p><strong>IGDLA strategy</strong> (Microsoft): <strong>I</strong>dentities → <strong>G</strong>lobal group → <strong>D</strong>omain <strong>L</strong>ocal group → <strong>A</strong>CL (permissions).</p>
-<p><strong>Groups with privileges</strong>: Domain Admins (the whole domain) · Server Operators (servers, not the domain) · Account Operators (accounts) · Backup Operators (backups) · Print Operators (printers).</p>
+<ul>
+<li><strong>IGDLA strategy</strong> (Microsoft) — <strong>I</strong>dentities → <strong>G</strong>lobal group → <strong>D</strong>omain <strong>L</strong>ocal group → <strong>A</strong>CL (permissions).</li>
+</ul>
+<h4>Groups with privileges</h4>
+<ul>
+<li><strong>Domain Admins</strong> — the whole domain.</li>
+<li><strong>Server Operators</strong> — servers, not the domain.</li>
+<li><strong>Account Operators</strong> — accounts.</li>
+<li><strong>Backup Operators</strong> — backups.</li>
+<li><strong>Print Operators</strong> — printers.</li>
+</ul>
 <h3>Computer accounts</h3>
 <ul>
 <li>They are created when you <strong>join the PC to the domain</strong> (they go to <strong>Computers</strong>, except the DCs).</li>
 <li>A normal user can join up to <strong>10 computers</strong> if delegated.</li>
-<li><strong>Secure channel</strong> — the &quot;password&quot; between the computer and the DC. It breaks when you restore an image/snapshot (or after being off for a long time).</li>
-<li>Fixing it:</li>
+<li><strong>Secure channel</strong> — the &quot;password&quot; between the computer and the DC.</li>
+<li><strong>It breaks</strong> — when you restore an image/snapshot (or after being off for a long time).</li>
 </ul>
+<h4>Fixing the secure channel</h4>
+<ol>
+<li>Check and repair with PowerShell as administrator:</li>
+</ol>
 <pre><code class="language-powershell">Test-ComputerSecureChannel        # True = good, False = broken
 Reset-ComputerMachinePassword     # repairs it (PowerShell as administrator)
 </code></pre>
-<p>or take the computer out to WORKGROUP and join it again, or &quot;Reset Account&quot; in the console.</p>
+<ol start="2">
+<li>Alternative: take the computer out to WORKGROUP and join it again.</li>
+<li>Alternative: &quot;Reset Account&quot; in the console.</li>
+</ol>
 <h3>Delegation</h3>
 <ul>
-<li>Right-click the OU → <strong>Delegate Control</strong> → you choose a <strong>group</strong> (not individual users) and the tasks.</li>
-<li>Permissions: <strong>Deny wins</strong> over Allow; <strong>explicit</strong> wins over inherited.</li>
+<li>Right-click the OU → <strong>Delegate Control</strong>.</li>
+<li>You choose a <strong>group</strong> (not individual users) and the tasks.</li>
+<li><strong>Deny</strong> wins over Allow.</li>
+<li><strong>Explicit</strong> wins over inherited.</li>
 </ul>
 <h3>Quick test</h3>
 <details class="callout question"><summary>What does IGDLA mean?</summary><p>Identities → Global group → Domain Local group → ACL with the permissions.</p>
@@ -1314,6 +1472,8 @@ Reset-ComputerMachinePassword     # repairs it (PowerShell as administrator)
 </details>
 <details class="callout question"><summary>Security vs distribution group</summary><p>Security has a SID and accepts permissions; distribution is only for email.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Write the IGDLA strategy from memory and an example with <code>G_Contabilidad_w</code>.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · Next: <a href="#05-active-directory-con-powershell">05 Active Directory with PowerShell</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="05-active-directory-con-powershell"><h2><a href="#05-active-directory-con-powershell" data-es="05 Active Directory con PowerShell" data-en="05 Active Directory with PowerShell">05 Active Directory con PowerShell</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Todo lo que haces con clics en AD se hace con <strong>un comando</strong>, y con un <strong>CSV + bucle</strong> creas 200 usuarios en segundos.</p>
@@ -1429,6 +1589,12 @@ foreach ($u in $usuarios) {
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · <a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a> · Siguiente: <a href="#06-dhcp">06 DHCP</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Everything you do with clicks in AD is done with <strong>one command</strong>, and with a <strong>CSV + loop</strong> you create 200 users in seconds.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li>The commands follow the verb-AD-thing pattern: <code>New-ADUser</code>, <code>Set-ADUser</code>, <code>Remove-ADUser</code>, <code>Get-ADUser</code>.</li>
+<li>A <strong>DN</strong> is read from the inside out: <code>CN=Pepe,OU=Form,DC=Formacion,DC=local</code>.</li>
+<li>CSV + <code>foreach</code> + <code>try/catch</code> creates many users and keeps going even if one fails.</li>
+</ul>
+</aside>
 <h3>The commands (verb-AD-thing)</h3>
 <div class="tbl"><table>
 <thead>
@@ -1471,18 +1637,26 @@ foreach ($u in $usuarios) {
 </tr>
 </tbody>
 </table></div>
-<p>Typical options: <code>-Name -GivenName -Surname -SamAccountName -Path -Enabled</code> (user) · <code>-GroupScope -GroupCategory -ManagedBy</code> (group).</p>
+<h4>Typical options</h4>
+<ul>
+<li><strong>User</strong> — <code>-Name -GivenName -Surname -SamAccountName -Path -Enabled</code>.</li>
+<li><strong>Group</strong> — <code>-GroupScope -GroupCategory -ManagedBy</code>.</li>
+</ul>
 <h3>DN (Distinguished Name) — the &quot;path&quot; in AD</h3>
 <ul>
-<li>OU: <code>OU=Form,DC=Formacion,DC=local</code></li>
-<li>Container: <code>CN=Perfiles,DC=Formacion,DC=local</code></li>
-<li>User: <code>CN=Pepe,OU=Form,DC=Formacion,DC=local</code></li>
-<li>It is read from the inside out. <strong>OU</strong> = organizational unit, <strong>CN</strong> = object/container, <strong>DC</strong> = parts of the domain.</li>
+<li><strong>OU</strong> — <code>OU=Form,DC=Formacion,DC=local</code></li>
+<li><strong>Container</strong> — <code>CN=Perfiles,DC=Formacion,DC=local</code></li>
+<li><strong>User</strong> — <code>CN=Pepe,OU=Form,DC=Formacion,DC=local</code></li>
+<li><strong>How it is read</strong> — from the inside out.</li>
+<li><strong>OU</strong> — organizational unit.</li>
+<li><strong>CN</strong> — object/container.</li>
+<li><strong>DC</strong> — parts of the domain.</li>
 </ul>
 <h3>Your practice: create users from a CSV</h3>
 <ol>
-<li>Excel with <code>Nombre, Apellido, Usuario, Departamento, Puesto</code> → <strong>Save as CSV</strong>.</li>
-<li>Script <code>crear_usuarios.ps1</code> (summarized; the full one is in your PDF):</li>
+<li>Prepare the Excel with <code>Nombre, Apellido, Usuario, Departamento, Puesto</code>.</li>
+<li><strong>Save as CSV</strong>.</li>
+<li>Create the script <code>crear_usuarios.ps1</code> (summarized; the full one is in your PDF):</li>
 </ol>
 <pre><code class="language-powershell">Import-Module ActiveDirectory
 $dominio = Get-ADDomain                                   # domain name and DN
@@ -1503,36 +1677,17 @@ foreach ($u in $usuarios) {
     } catch { Write-Host &quot;ERROR: $($u.Usuario) -&gt; $($_.Exception.Message)&quot; -ForegroundColor Red }   # continues with the next one
 }
 </code></pre>
-<ol start="3">
-<li>Check in <strong>Active Directory Users and Computers</strong> → OU <code>Usuarios_Script</code> (10 users, job title and department correct).</li>
+<ol start="4">
+<li>Check in <strong>Active Directory Users and Computers</strong> → OU <code>Usuarios_Script</code>.</li>
+<li>Check that there are 10 users, with job title and department correct.</li>
 </ol>
 <h3>Problems you had (and the solution)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Problem</th>
-<th>Solution</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>VM without Guest Additions: can't paste or share folders</td>
-<td>put the CSV and script in an <strong>ISO</strong> and mount it (drive D:)</td>
-</tr>
-<tr>
-<td>Spanish Excel exports with <code>;</code></td>
-<td>the script detects the separator</td>
-</tr>
-<tr>
-<td>Don't put passwords in the script</td>
-<td><code>Read-Host -AsSecureString</code></td>
-</tr>
-<tr>
-<td>One user fails</td>
-<td><code>try/catch</code> + <code>-ErrorAction Stop</code>: warns in red and continues</td>
-</tr>
-</tbody>
-</table></div>
+<ul>
+<li>✗ VM without Guest Additions: can't paste or share folders → ✓ put the CSV and script in an <strong>ISO</strong> and mount it (drive D:).</li>
+<li>✗ Spanish Excel exports with <code>;</code> → ✓ the script detects the separator.</li>
+<li>✗ Don't put passwords in the script → ✓ <code>Read-Host -AsSecureString</code>.</li>
+<li>✗ One user fails → ✓ <code>try/catch</code> + <code>-ErrorAction Stop</code>: warns in red and continues.</li>
+</ul>
 <h3>Quick test</h3>
 <details class="callout question"><summary>Write the DN of the user Ana in the OU Ventas of Formacion.local</summary><p><code>CN=Ana,OU=Ventas,DC=Formacion,DC=local</code></p>
 </details>
@@ -1540,6 +1695,8 @@ foreach ($u in $usuarios) {
 </details>
 <details class="callout question"><summary>Which cmdlet reads the CSV?</summary><p><code>Import-Csv</code>.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Write from memory the DN of a user Luis in the OU Compras of Formacion.local.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · <a href="#mi-laboratorio-formacion-local">My Formacion.local lab</a> · Next: <a href="#06-dhcp">06 DHCP</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="06-dhcp"><h2><a href="#06-dhcp" data-es="06 DHCP" data-en="06 DHCP">06 DHCP</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>DHCP <strong>reparte la IP</strong> (y máscara, puerta de enlace, DNS) a los equipos sin que la pongas a mano.</p>
@@ -1683,15 +1840,27 @@ foreach ($u in $usuarios) {
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Va con <a href="ciberseguridad.html#04-ataques-de-red">04 Ataques de red</a> (DHCP spoofing, Ciberseguridad)</p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>DHCP <strong>hands out the IP</strong> (and mask, default gateway, DNS) to computers without you setting it by hand.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><strong>DORA</strong>: Discover → Offer → Request → Ack.</li>
+<li>You have to <strong>authorize</strong> the server in AD or it doesn't hand out anything.</li>
+<li>Default lease: 8 days; it renews at 50 %.</li>
+</ul>
+</aside>
+<h3>Advantages and use</h3>
 <ul>
-<li><strong>Advantages</strong>: automatic · no duplicate IPs · ideal for laptops that move around · you can see who has each IP.</li>
-<li><strong>Dynamic IP</strong> for clients; <strong>fixed IP</strong> for servers, routers, switches and access points.</li>
+<li><strong>Automatic</strong> — you don't set the IP by hand.</li>
+<li><strong>No duplicate IPs</strong>.</li>
+<li><strong>Laptops</strong> — ideal for the ones that move around.</li>
+<li><strong>Control</strong> — you can see who has each IP.</li>
+<li><strong>Dynamic IP</strong> — for clients.</li>
+<li><strong>Fixed IP</strong> — for servers, routers, switches and access points.</li>
 </ul>
 <h3>Setting it up on Windows Server</h3>
 <ol>
 <li>Install the <strong>DHCP Server</strong> role.</li>
 <li><strong>Authorize</strong> the server in AD (otherwise it doesn't hand out anything).</li>
-<li>DHCP console → create the <strong>scope</strong> (+ exclusions, reservations, filters).</li>
+<li>Open the DHCP console.</li>
+<li>Create the <strong>scope</strong> (+ exclusions, reservations, filters).</li>
 <li>On the client: &quot;Obtain an IP address automatically&quot;.</li>
 </ol>
 <h3>DORA: the 4 messages</h3>
@@ -1732,17 +1901,22 @@ foreach ($u in $usuarios) {
 </tbody>
 </table></div>
 <ul>
-<li>If it can't be done: <strong>NACK</strong> (refusal).</li>
+<li><strong>NACK</strong> — refusal, if it can't be done.</li>
 </ul>
 <h3>Lease</h3>
 <ul>
-<li>By default <strong>8 days</strong> on Windows Server.</li>
-<li>It renews at <strong>50 %</strong> (REQUEST + ACK). If it fails, it tries again later.</li>
-<li>If it expires without renewing → it is left without an IP and starts over (DORA).</li>
+<li><strong>Default duration</strong> — <strong>8 days</strong> on Windows Server.</li>
+<li><strong>Renewal</strong> — at <strong>50 %</strong> (REQUEST + ACK).</li>
+<li><strong>If it fails</strong> — it tries again later.</li>
+<li><strong>If it expires without renewing</strong> — it is left without an IP and starts over (DORA).</li>
 </ul>
-<aside class="callout info"><p class="callout-title">ℹCareful</p><p>The topic says the second attempt is at <strong>75 %</strong>. According to the standard (RFC 2131) and Windows it is at <strong>87.5 %</strong>. In the exam use what your teacher says.</p>
+<aside class="callout info"><p class="callout-title">ℹCareful</p><ul>
+<li>The topic says the second attempt is at <strong>75 %</strong> → according to the standard (RFC 2131) and Windows it is at <strong>87.5 %</strong>.</li>
+<li>✓ In the exam use what your teacher says.</li>
+</ul>
 </aside>
 <h3>Configuration</h3>
+<h4>Range and exclusions</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1763,6 +1937,17 @@ foreach ($u in $usuarios) {
 <td><strong>Delay</strong></td>
 <td>time before sending the OFFER</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Reservations and filters</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>In one line</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>Reservation</strong></td>
 <td>a computer (by its <strong>MAC</strong>) <strong>always</strong> gets the same IP (printers, IP phones)</td>
@@ -1775,8 +1960,10 @@ foreach ($u in $usuarios) {
 </table></div>
 <h3>Database</h3>
 <ul>
-<li><code>C:\Windows\System32\dhcp\dhcp.mdb</code>.</li>
-<li>Automatic backup <strong>every hour</strong> in the <code>backup</code> folder (also manual). It stores scopes, reservations, leases, options and filters → recovered with <strong>Restore</strong>.</li>
+<li><strong>Path</strong> — <code>C:\Windows\System32\dhcp\dhcp.mdb</code>.</li>
+<li><strong>Automatic backup</strong> — <strong>every hour</strong> in the <code>backup</code> folder (also manual).</li>
+<li><strong>What it stores</strong> — scopes, reservations, leases, options and filters.</li>
+<li><strong>How it is recovered</strong> — with <strong>Restore</strong>.</li>
 </ul>
 <h3>Quick test</h3>
 <details class="callout question"><summary>The 4 DHCP messages in order</summary><p>Discover, Offer, Request, Ack (DORA).</p>
@@ -1787,6 +1974,8 @@ foreach ($u in $usuarios) {
 </details>
 <details class="callout question"><summary>How long does the lease last by default and when does it try to renew?</summary><p>8 days; it renews at 50 %.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Write from memory the 4 DORA messages and who sends each one.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · Goes with <a href="ciberseguridad.html#04-ataques-de-red">04 Network attacks</a> (DHCP spoofing, Cybersecurity)</p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="chuleta-de-comandos-windows-server"><h2><a href="#chuleta-de-comandos-windows-server" data-es="Chuleta de comandos Windows Server" data-en="Windows Server command cheat sheet">Chuleta de comandos Windows Server</a></h2><div data-l="es"><aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
@@ -1937,7 +2126,14 @@ foreach ($u in $usuarios) {
 <aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Abre PowerShell en AD1 y ejecuta <code>netdom query fsmo</code>.</p>
 </aside>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a></p>
-</div><div data-l="en" lang="en" hidden><div class="tbl"><table>
+</div><div data-l="en" lang="en" hidden><aside class="callout abstract"><p class="callout-title">If you only read this</p><ul>
+<li><code>sconfig</code> = Server Core menu; <code>netdom join</code> joins the domain.</li>
+<li><code>Test-ComputerSecureChannel</code> checks the secure channel; <code>Reset-ComputerMachinePassword</code> repairs it.</li>
+<li>The AD cmdlets follow the pattern <code>New-/Set-/Remove-/Get-AD…</code>.</li>
+</ul>
+</aside>
+<h3>Joining the domain and Core</h3>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>Command</th>
@@ -1961,6 +2157,17 @@ foreach ($u in $usuarios) {
 <td><code>djoin /provision ...</code> / <code>djoin /requestODJ ...</code></td>
 <td>join the domain offline (on the DC / on the computer)</td>
 </tr>
+</tbody>
+</table></div>
+<h3>Roles, services and secure channel</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>Get-WindowsFeature</code></td>
 <td>lists roles and features</td>
@@ -1981,6 +2188,17 @@ foreach ($u in $usuarios) {
 <td><code>Reset-ComputerMachinePassword</code></td>
 <td>repairs the secure channel</td>
 </tr>
+</tbody>
+</table></div>
+<h3>Active Directory</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>Import-Module ActiveDirectory</code></td>
 <td>loads the AD cmdlets</td>
@@ -2001,6 +2219,17 @@ foreach ($u in $usuarios) {
 <td><code>New-/Set-/Remove-ADComputer</code></td>
 <td>computer accounts</td>
 </tr>
+</tbody>
+</table></div>
+<h3>OUs and CSV</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>New-/Set-/Remove-ADOrganizationalUnit</code></td>
 <td>OUs</td>
@@ -2042,6 +2271,8 @@ foreach ($u in $usuarios) {
 </tr>
 </tbody>
 </table></div>
+<aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Open PowerShell on AD1 and run <code>netdom query fsmo</code>.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section></main></div>
 <footer>ASIR · Madrid · <span data-en="notes written for studying, labs from my own Packet Tracer files" data-es="apuntes para estudiar, labs hechos con mis propios archivos de Packet Tracer">apuntes para estudiar</span></footer>
