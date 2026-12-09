@@ -1,6 +1,6 @@
 /* ==========================================================================
    Matthew Macalintal — "Xerox Zine" portfolio
-   Black, white and gray only. Photocopied paper, taped photos, stamps.
+   Black, white and gray only. Photocopied paper and pasted-up clippings.
    ========================================================================== */
 
 :root {
@@ -10,7 +10,6 @@
   --ink-2: #2b2a28;
   --gray: #5c5a57;
   --rule: #bdbab4;
-  --tape: rgba(255, 255, 255, 0.58);
 
   --display: 'Archivo Black', 'Arial Black', sans-serif;
   --type: 'Special Elite', 'Courier New', monospace;
@@ -103,33 +102,9 @@ html { scrollbar-color: var(--ink) var(--paper); }
 }
 .clip.lifts:hover, .clip.lifts:focus-within { transform: rotate(0deg) translateY(-4px); box-shadow: var(--lift-hi); }
 
-/* masking tape */
-.tape::before {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  width: 108px;
-  height: 30px;
-  top: -14px;
-  left: calc(50% - 54px);
-  background: var(--tape);
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  transform: rotate(var(--tr, -4deg));
-  backdrop-filter: blur(1px);
-}
-
-/* rubber stamp */
-.stamp {
-  display: inline-block;
-  border: 3px solid var(--ink);
-  outline: 1.5px solid var(--ink);
-  outline-offset: 3px;
-  padding: 8px 16px 6px;
-  font: clamp(15px, 1.6vw, 20px) var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  transform: rotate(var(--r, -7deg));
-}
+/* status line, e.g. "Open for internships" */
+.status { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font: clamp(15px, 1.5vw, 19px) var(--display); text-transform: uppercase; border-bottom: 3px solid var(--ink); padding-bottom: 4px; }
+.status::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
 
 /* typed label */
 .label { font: 13px var(--display); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -163,7 +138,6 @@ html { scrollbar-color: var(--ink) var(--paper); }
 
 .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-top: clamp(22px, 3vw, 40px); }
 .hero-left { display: flex; flex-direction: column; gap: 30px; padding-top: 18px; }
-.hero .stamp { align-self: flex-start; --r: -7deg; }
 .hero-links { list-style: none; font: 19px/1.9 var(--type); }
 .hero-links li::before { content: '→ '; }
 
@@ -175,13 +149,11 @@ html { scrollbar-color: var(--ink) var(--paper); }
 .polaroid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; }
 .polaroid figcaption { position: absolute; left: 18px; right: 18px; bottom: 16px; font: 17px var(--type); }
 
-/* one authored moment: the photo drops onto the page and the stamp lands */
+/* one authored moment: the photo drops onto the page */
 @media (prefers-reduced-motion: no-preference) {
   .hero .polaroid { animation: drop 0.9s var(--ease) 0.15s both; }
-  .hero .stamp { animation: thunk 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.85s both; }
 }
 @keyframes drop { from { opacity: 0; transform: translateY(-46px) rotate(9deg); } to { opacity: 1; transform: rotate(var(--r)); } }
-@keyframes thunk { from { opacity: 0; transform: scale(1.7) rotate(-14deg); } to { opacity: 1; transform: scale(1) rotate(var(--r)); } }
 
 /* ==========================================================================
    ABOUT
@@ -198,7 +170,6 @@ html { scrollbar-color: var(--ink) var(--paper); }
 .card-facts dt { color: var(--gray); }
 .card-facts .btn { margin-top: 24px; }
 .about-side { display: flex; flex-direction: column; gap: 40px; }
-.about-side .stamp { align-self: center; --r: 6deg; }
 
 /* ==========================================================================
    WORK
@@ -216,7 +187,7 @@ html { scrollbar-color: var(--ink) var(--paper); }
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 3.4vw, 48px); margin-top: clamp(56px, 7vw, 90px); align-items: start; }
 .project { padding: 14px 14px 22px; display: flex; flex-direction: column; gap: 12px; }
 .project:nth-child(1) { --r: -1.6deg; }
-.project:nth-child(2) { --r: 1.2deg; margin-top: 46px; --tr: 5deg; }
+.project:nth-child(2) { --r: 1.2deg; margin-top: 46px; }
 .project:nth-child(3) { --r: -0.7deg; margin-top: 14px; }
 .project .pic { aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); }
 .project .pic img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
@@ -262,7 +233,7 @@ html { scrollbar-color: var(--ink) var(--paper); }
 .path { list-style: none; margin-top: 48px; display: grid; gap: 30px; max-width: 920px; }
 .step { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; padding: 24px 28px; }
 .step:nth-child(odd) { --r: -0.6deg; } .step:nth-child(even) { --r: 0.7deg; margin-left: clamp(0px, 6vw, 80px); }
-.step .when { font: 17px var(--display); text-transform: uppercase; border: 2px solid var(--ink); align-self: start; text-align: center; padding: 8px 6px 6px; transform: rotate(-3deg); }
+.step .when { font: 17px var(--display); text-transform: uppercase; border: 2px solid var(--ink); align-self: start; text-align: center; padding: 8px 6px 6px; }
 .step h3 { font: 24px/1.02 var(--display); text-transform: uppercase; letter-spacing: -0.02em; }
 .step .where { font: 15px var(--type); color: var(--gray); margin: 6px 0 10px; }
 .step p, .step li { font-size: 15.5px; line-height: 1.55; }
@@ -276,7 +247,6 @@ html { scrollbar-color: var(--ink) var(--paper); }
 .contact .mail { display: inline-block; font: clamp(17px, 2.5vw, 33px)/1.1 var(--display); letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .contact .lines { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; font: 18px var(--type); }
 .contact .facts { font: 16px/1.9 var(--type); color: var(--ink-2); }
-.contact .stamp { margin-top: 18px; --r: -5deg; }
 
 .foot { border-top: 2px dashed var(--ink); padding: 22px 0 34px; font: 14px var(--type); color: var(--gray); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
@@ -291,7 +261,7 @@ html { scrollbar-color: var(--ink) var(--paper); }
 .splash p { font: 20px var(--type); margin-top: 26px; }
 .tickets { display: flex; flex-wrap: wrap; gap: 30px 44px; margin-top: 50px; }
 .ticket { display: block; padding: 22px 30px 20px; text-decoration: none; min-width: 250px; }
-.ticket:nth-child(1) { --r: -2deg; } .ticket:nth-child(2) { --r: 1.6deg; --tr: 5deg; }
+.ticket:nth-child(1) { --r: -2deg; } .ticket:nth-child(2) { --r: 1.6deg; }
 .ticket b { display: block; font: clamp(34px, 5vw, 54px)/0.95 var(--display); text-transform: uppercase; letter-spacing: -0.03em; }
 .ticket span { font: 16px var(--type); }
 .ticket:hover { background: var(--ink); color: var(--paper-hi); }

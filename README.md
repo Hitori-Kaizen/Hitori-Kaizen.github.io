@@ -18,5 +18,5 @@ no frameworks, no build step. Style: a black, white and gray photocopied zine.
 
 ## Notes
 
-- The only animation (photo drop and stamp) is skipped for `prefers-reduced-motion`.
+- The only animation (the photo dropping in) is skipped for `prefers-reduced-motion`.
 - Built in Madrid.
