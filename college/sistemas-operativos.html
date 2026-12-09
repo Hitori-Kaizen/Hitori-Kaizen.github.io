@@ -69,6 +69,7 @@
   .callout > :last-child { margin-bottom:0; } .callout p:first-child { margin-top:0; }
   .callout-title { font:14px var(--display); text-transform:uppercase; margin:0 0 6px; }
   .callout.tip { border-style:dashed; } .callout.warning { border-width:2px 2px 2px 8px; } .callout.success { background:var(--hi); } .callout.info, .callout.note { border-style:dotted; }
+  .callout.abstract { border-width:3px; background:var(--hi); } .callout.todo { border-width:2px 2px 2px 8px; border-style:solid; }
   details.callout { padding:0; border-style:dashed; }
   details.callout summary { cursor:pointer; padding:12px 16px; list-style:none; font-family:var(--type); }
   details.callout summary::-webkit-details-marker { display:none; }
@@ -98,25 +99,36 @@
 </header>
 <div class="layout"><nav class="toc" aria-label="Notes"><p class="toc-title" data-en="Notes" data-es="Apuntes">Apuntes</p><ol>
 <li><a href="#01-windows-server-ediciones-roles-y-core" data-es="01 Windows Server - ediciones, roles y Core" data-en="01 Windows Server - editions, roles and Core">01 Windows Server - ediciones, roles y Core</a></li>
+<li><a href="#mi-laboratorio-formacion-local" data-es="Mi laboratorio Formacion.local" data-en="My Formacion.local lab">Mi laboratorio Formacion.local</a></li>
 <li><a href="#02-active-directory-componentes" data-es="02 Active Directory - componentes" data-en="02 Active Directory - components">02 Active Directory - componentes</a></li>
 <li><a href="#03-roles-fsmo-sid-y-papelera-de-ad" data-es="03 Roles FSMO, SID y papelera de AD" data-en="03 FSMO roles, SID and AD recycle bin">03 Roles FSMO, SID y papelera de AD</a></li>
 <li><a href="#04-usuarios-grupos-y-equipos-en-ad" data-es="04 Usuarios, grupos y equipos en AD" data-en="04 Users, groups and computers in AD">04 Usuarios, grupos y equipos en AD</a></li>
 <li><a href="#05-active-directory-con-powershell" data-es="05 Active Directory con PowerShell" data-en="05 Active Directory with PowerShell">05 Active Directory con PowerShell</a></li>
 <li><a href="#06-dhcp" data-es="06 DHCP" data-en="06 DHCP">06 DHCP</a></li>
-<li><a href="#mi-laboratorio-formacion-local" data-es="Mi laboratorio Formacion.local" data-en="My Formacion.local lab">Mi laboratorio Formacion.local</a></li>
 <li><a href="#chuleta-de-comandos-windows-server" data-es="Chuleta de comandos Windows Server" data-en="Windows Server command cheat sheet">Chuleta de comandos Windows Server</a></li>
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
 <div data-l="es"><h1 class="class-title">Administración de sistemas operativos (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> montar y gestionar Windows Server: ediciones y roles, Active Directory (dominio, usuarios, grupos, equipos), PowerShell y DHCP.</p>
+<aside class="callout abstract"><p class="callout-title">Por dónde empiezo</p><ol>
+<li>Lee <a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - ediciones, roles y Core</a>.</li>
+<li>Haz el test rápido al final de cada nota.</li>
+<li>Abre <a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a> y repite los comandos en tus VMs.</li>
+</ol>
+</aside>
 <h2>Temas</h2>
+<h3>Windows Server y AD (1-3)</h3>
 <ol>
 <li><a href="#01-windows-server-ediciones-roles-y-core">01 Windows Server - ediciones, roles y Core</a> — Tema 1</li>
 <li><a href="#02-active-directory-componentes">02 Active Directory - componentes</a> — Tema 2: DC, bosque, dominio, OU, particiones</li>
 <li><a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a> — Tema 2: los 5 roles, SID/RID, papelera</li>
+</ol>
+<h3>Gestión y red (4-6)</h3>
+<ol start="4">
 <li><a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a> — Tema 3: consolas, ámbitos de grupo, IGDLA, canal seguro</li>
 <li><a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a> — Tema 3 + tu práctica del CSV</li>
 <li><a href="#06-dhcp">06 DHCP</a> — Tema 4: DORA, ámbito, reservas, filtros</li>
 </ol>
+<h3>Extra</h3>
 <ul>
 <li><a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a> — tus 5 VMs y cómo las uniste al dominio</li>
 <li><a href="#chuleta-de-comandos-windows-server">Chuleta de comandos Windows Server</a> — todos los comandos en una página</li>
@@ -168,7 +180,14 @@
 <p class="lang-note" data-en="Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p></header>
 <section class="note" id="01-windows-server-ediciones-roles-y-core"><h2><a href="#01-windows-server-ediciones-roles-y-core" data-es="01 Windows Server - ediciones, roles y Core" data-en="01 Windows Server - editions, roles and Core">01 Windows Server - ediciones, roles y Core</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Eliges la <strong>edición</strong> según el tamaño de la empresa, y le añades <strong>roles</strong> (servicios para la red) y <strong>características</strong> (herramientas para el propio servidor).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Rol</strong> = servicio para la red; <strong>característica</strong> = herramienta para el propio servidor.</li>
+<li><strong>Datacenter</strong> = VMs ilimitadas; <strong>Standard</strong> = pymes (2 VMs).</li>
+<li><strong>Server Core</strong> = sin interfaz gráfica: menos recursos, menos ataques.</li>
+</ul>
+</aside>
 <h3>Ediciones (Windows Server 2012, Tema 1)</h3>
+<h4>Para empresas</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -189,14 +208,26 @@
 <td>todos los roles + <strong>máquinas virtuales ilimitadas</strong></td>
 </tr>
 <tr>
-<td><strong>Foundation</strong></td>
-<td>&lt; 15 usuarios</td>
-<td>solo DHCP, DNS y ficheros; <strong>no</strong> se une a dominio</td>
-</tr>
-<tr>
 <td><strong>Essentials</strong></td>
 <td>≤ 25 usuarios / 50 equipos</td>
 <td>AD con un solo DC; hasta 64 GB RAM</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Casos especiales</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Edición</th>
+<th>Para quién</th>
+<th>Lo importante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Foundation</strong></td>
+<td>&lt; 15 usuarios</td>
+<td>solo DHCP, DNS y ficheros; <strong>no</strong> se une a dominio</td>
 </tr>
 <tr>
 <td><strong>Storage Server</strong></td>
@@ -210,13 +241,18 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹOjo</p><p>En la práctica la gran diferencia Standard vs Datacenter es la <strong>virtualización</strong>: Standard da derecho a 2 VMs, Datacenter a ilimitadas. Tu lab usa <strong>Windows Server 2019</strong>; Foundation y MultiPoint ya no existen en versiones nuevas.</p>
+<aside class="callout info"><p class="callout-title">ℹOjo</p><ul>
+<li>En la práctica la gran diferencia Standard vs Datacenter es la <strong>virtualización</strong> → Standard da derecho a 2 VMs, Datacenter a ilimitadas.</li>
+<li>Tu lab usa <strong>Windows Server 2019</strong> → Foundation y MultiPoint ya no existen en versiones nuevas.</li>
+</ul>
 </aside>
 <h3>Rol vs característica</h3>
 <ul>
 <li><strong>Rol</strong> — servicio que el servidor da <strong>a la red</strong> (antes &quot;servicios&quot;).</li>
-<li><strong>Característica</strong> — herramienta extra <strong>para el propio servidor</strong>, no para los usuarios. Algunas se instalan solas con un rol.</li>
+<li><strong>Característica</strong> — herramienta extra <strong>para el propio servidor</strong>, no para los usuarios.</li>
+<li><strong>Característica, detalle</strong> — algunas se instalan solas con un rol.</li>
 </ul>
+<h4>Roles de directorio (AD)</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -241,6 +277,17 @@
 <td><strong>AD RMS</strong></td>
 <td>protege documentos contra usos no autorizados</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Otros roles</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Roles principales</th>
+<th>Qué hacen</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Servidor de aplicaciones</td>
 <td>aloja apps (puertos TCP compartidos, transacciones distribuidas)</td>
@@ -259,15 +306,27 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Características típicas</strong>: copias de seguridad · clúster (alta disponibilidad) · balanceo de carga · interfaz gráfica.</p>
+<h4>Características típicas</h4>
+<ul>
+<li>Copias de seguridad.</li>
+<li>Clúster (alta disponibilidad).</li>
+<li>Balanceo de carga.</li>
+<li>Interfaz gráfica.</li>
+</ul>
 <h3>Server Core</h3>
 <ul>
-<li>Instalación <strong>sin interfaz gráfica</strong> (desde 2008): se maneja con comandos/PowerShell (<code>sconfig</code>).</li>
+<li>Instalación <strong>sin interfaz gráfica</strong> (desde 2008).</li>
+<li>Se maneja con comandos/PowerShell (<code>sconfig</code>).</li>
 <li>Menos actualizaciones, menos RAM y disco, menos superficie de ataque.</li>
-<li>En <strong>2012</strong> la interfaz se puede añadir después como característica (<code>Server-Gui-Shell</code>). Desde <strong>2016</strong> ya no: Core o escritorio se elige al instalar.</li>
+<li>En <strong>2012</strong> la interfaz se puede añadir después como característica (<code>Server-Gui-Shell</code>).</li>
+<li>Desde <strong>2016</strong> ya no: Core o escritorio se elige al instalar.</li>
 </ul>
 <h3>Consolas</h3>
-<p><strong>Server Manager</strong> (añadir/quitar roles, gestionar servidores en remoto, nombre, dominio, red) · Usuarios y equipos de AD · DNS · DHCP → todas en <strong>Herramientas</strong>.</p>
+<ul>
+<li><strong>Server Manager</strong> — añadir/quitar roles, gestionar servidores en remoto, nombre, dominio, red.</li>
+<li><strong>Otras consolas</strong> — Usuarios y equipos de AD, DNS, DHCP.</li>
+<li><strong>Dónde están</strong> — todas en <strong>Herramientas</strong>.</li>
+</ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Rol vs característica</summary><p>El rol da un servicio a la red; la característica añade herramientas al propio servidor.</p>
 </details>
@@ -275,6 +334,8 @@
 </details>
 <details class="callout question"><summary>Dos ventajas de Server Core</summary><p>Menos recursos y menos actualizaciones (y menos superficie de ataque).</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#02-active-directory-componentes">02 Active Directory - componentes</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>You choose the <strong>edition</strong> according to the size of the company, and you add <strong>roles</strong> (services for the network) and <strong>features</strong> (tools for the server itself).</p>
 </aside>
@@ -387,7 +448,204 @@
 </details>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · Next: <a href="#02-active-directory-componentes">02 Active Directory - components</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="mi-laboratorio-formacion-local"><h2><a href="#mi-laboratorio-formacion-local" data-es="Mi laboratorio Formacion.local" data-en="My Formacion.local lab">Mi laboratorio Formacion.local</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>5 máquinas virtuales (VirtualBox) en la red <code>192.168.13.0/24</code>: un controlador de dominio, tres servidores y un cliente, todos en el dominio <strong>Formacion.local</strong>.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>El <strong>cliente tiene que usar AD1 como DNS</strong> (192.168.13.10) o no encuentra el dominio.</li>
+<li>Para unir sin red al DC: <strong>djoin</strong> (fichero de aprovisionamiento).</li>
+<li>En Core, todo por comandos o desde otro servidor (Server Manager → grupo de servidores).</li>
+</ul>
+</aside>
+<h3>Las 5 máquinas</h3>
+<h4>Servidores con interfaz</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>Sistema</th>
+<th>IP</th>
+<th>Qué hace</th>
+<th>Cómo se unió</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AD1</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.10</td>
+<td><strong>DC</strong>: rol AD DS, bosque <code>Formacion.local</code> (NetBIOS <code>FORMACION</code>), DNS</td>
+<td>es el dominio</td>
+</tr>
+<tr>
+<td><strong>Server1</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.11</td>
+<td>servidor miembro</td>
+<td><strong>sin conexión</strong> (<code>djoin</code>)</td>
+</tr>
+<tr>
+<td><strong>Server2</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.12</td>
+<td>servidor secundario</td>
+<td>normal (Propiedades del sistema)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Core y cliente</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>Sistema</th>
+<th>IP</th>
+<th>Qué hace</th>
+<th>Cómo se unió</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SVCore</strong></td>
+<td>Windows Server 2019 <strong>sin GUI</strong></td>
+<td>192.168.13.13</td>
+<td>IIS y WINS instalados en remoto</td>
+<td><code>sconfig</code> + <code>netdom join</code></td>
+</tr>
+<tr>
+<td><strong>Cliente</strong></td>
+<td>Windows 10</td>
+<td>192.168.13.15</td>
+<td>puesto de usuario</td>
+<td>normal, con DNS → AD1</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Grupo-Formacion</strong> — grupo de servidores en Server Manager (AD1 + SVCore) para gestionarlos desde un sitio.</li>
+</ul>
+<h3>Comandos que usaste</h3>
+<pre><code class="language-powershell">## Unión sin conexión (Offline Domain Join)
+djoin /provision /domain Formacion.local /machine Server1 /savefile c:\union.txt          # en AD1: crea la cuenta y el fichero
+djoin /requestODJ /loadfile c:\union.txt /windowspath %systemroot% /localos               # en Server1: aplica el fichero y reinicia
+
+## Server Core
+sconfig                                                    # menú de texto: nombre, red, dominio...
+netdom join SVCore /domain:Formacion.local                 # unirlo al dominio
+Get-WindowsFeature                                         # qué roles/características hay
+Get-Service                                                # servicios
+Install-WindowsFeature WINS                                # instalar un rol/característica
+Install-WindowsFeature Server-Gui-Shell -Source wim:C:\Sources\install.wim:&lt;índice&gt;   # añadir la interfaz gráfica (ver &quot;Ojo&quot;)
+
+## Ver los roles FSMO
+netdom query fsmo
+</code></pre>
+<h3>Lo que no se te puede olvidar</h3>
+<ul>
+<li>El <strong>cliente tiene que usar AD1 como DNS</strong> (192.168.13.10); si no, no encuentra el dominio.</li>
+<li>Para unir sin red al DC: <strong>djoin</strong> (fichero de aprovisionamiento).</li>
+<li>En Core, todo por comandos o desde otro servidor (Server Manager → grupo de servidores).</li>
+</ul>
+<aside class="callout warning"><p class="callout-title">Ojo con la interfaz en Core</p><ul>
+<li>Añadir la GUI a un Core (<code>Server-Gui-Shell</code>) es cosa de <strong>Windows Server 2012</strong>.</li>
+<li>Desde <strong>2016</strong> Microsoft no deja pasar de Core a &quot;con escritorio&quot; → hay que reinstalar.</li>
+<li>✓ Si en el examen te lo preguntan con 2012, la respuesta es la del tema.</li>
+</ul>
+</aside>
+<details class="callout question"><summary>¿Por qué el cliente no se une al dominio si su DNS es 8.8.8.8?</summary><p>Porque busca el dominio en el DNS: tiene que apuntar al DC (AD1).</p>
+</details>
+<details class="callout question"><summary>¿Para qué sirve djoin?</summary><p>Para unir un equipo al dominio sin conexión con el DC, usando un fichero generado en el DC.</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>En la VM <strong>Cliente</strong>, haz <code>ping 192.168.13.10</code> (AD1) y luego <code>nslookup Formacion.local</code>.</p>
+</aside>
+<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>5 virtual machines (VirtualBox) on the network <code>192.168.13.0/24</code>: one domain controller, three servers and one client, all in the <strong>Formacion.local</strong> domain.</p>
+</aside>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>System</th>
+<th>IP</th>
+<th>What it does</th>
+<th>How it joined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AD1</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.10</td>
+<td><strong>DC</strong>: AD DS role, forest <code>Formacion.local</code> (NetBIOS <code>FORMACION</code>), DNS</td>
+<td>it is the domain</td>
+</tr>
+<tr>
+<td><strong>Server1</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.11</td>
+<td>member server</td>
+<td><strong>offline</strong> (<code>djoin</code>)</td>
+</tr>
+<tr>
+<td><strong>Server2</strong></td>
+<td>Windows Server 2019</td>
+<td>192.168.13.12</td>
+<td>secondary server</td>
+<td>normal (System Properties)</td>
+</tr>
+<tr>
+<td><strong>SVCore</strong></td>
+<td>Windows Server 2019 <strong>without GUI</strong></td>
+<td>192.168.13.13</td>
+<td>IIS and WINS installed remotely</td>
+<td><code>sconfig</code> + <code>netdom join</code></td>
+</tr>
+<tr>
+<td><strong>Cliente</strong></td>
+<td>Windows 10</td>
+<td>192.168.13.15</td>
+<td>user workstation</td>
+<td>normal, with DNS → AD1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Grupo-Formacion</strong>: server group in Server Manager (AD1 + SVCore) to manage them from one place.</p>
+<h3>Commands you used</h3>
+<pre><code class="language-powershell">## Offline join (Offline Domain Join)
+djoin /provision /domain Formacion.local /machine Server1 /savefile c:\union.txt          # on AD1: creates the account and the file
+djoin /requestODJ /loadfile c:\union.txt /windowspath %systemroot% /localos               # on Server1: applies the file and restarts
+
+## Server Core
+sconfig                                                    # text menu: name, network, domain...
+netdom join SVCore /domain:Formacion.local                 # join it to the domain
+Get-WindowsFeature                                         # which roles/features there are
+Get-Service                                                # services
+Install-WindowsFeature WINS                                # install a role/feature
+Install-WindowsFeature Server-Gui-Shell -Source wim:C:\Sources\install.wim:&lt;índice&gt;   # add the graphical interface (see &quot;Careful&quot;)
+
+## See the FSMO roles
+netdom query fsmo
+</code></pre>
+<h3>What you must not forget</h3>
+<ul>
+<li>The <strong>client has to use AD1 as DNS</strong> (192.168.13.10); otherwise it can't find the domain.</li>
+<li>To join without a network to the DC: <strong>djoin</strong> (provisioning file).</li>
+<li>On Core, everything by commands or from another server (Server Manager → server group).</li>
+</ul>
+<aside class="callout warning"><p class="callout-title">Careful with the interface on Core</p><p>Adding the GUI to a Core (<code>Server-Gui-Shell</code>) is a <strong>Windows Server 2012</strong> thing. Since <strong>2016</strong> Microsoft doesn't allow going from Core to &quot;with desktop&quot;: you have to reinstall. If they ask you about it in the exam with 2012, the answer is the one from the topic.</p>
+</aside>
+<details class="callout question"><summary>Why doesn't the client join the domain if its DNS is 8.8.8.8?</summary><p>Because it looks for the domain in the DNS: it has to point to the DC (AD1).</p>
+</details>
+<details class="callout question"><summary>What is djoin for?</summary><p>To join a computer to the domain without a connection to the DC, using a file generated on the DC.</p>
+</details>
+<p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · <a href="#05-active-directory-con-powershell">05 Active Directory with PowerShell</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="02-active-directory-componentes"><h2><a href="#02-active-directory-componentes" data-es="02 Active Directory - componentes" data-en="02 Active Directory - components">02 Active Directory - componentes</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>AD es la <strong>base de datos de cuentas</strong> de la empresa (usuarios, equipos, grupos). Con una cuenta del dominio entras en cualquier PC del dominio y se configura todo a la vez.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>La base de datos de AD es <code>ntds.dit</code>; vive en cada <strong>DC</strong> y se replica.</li>
+<li>De grande a pequeño: bosque → árbol → dominio → OU.</li>
+<li><strong>Computers</strong> no es una OU → no admite GPO.</li>
+</ul>
 </aside>
 <h3>Componentes físicos</h3>
 <div class="tbl"><table>
@@ -417,6 +675,7 @@
 </tbody>
 </table></div>
 <h3>Componentes lógicos (de grande a pequeño)</h3>
+<h4>Estructura</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -437,6 +696,17 @@
 <td><strong>Dominio</strong></td>
 <td>límite administrativo: cuentas de usuario, de equipo y grupos</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Organización</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>OU (Unidad Organizativa)</strong></td>
 <td>carpeta para ordenar objetos, <strong>delegar</strong> tareas y aplicar <strong>GPO</strong>; se pueden anidar</td>
@@ -499,6 +769,8 @@
 </details>
 <details class="callout question"><summary>¿Por qué no puedes aplicar una GPO a &quot;Computers&quot;?</summary><p>Porque es un contenedor, no una OU: hay que mover los equipos a una OU.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa la columna derecha de las tablas y explica cada componente en voz alta.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#03-roles-fsmo-sid-y-papelera-de-ad">03 Roles FSMO, SID y papelera de AD</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>AD is the company's <strong>database of accounts</strong> (users, computers, groups). With a domain account you log in on any PC of the domain and everything gets configured at once.</p>
 </aside>
@@ -616,6 +888,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="03-roles-fsmo-sid-y-papelera-de-ad"><h2><a href="#03-roles-fsmo-sid-y-papelera-de-ad" data-es="03 Roles FSMO, SID y papelera de AD" data-en="03 FSMO roles, SID and AD recycle bin">03 Roles FSMO, SID y papelera de AD</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Hay 5 tareas que solo puede hacer <strong>un DC a la vez</strong> (roles FSMO). Dos son del <strong>bosque</strong> y tres de <strong>cada dominio</strong>.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Bosque: maestro de esquema y de nomenclatura. Dominio: RID, infraestructura y emulador de PDC.</li>
+<li>Más de <strong>5 minutos</strong> de diferencia de hora → no deja iniciar sesión (Kerberos).</li>
+<li>La papelera de AD viene desactivada y, una vez activada, no se puede desactivar.</li>
+</ul>
+</aside>
 <h3>Los 5 roles FSMO</h3>
 <div class="tbl"><table>
 <thead>
@@ -653,26 +931,36 @@
 </tr>
 </tbody>
 </table></div>
-<p>Truco: <strong>E</strong>s<strong>N</strong>ombre (bosque) + <strong>RIP</strong> (dominio: <strong>R</strong>ID, <strong>I</strong>nfraestructura, <strong>P</strong>DC).</p>
 <ul>
-<li>El primer DC tiene <strong>los 5</strong>. Al añadir DCs se pueden repartir los 3 de dominio.</li>
-<li>Ver quién tiene cada rol: <code>netdom query fsmo</code> (en tu lab, todos en <code>AD1.Formacion.local</code>).</li>
-<li><strong>Hora</strong>: clientes → su DC → PDC → servidor NTP de Internet. Si hay <strong>más de 5 minutos</strong> de diferencia, <strong>no deja iniciar sesión</strong> (Kerberos).</li>
+<li><strong>Truco</strong> — <strong>E</strong>s<strong>N</strong>ombre (bosque) + <strong>RIP</strong> (dominio: <strong>R</strong>ID, <strong>I</strong>nfraestructura, <strong>P</strong>DC).</li>
+<li><strong>Primer DC</strong> — tiene <strong>los 5</strong>.</li>
+<li><strong>Al añadir DCs</strong> — se pueden repartir los 3 de dominio.</li>
+<li><strong>Ver quién tiene cada rol</strong> — <code>netdom query fsmo</code> (en tu lab, todos en <code>AD1.Formacion.local</code>).</li>
+</ul>
+<h4>La hora y Kerberos</h4>
+<ul>
+<li><strong>Cadena de hora</strong> — clientes → su DC → PDC → servidor NTP de Internet.</li>
+<li><strong>Más de 5 minutos de diferencia</strong> — <strong>no deja iniciar sesión</strong> (Kerberos).</li>
 </ul>
 <h3>SID y RID</h3>
 <ul>
 <li><strong>SID</strong> — identificador único de un objeto con permisos. Ej.: <code>S-1-5-21-448539723-413027322-839522115-</code><strong><code>1003</code></strong></li>
-<li>La última parte (<strong>1003</strong>) es el <strong>RID</strong>; el resto es el SID del dominio. Por eso el maestro RID reparte RIDs.</li>
-<li><strong>Con SID</strong> (se les dan permisos): usuarios, equipos, grupos de <strong>seguridad</strong>.</li>
-<li><strong>Sin SID</strong> (no admiten permisos): grupos de <strong>distribución</strong>.</li>
+<li><strong>RID</strong> — la última parte (<strong>1003</strong>); el resto es el SID del dominio.</li>
+<li><strong>Por qué hay maestro RID</strong> — reparte RIDs.</li>
+<li><strong>Con SID</strong> (se les dan permisos) — usuarios, equipos, grupos de <strong>seguridad</strong>.</li>
+<li><strong>Sin SID</strong> (no admiten permisos) — grupos de <strong>distribución</strong>.</li>
 </ul>
-<aside class="callout info"><p class="callout-title">ℹOjo con el apunte</p><p>El tema dice &quot;500 identificadores relativos (SID)&quot;: lo que se reparte son <strong>RID</strong> (la última parte del SID).</p>
+<aside class="callout info"><p class="callout-title">ℹOjo con el apunte</p><ul>
+<li>El tema dice &quot;500 identificadores relativos (SID)&quot; → lo que se reparte son <strong>RID</strong> (la última parte del SID).</li>
+</ul>
 </aside>
 <h3>Papelera de reciclaje de AD</h3>
 <ul>
-<li>Viene <strong>desactivada</strong>; se activa en el <strong>Centro de Administración de AD</strong>.</li>
+<li>Viene <strong>desactivada</strong>.</li>
+<li>Se activa en el <strong>Centro de Administración de AD</strong>.</li>
 <li>Una vez activada, <strong>no se puede desactivar</strong>.</li>
-<li>Lo borrado va a <strong>Deleted Objects</strong> y se puede restaurar.</li>
+<li>Lo borrado va a <strong>Deleted Objects</strong>.</li>
+<li>Desde ahí se puede restaurar.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué roles FSMO hay una vez por bosque?</summary><p>Maestro de esquema y maestro de nomenclatura de dominios.</p>
@@ -683,6 +971,8 @@
 </details>
 <details class="callout question"><summary>¿Un grupo de distribución tiene SID?</summary><p>No, por eso no se le pueden dar permisos.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria los 5 roles FSMO y marca cuáles son de bosque.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#04-usuarios-grupos-y-equipos-en-ad">04 Usuarios, grupos y equipos en AD</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>There are 5 tasks that only <strong>one DC at a time</strong> can do (FSMO roles). Two are for the <strong>forest</strong> and three for <strong>each domain</strong>.</p>
 </aside>
@@ -757,6 +1047,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="04-usuarios-grupos-y-equipos-en-ad"><h2><a href="#04-usuarios-grupos-y-equipos-en-ad" data-es="04 Usuarios, grupos y equipos en AD" data-en="04 Users, groups and computers in AD">04 Usuarios, grupos y equipos en AD</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Usuarios a <strong>grupos</strong>, permisos a los <strong>grupos</strong> (nunca a usuarios sueltos), equipos a <strong>OUs</strong>.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>IGDLA</strong>: Identidades → grupo Global → grupo de Dominio Local → ACL.</li>
+<li>Grupo de <strong>seguridad</strong> tiene SID y admite permisos; de <strong>distribución</strong> solo sirve para correo.</li>
+<li>Canal seguro roto → <code>Test-ComputerSecureChannel</code> y <code>Reset-ComputerMachinePassword</code>.</li>
+</ul>
+</aside>
 <h3>Consolas (Herramientas)</h3>
 <div class="tbl"><table>
 <thead>
@@ -790,13 +1086,18 @@
 </table></div>
 <h3>Cuentas de usuario</h3>
 <ul>
-<li>Nombre de inicio de sesión <strong>único</strong> en el bosque: <code>alumno1@Formacion.local</code>.</li>
-<li>Contraseña: temporal + <strong>cambiar en el primer inicio</strong>; o que no caduque (cuentas de servicio, backup).</li>
-<li><strong>Perfil móvil</strong> — el escritorio y documentos te siguen a cualquier PC: <code>\\Servidor\PerfilUsuario\%username%</code>. Genera mucho tráfico: no abusar.</li>
+<li><strong>Nombre de inicio de sesión</strong> — <strong>único</strong> en el bosque: <code>alumno1@Formacion.local</code>.</li>
+<li><strong>Contraseña</strong> — temporal + <strong>cambiar en el primer inicio</strong>.</li>
+<li><strong>Contraseña sin caducidad</strong> — para cuentas de servicio y backup.</li>
+<li><strong>Perfil móvil</strong> — el escritorio y documentos te siguen a cualquier PC: <code>\\Servidor\PerfilUsuario\%username%</code>.</li>
+<li><strong>Perfil móvil, aviso</strong> — genera mucho tráfico: no abusar.</li>
 <li><strong>Miembro de</strong> — los grupos del usuario.</li>
 </ul>
 <h3>Grupos</h3>
-<p><strong>Nombre recomendado</strong>: ámbito + departamento/recurso + permiso → <code>G_Contabilidad_w</code> (global, contabilidad, escritura).</p>
+<ul>
+<li><strong>Nombre recomendado</strong> — ámbito + departamento/recurso + permiso → <code>G_Contabilidad_w</code> (global, contabilidad, escritura).</li>
+</ul>
+<h4>Tipo de grupo</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -815,6 +1116,7 @@
 </tr>
 </tbody>
 </table></div>
+<h4>Ámbito de grupo</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -846,23 +1148,41 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Estrategia IGDLA</strong> (Microsoft): <strong>I</strong>dentidades → grupo <strong>G</strong>lobal → grupo de <strong>D</strong>ominio <strong>L</strong>ocal → <strong>A</strong>CL (permisos).</p>
-<p><strong>Grupos con privilegios</strong>: Domain Admins (todo el dominio) · Server Operators (servidores, no el dominio) · Account Operators (cuentas) · Backup Operators (copias) · Print Operators (impresoras).</p>
+<ul>
+<li><strong>Estrategia IGDLA</strong> (Microsoft) — <strong>I</strong>dentidades → grupo <strong>G</strong>lobal → grupo de <strong>D</strong>ominio <strong>L</strong>ocal → <strong>A</strong>CL (permisos).</li>
+</ul>
+<h4>Grupos con privilegios</h4>
+<ul>
+<li><strong>Domain Admins</strong> — todo el dominio.</li>
+<li><strong>Server Operators</strong> — servidores, no el dominio.</li>
+<li><strong>Account Operators</strong> — cuentas.</li>
+<li><strong>Backup Operators</strong> — copias.</li>
+<li><strong>Print Operators</strong> — impresoras.</li>
+</ul>
 <h3>Cuentas de equipo</h3>
 <ul>
 <li>Se crean al <strong>unir el PC al dominio</strong> (van a <strong>Computers</strong>, salvo los DC).</li>
 <li>Un usuario normal puede unir hasta <strong>10 equipos</strong> si se le delega.</li>
-<li><strong>Canal seguro</strong> — la &quot;contraseña&quot; entre el equipo y el DC. Se rompe al restaurar una imagen/snapshot (o tras mucho tiempo apagado).</li>
-<li>Arreglarlo:</li>
+<li><strong>Canal seguro</strong> — la &quot;contraseña&quot; entre el equipo y el DC.</li>
+<li><strong>Se rompe</strong> — al restaurar una imagen/snapshot (o tras mucho tiempo apagado).</li>
 </ul>
+<h4>Arreglar el canal seguro</h4>
+<ol>
+<li>Comprueba y repara con PowerShell como administrador:</li>
+</ol>
 <pre><code class="language-powershell">Test-ComputerSecureChannel        # True = bien, False = roto
 Reset-ComputerMachinePassword     # repara (PowerShell como administrador)
 </code></pre>
-<p>o sacar el equipo a WORKGROUP y volver a unirlo, o &quot;Restablecer cuenta&quot; en la consola.</p>
+<ol start="2">
+<li>Alternativa: saca el equipo a WORKGROUP y vuelve a unirlo.</li>
+<li>Alternativa: &quot;Restablecer cuenta&quot; en la consola.</li>
+</ol>
 <h3>Delegación</h3>
 <ul>
-<li>Clic derecho en la OU → <strong>Delegar control</strong> → eliges un <strong>grupo</strong> (no usuarios sueltos) y las tareas.</li>
-<li>Permisos: <strong>Denegar gana</strong> a Permitir; lo <strong>explícito</strong> gana a lo heredado.</li>
+<li>Clic derecho en la OU → <strong>Delegar control</strong>.</li>
+<li>Eliges un <strong>grupo</strong> (no usuarios sueltos) y las tareas.</li>
+<li><strong>Denegar</strong> gana a Permitir.</li>
+<li>Lo <strong>explícito</strong> gana a lo heredado.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué significa IGDLA?</summary><p>Identidades → grupo Global → grupo de Dominio Local → ACL con los permisos.</p>
@@ -873,6 +1193,8 @@ Reset-ComputerMachinePassword     # repara (PowerShell como administrador)
 </details>
 <details class="callout question"><summary>Grupo de seguridad vs distribución</summary><p>Seguridad tiene SID y admite permisos; distribución solo sirve para correo.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria la estrategia IGDLA y un ejemplo con <code>G_Contabilidad_w</code>.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Siguiente: <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Users into <strong>groups</strong>, permissions to the <strong>groups</strong> (never to individual users), computers into <strong>OUs</strong>.</p>
 </aside>
@@ -996,6 +1318,12 @@ Reset-ComputerMachinePassword     # repairs it (PowerShell as administrator)
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="05-active-directory-con-powershell"><h2><a href="#05-active-directory-con-powershell" data-es="05 Active Directory con PowerShell" data-en="05 Active Directory with PowerShell">05 Active Directory con PowerShell</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Todo lo que haces con clics en AD se hace con <strong>un comando</strong>, y con un <strong>CSV + bucle</strong> creas 200 usuarios en segundos.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Los comandos siguen el patrón verbo-AD-cosa: <code>New-ADUser</code>, <code>Set-ADUser</code>, <code>Remove-ADUser</code>, <code>Get-ADUser</code>.</li>
+<li>Un <strong>DN</strong> se lee de dentro a fuera: <code>CN=Pepe,OU=Form,DC=Formacion,DC=local</code>.</li>
+<li>CSV + <code>foreach</code> + <code>try/catch</code> crea muchos usuarios y sigue aunque uno falle.</li>
+</ul>
+</aside>
 <h3>Los comandos (verbo-AD-cosa)</h3>
 <div class="tbl"><table>
 <thead>
@@ -1038,18 +1366,26 @@ Reset-ComputerMachinePassword     # repairs it (PowerShell as administrator)
 </tr>
 </tbody>
 </table></div>
-<p>Opciones típicas: <code>-Name -GivenName -Surname -SamAccountName -Path -Enabled</code> (usuario) · <code>-GroupScope -GroupCategory -ManagedBy</code> (grupo).</p>
+<h4>Opciones típicas</h4>
+<ul>
+<li><strong>Usuario</strong> — <code>-Name -GivenName -Surname -SamAccountName -Path -Enabled</code>.</li>
+<li><strong>Grupo</strong> — <code>-GroupScope -GroupCategory -ManagedBy</code>.</li>
+</ul>
 <h3>DN (Distinguished Name) — la &quot;ruta&quot; en AD</h3>
 <ul>
-<li>OU: <code>OU=Form,DC=Formacion,DC=local</code></li>
-<li>Contenedor: <code>CN=Perfiles,DC=Formacion,DC=local</code></li>
-<li>Usuario: <code>CN=Pepe,OU=Form,DC=Formacion,DC=local</code></li>
-<li>Se lee de dentro a fuera. <strong>OU</strong> = unidad organizativa, <strong>CN</strong> = objeto/contenedor, <strong>DC</strong> = partes del dominio.</li>
+<li><strong>OU</strong> — <code>OU=Form,DC=Formacion,DC=local</code></li>
+<li><strong>Contenedor</strong> — <code>CN=Perfiles,DC=Formacion,DC=local</code></li>
+<li><strong>Usuario</strong> — <code>CN=Pepe,OU=Form,DC=Formacion,DC=local</code></li>
+<li><strong>Cómo se lee</strong> — de dentro a fuera.</li>
+<li><strong>OU</strong> — unidad organizativa.</li>
+<li><strong>CN</strong> — objeto/contenedor.</li>
+<li><strong>DC</strong> — partes del dominio.</li>
 </ul>
 <h3>Tu práctica: crear usuarios desde un CSV</h3>
 <ol>
-<li>Excel con <code>Nombre, Apellido, Usuario, Departamento, Puesto</code> → <strong>Guardar como CSV</strong>.</li>
-<li>Script <code>crear_usuarios.ps1</code> (resumido; el completo está en tu PDF):</li>
+<li>Prepara el Excel con <code>Nombre, Apellido, Usuario, Departamento, Puesto</code>.</li>
+<li><strong>Guardar como CSV</strong>.</li>
+<li>Crea el script <code>crear_usuarios.ps1</code> (resumido; el completo está en tu PDF):</li>
 </ol>
 <pre><code class="language-powershell">Import-Module ActiveDirectory
 $dominio = Get-ADDomain                                   # nombre y DN del dominio
@@ -1070,36 +1406,17 @@ foreach ($u in $usuarios) {
     } catch { Write-Host &quot;ERROR: $($u.Usuario) -&gt; $($_.Exception.Message)&quot; -ForegroundColor Red }   # sigue con el siguiente
 }
 </code></pre>
-<ol start="3">
-<li>Comprobar en <strong>Usuarios y equipos de AD</strong> → OU <code>Usuarios_Script</code> (10 usuarios, puesto y departamento bien).</li>
+<ol start="4">
+<li>Comprueba en <strong>Usuarios y equipos de AD</strong> → OU <code>Usuarios_Script</code>.</li>
+<li>Mira que haya 10 usuarios, con puesto y departamento bien.</li>
 </ol>
 <h3>Problemas que tuviste (y la solución)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Problema</th>
-<th>Solución</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>VM sin Guest Additions: no se puede pegar ni compartir carpetas</td>
-<td>meter CSV y script en una <strong>ISO</strong> y montarla (unidad D:)</td>
-</tr>
-<tr>
-<td>Excel en español exporta con <code>;</code></td>
-<td>el script detecta el separador</td>
-</tr>
-<tr>
-<td>No poner contraseñas en el script</td>
-<td><code>Read-Host -AsSecureString</code></td>
-</tr>
-<tr>
-<td>Un usuario falla</td>
-<td><code>try/catch</code> + <code>-ErrorAction Stop</code>: avisa en rojo y sigue</td>
-</tr>
-</tbody>
-</table></div>
+<ul>
+<li>✗ VM sin Guest Additions: no se puede pegar ni compartir carpetas → ✓ mete CSV y script en una <strong>ISO</strong> y móntala (unidad D:).</li>
+<li>✗ Excel en español exporta con <code>;</code> → ✓ el script detecta el separador.</li>
+<li>✗ No poner contraseñas en el script → ✓ <code>Read-Host -AsSecureString</code>.</li>
+<li>✗ Un usuario falla → ✓ <code>try/catch</code> + <code>-ErrorAction Stop</code>: avisa en rojo y sigue.</li>
+</ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Escribe el DN del usuario Ana en la OU Ventas de Formacion.local</summary><p><code>CN=Ana,OU=Ventas,DC=Formacion,DC=local</code></p>
 </details>
@@ -1107,6 +1424,8 @@ foreach ($u in $usuarios) {
 </details>
 <details class="callout question"><summary>¿Qué cmdlet lee el CSV?</summary><p><code>Import-Csv</code>.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria el DN de un usuario Luis en la OU Compras de Formacion.local.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · <a href="#mi-laboratorio-formacion-local">Mi laboratorio Formacion.local</a> · Siguiente: <a href="#06-dhcp">06 DHCP</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Everything you do with clicks in AD is done with <strong>one command</strong>, and with a <strong>CSV + loop</strong> you create 200 users in seconds.</p>
 </aside>
@@ -1225,15 +1544,27 @@ foreach ($u in $usuarios) {
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="06-dhcp"><h2><a href="#06-dhcp" data-es="06 DHCP" data-en="06 DHCP">06 DHCP</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>DHCP <strong>reparte la IP</strong> (y máscara, puerta de enlace, DNS) a los equipos sin que la pongas a mano.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>DORA</strong>: Discover → Offer → Request → Ack.</li>
+<li>Hay que <strong>autorizar</strong> el servidor en AD o no reparte.</li>
+<li>Concesión por defecto: 8 días; renueva al 50 %.</li>
+</ul>
+</aside>
+<h3>Ventajas y uso</h3>
 <ul>
-<li><strong>Ventajas</strong>: automático · sin IPs duplicadas · ideal para portátiles que se mueven · ves quién tiene cada IP.</li>
-<li><strong>IP dinámica</strong> para clientes; <strong>IP fija</strong> para servidores, routers, switches y puntos de acceso.</li>
+<li><strong>Automático</strong> — no pones la IP a mano.</li>
+<li><strong>Sin IPs duplicadas</strong>.</li>
+<li><strong>Portátiles</strong> — ideal para los que se mueven.</li>
+<li><strong>Control</strong> — ves quién tiene cada IP.</li>
+<li><strong>IP dinámica</strong> — para clientes.</li>
+<li><strong>IP fija</strong> — para servidores, routers, switches y puntos de acceso.</li>
 </ul>
 <h3>Montarlo en Windows Server</h3>
 <ol>
-<li>Instalar el rol <strong>Servidor DHCP</strong>.</li>
-<li><strong>Autorizar</strong> el servidor en AD (si no, no reparte).</li>
-<li>Consola DHCP → crear el <strong>ámbito</strong> (+ exclusiones, reservas, filtros).</li>
+<li>Instala el rol <strong>Servidor DHCP</strong>.</li>
+<li><strong>Autoriza</strong> el servidor en AD (si no, no reparte).</li>
+<li>Abre la consola DHCP.</li>
+<li>Crea el <strong>ámbito</strong> (+ exclusiones, reservas, filtros).</li>
 <li>En el cliente: &quot;Obtener una dirección IP automáticamente&quot;.</li>
 </ol>
 <h3>DORA: los 4 mensajes</h3>
@@ -1274,17 +1605,22 @@ foreach ($u in $usuarios) {
 </tbody>
 </table></div>
 <ul>
-<li>Si no se puede: <strong>NACK</strong> (negativa).</li>
+<li><strong>NACK</strong> — negativa, si no se puede.</li>
 </ul>
 <h3>Concesión (lease)</h3>
 <ul>
-<li>Por defecto <strong>8 días</strong> en Windows Server.</li>
-<li>Renueva al <strong>50 %</strong> (REQUEST + ACK). Si falla, lo intenta otra vez más tarde.</li>
-<li>Si caduca sin renovar → se queda sin IP y vuelve a empezar (DORA).</li>
+<li><strong>Duración por defecto</strong> — <strong>8 días</strong> en Windows Server.</li>
+<li><strong>Renovación</strong> — al <strong>50 %</strong> (REQUEST + ACK).</li>
+<li><strong>Si falla</strong> — lo intenta otra vez más tarde.</li>
+<li><strong>Si caduca sin renovar</strong> — se queda sin IP y vuelve a empezar (DORA).</li>
 </ul>
-<aside class="callout info"><p class="callout-title">ℹOjo</p><p>El tema dice que el segundo intento es al <strong>75 %</strong>. Según el estándar (RFC 2131) y Windows es al <strong>87,5 %</strong>. En el examen usa lo que diga tu profe.</p>
+<aside class="callout info"><p class="callout-title">ℹOjo</p><ul>
+<li>El tema dice que el segundo intento es al <strong>75 %</strong> → según el estándar (RFC 2131) y Windows es al <strong>87,5 %</strong>.</li>
+<li>✓ En el examen usa lo que diga tu profe.</li>
+</ul>
 </aside>
 <h3>Configuración</h3>
+<h4>Rango y exclusiones</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1305,6 +1641,17 @@ foreach ($u in $usuarios) {
 <td><strong>Retraso</strong></td>
 <td>tiempo antes de mandar el OFFER</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Reservas y filtros</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>Reserva</strong></td>
 <td>un equipo (por su <strong>MAC</strong>) recibe <strong>siempre la misma IP</strong> (impresoras, teléfonos IP)</td>
@@ -1317,8 +1664,10 @@ foreach ($u in $usuarios) {
 </table></div>
 <h3>Base de datos</h3>
 <ul>
-<li><code>C:\Windows\System32\dhcp\dhcp.mdb</code>.</li>
-<li>Copia automática <strong>cada hora</strong> en la carpeta <code>backup</code> (también manual). Guarda ámbitos, reservas, concesiones, opciones y filtros → se recupera con <strong>Restaurar</strong>.</li>
+<li><strong>Ruta</strong> — <code>C:\Windows\System32\dhcp\dhcp.mdb</code>.</li>
+<li><strong>Copia automática</strong> — <strong>cada hora</strong> en la carpeta <code>backup</code> (también manual).</li>
+<li><strong>Qué guarda</strong> — ámbitos, reservas, concesiones, opciones y filtros.</li>
+<li><strong>Cómo se recupera</strong> — con <strong>Restaurar</strong>.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Los 4 mensajes de DHCP en orden</summary><p>Discover, Offer, Request, Ack (DORA).</p>
@@ -1329,6 +1678,8 @@ foreach ($u in $usuarios) {
 </details>
 <details class="callout question"><summary>¿Cuánto dura la concesión por defecto y cuándo intenta renovar?</summary><p>8 días; renueva al 50 %.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria los 4 mensajes DORA y quién manda cada uno.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · Va con <a href="ciberseguridad.html#04-ataques-de-red">04 Ataques de red</a> (DHCP spoofing, Ciberseguridad)</p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>DHCP <strong>hands out the IP</strong> (and mask, default gateway, DNS) to computers without you setting it by hand.</p>
 </aside>
@@ -1438,168 +1789,14 @@ foreach ($u in $usuarios) {
 </details>
 <p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · Goes with <a href="ciberseguridad.html#04-ataques-de-red">04 Network attacks</a> (DHCP spoofing, Cybersecurity)</p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="mi-laboratorio-formacion-local"><h2><a href="#mi-laboratorio-formacion-local" data-es="Mi laboratorio Formacion.local" data-en="My Formacion.local lab">Mi laboratorio Formacion.local</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>5 máquinas virtuales (VirtualBox) en la red <code>192.168.13.0/24</code>: un controlador de dominio, tres servidores y un cliente, todos en el dominio <strong>Formacion.local</strong>.</p>
-</aside>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Máquina</th>
-<th>Sistema</th>
-<th>IP</th>
-<th>Qué hace</th>
-<th>Cómo se unió</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>AD1</strong></td>
-<td>Windows Server 2019</td>
-<td>192.168.13.10</td>
-<td><strong>DC</strong>: rol AD DS, bosque <code>Formacion.local</code> (NetBIOS <code>FORMACION</code>), DNS</td>
-<td>es el dominio</td>
-</tr>
-<tr>
-<td><strong>Server1</strong></td>
-<td>Windows Server 2019</td>
-<td>192.168.13.11</td>
-<td>servidor miembro</td>
-<td><strong>sin conexión</strong> (<code>djoin</code>)</td>
-</tr>
-<tr>
-<td><strong>Server2</strong></td>
-<td>Windows Server 2019</td>
-<td>192.168.13.12</td>
-<td>servidor secundario</td>
-<td>normal (Propiedades del sistema)</td>
-</tr>
-<tr>
-<td><strong>SVCore</strong></td>
-<td>Windows Server 2019 <strong>sin GUI</strong></td>
-<td>192.168.13.13</td>
-<td>IIS y WINS instalados en remoto</td>
-<td><code>sconfig</code> + <code>netdom join</code></td>
-</tr>
-<tr>
-<td><strong>Cliente</strong></td>
-<td>Windows 10</td>
-<td>192.168.13.15</td>
-<td>puesto de usuario</td>
-<td>normal, con DNS → AD1</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Grupo-Formacion</strong>: grupo de servidores en Server Manager (AD1 + SVCore) para gestionarlos desde un sitio.</p>
-<h3>Comandos que usaste</h3>
-<pre><code class="language-powershell">## Unión sin conexión (Offline Domain Join)
-djoin /provision /domain Formacion.local /machine Server1 /savefile c:\union.txt          # en AD1: crea la cuenta y el fichero
-djoin /requestODJ /loadfile c:\union.txt /windowspath %systemroot% /localos               # en Server1: aplica el fichero y reinicia
-
-## Server Core
-sconfig                                                    # menú de texto: nombre, red, dominio...
-netdom join SVCore /domain:Formacion.local                 # unirlo al dominio
-Get-WindowsFeature                                         # qué roles/características hay
-Get-Service                                                # servicios
-Install-WindowsFeature WINS                                # instalar un rol/característica
-Install-WindowsFeature Server-Gui-Shell -Source wim:C:\Sources\install.wim:&lt;índice&gt;   # añadir la interfaz gráfica (ver &quot;Ojo&quot;)
-
-## Ver los roles FSMO
-netdom query fsmo
-</code></pre>
-<h3>Lo que no se te puede olvidar</h3>
-<ul>
-<li>El <strong>cliente tiene que usar AD1 como DNS</strong> (192.168.13.10); si no, no encuentra el dominio.</li>
-<li>Para unir sin red al DC: <strong>djoin</strong> (fichero de aprovisionamiento).</li>
-<li>En Core, todo por comandos o desde otro servidor (Server Manager → grupo de servidores).</li>
+<section class="note" id="chuleta-de-comandos-windows-server"><h2><a href="#chuleta-de-comandos-windows-server" data-es="Chuleta de comandos Windows Server" data-en="Windows Server command cheat sheet">Chuleta de comandos Windows Server</a></h2><div data-l="es"><aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><code>sconfig</code> = menú de Server Core; <code>netdom join</code> une al dominio.</li>
+<li><code>Test-ComputerSecureChannel</code> comprueba el canal seguro; <code>Reset-ComputerMachinePassword</code> lo repara.</li>
+<li>Los cmdlets de AD siguen el patrón <code>New-/Set-/Remove-/Get-AD…</code>.</li>
 </ul>
-<aside class="callout warning"><p class="callout-title">Ojo con la interfaz en Core</p><p>Añadir la GUI a un Core (<code>Server-Gui-Shell</code>) es cosa de <strong>Windows Server 2012</strong>. Desde <strong>2016</strong> Microsoft no deja pasar de Core a &quot;con escritorio&quot;: hay que reinstalar. Si en el examen te lo preguntan con 2012, la respuesta es la del tema.</p>
 </aside>
-<details class="callout question"><summary>¿Por qué el cliente no se une al dominio si su DNS es 8.8.8.8?</summary><p>Porque busca el dominio en el DNS: tiene que apuntar al DC (AD1).</p>
-</details>
-<details class="callout question"><summary>¿Para qué sirve djoin?</summary><p>Para unir un equipo al dominio sin conexión con el DC, usando un fichero generado en el DC.</p>
-</details>
-<p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a> · <a href="#05-active-directory-con-powershell">05 Active Directory con PowerShell</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>5 virtual machines (VirtualBox) on the network <code>192.168.13.0/24</code>: one domain controller, three servers and one client, all in the <strong>Formacion.local</strong> domain.</p>
-</aside>
+<h3>Unir al dominio y Core</h3>
 <div class="tbl"><table>
-<thead>
-<tr>
-<th>Machine</th>
-<th>System</th>
-<th>IP</th>
-<th>What it does</th>
-<th>How it joined</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>AD1</strong></td>
-<td>Windows Server 2019</td>
-<td>192.168.13.10</td>
-<td><strong>DC</strong>: AD DS role, forest <code>Formacion.local</code> (NetBIOS <code>FORMACION</code>), DNS</td>
-<td>it is the domain</td>
-</tr>
-<tr>
-<td><strong>Server1</strong></td>
-<td>Windows Server 2019</td>
-<td>192.168.13.11</td>
-<td>member server</td>
-<td><strong>offline</strong> (<code>djoin</code>)</td>
-</tr>
-<tr>
-<td><strong>Server2</strong></td>
-<td>Windows Server 2019</td>
-<td>192.168.13.12</td>
-<td>secondary server</td>
-<td>normal (System Properties)</td>
-</tr>
-<tr>
-<td><strong>SVCore</strong></td>
-<td>Windows Server 2019 <strong>without GUI</strong></td>
-<td>192.168.13.13</td>
-<td>IIS and WINS installed remotely</td>
-<td><code>sconfig</code> + <code>netdom join</code></td>
-</tr>
-<tr>
-<td><strong>Cliente</strong></td>
-<td>Windows 10</td>
-<td>192.168.13.15</td>
-<td>user workstation</td>
-<td>normal, with DNS → AD1</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Grupo-Formacion</strong>: server group in Server Manager (AD1 + SVCore) to manage them from one place.</p>
-<h3>Commands you used</h3>
-<pre><code class="language-powershell">## Offline join (Offline Domain Join)
-djoin /provision /domain Formacion.local /machine Server1 /savefile c:\union.txt          # on AD1: creates the account and the file
-djoin /requestODJ /loadfile c:\union.txt /windowspath %systemroot% /localos               # on Server1: applies the file and restarts
-
-## Server Core
-sconfig                                                    # text menu: name, network, domain...
-netdom join SVCore /domain:Formacion.local                 # join it to the domain
-Get-WindowsFeature                                         # which roles/features there are
-Get-Service                                                # services
-Install-WindowsFeature WINS                                # install a role/feature
-Install-WindowsFeature Server-Gui-Shell -Source wim:C:\Sources\install.wim:&lt;índice&gt;   # add the graphical interface (see &quot;Careful&quot;)
-
-## See the FSMO roles
-netdom query fsmo
-</code></pre>
-<h3>What you must not forget</h3>
-<ul>
-<li>The <strong>client has to use AD1 as DNS</strong> (192.168.13.10); otherwise it can't find the domain.</li>
-<li>To join without a network to the DC: <strong>djoin</strong> (provisioning file).</li>
-<li>On Core, everything by commands or from another server (Server Manager → server group).</li>
-</ul>
-<aside class="callout warning"><p class="callout-title">Careful with the interface on Core</p><p>Adding the GUI to a Core (<code>Server-Gui-Shell</code>) is a <strong>Windows Server 2012</strong> thing. Since <strong>2016</strong> Microsoft doesn't allow going from Core to &quot;with desktop&quot;: you have to reinstall. If they ask you about it in the exam with 2012, the answer is the one from the topic.</p>
-</aside>
-<details class="callout question"><summary>Why doesn't the client join the domain if its DNS is 8.8.8.8?</summary><p>Because it looks for the domain in the DNS: it has to point to the DC (AD1).</p>
-</details>
-<details class="callout question"><summary>What is djoin for?</summary><p>To join a computer to the domain without a connection to the DC, using a file generated on the DC.</p>
-</details>
-<p>Related: <a href="sistemas-operativos.html">Operating systems administration</a> · <a href="#05-active-directory-con-powershell">05 Active Directory with PowerShell</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="chuleta-de-comandos-windows-server"><h2><a href="#chuleta-de-comandos-windows-server" data-es="Chuleta de comandos Windows Server" data-en="Windows Server command cheat sheet">Chuleta de comandos Windows Server</a></h2><div data-l="es"><div class="tbl"><table>
 <thead>
 <tr>
 <th>Comando</th>
@@ -1623,6 +1820,17 @@ netdom query fsmo
 <td><code>djoin /provision ...</code> / <code>djoin /requestODJ ...</code></td>
 <td>unir al dominio sin conexión (en el DC / en el equipo)</td>
 </tr>
+</tbody>
+</table></div>
+<h3>Roles, servicios y canal seguro</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>Get-WindowsFeature</code></td>
 <td>lista roles y características</td>
@@ -1643,6 +1851,17 @@ netdom query fsmo
 <td><code>Reset-ComputerMachinePassword</code></td>
 <td>repara el canal seguro</td>
 </tr>
+</tbody>
+</table></div>
+<h3>Active Directory</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>Import-Module ActiveDirectory</code></td>
 <td>carga los cmdlets de AD</td>
@@ -1663,6 +1882,17 @@ netdom query fsmo
 <td><code>New-/Set-/Remove-ADComputer</code></td>
 <td>cuentas de equipo</td>
 </tr>
+</tbody>
+</table></div>
+<h3>OUs y CSV</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>New-/Set-/Remove-ADOrganizationalUnit</code></td>
 <td>OUs</td>
@@ -1704,6 +1934,8 @@ netdom query fsmo
 </tr>
 </tbody>
 </table></div>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Abre PowerShell en AD1 y ejecuta <code>netdom query fsmo</code>.</p>
+</aside>
 <p>Related: <a href="sistemas-operativos.html">Administración de sistemas operativos</a></p>
 </div><div data-l="en" lang="en" hidden><div class="tbl"><table>
 <thead>

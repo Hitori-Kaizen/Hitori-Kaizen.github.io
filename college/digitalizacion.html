@@ -69,6 +69,7 @@
   .callout > :last-child { margin-bottom:0; } .callout p:first-child { margin-top:0; }
   .callout-title { font:14px var(--display); text-transform:uppercase; margin:0 0 6px; }
   .callout.tip { border-style:dashed; } .callout.warning { border-width:2px 2px 2px 8px; } .callout.success { background:var(--hi); } .callout.info, .callout.note { border-style:dotted; }
+  .callout.abstract { border-width:3px; background:var(--hi); } .callout.todo { border-width:2px 2px 2px 8px; border-style:solid; }
   details.callout { padding:0; border-style:dashed; }
   details.callout summary { cursor:pointer; padding:12px 16px; list-style:none; font-family:var(--type); }
   details.callout summary::-webkit-details-marker { display:none; }
@@ -98,6 +99,7 @@
 </header>
 <div class="layout"><nav class="toc" aria-label="Notes"><p class="toc-title" data-en="Notes" data-es="Apuntes">Apuntes</p><ol>
 <li><a href="#01-digitalizacion-e-it-ot" data-es="01 Digitalización e IT-OT" data-en="01 Digitalization and IT-OT">01 Digitalización e IT-OT</a></li>
+<li><a href="#chuleta-de-conceptos" data-es="Chuleta de conceptos" data-en="Concepts cheat sheet">Chuleta de conceptos</a></li>
 <li><a href="#02-revoluciones-industriales" data-es="02 Revoluciones industriales" data-en="02 Industrial revolutions">02 Revoluciones industriales</a></li>
 <li><a href="#03-cloud-iaas-paas-y-saas" data-es="03 Cloud - IaaS, PaaS y SaaS" data-en="03 Cloud - IaaS, PaaS and SaaS">03 Cloud - IaaS, PaaS y SaaS</a></li>
 <li><a href="#04-edge-fog-y-mist" data-es="04 Edge, Fog y Mist" data-en="04 Edge, Fog and Mist">04 Edge, Fog y Mist</a></li>
@@ -106,22 +108,35 @@
 <li><a href="#07-datos-personales-consentimiento-y-rgpd" data-es="07 Datos personales, consentimiento y RGPD" data-en="07 Personal data, consent and GDPR">07 Datos personales, consentimiento y RGPD</a></li>
 <li><a href="#08-anonimizacion-y-reidentificacion" data-es="08 Anonimización y reidentificación" data-en="08 Anonymization and re-identification">08 Anonimización y reidentificación</a></li>
 <li><a href="#09-big-data-e-ia-en-salud" data-es="09 Big data e IA en salud" data-en="09 Big data and AI in health">09 Big data e IA en salud</a></li>
-<li><a href="#chuleta-de-conceptos" data-es="Chuleta de conceptos" data-en="Concepts cheat sheet">Chuleta de conceptos</a></li>
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
 <div data-l="es"><h1 class="class-title">Digitalización aplicada a los sectores productivos (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> cómo la tecnología cambia las empresas: IT/OT, Industria 4.0, nube, IoT, Big Data y la protección de datos que viene con todo eso.</p>
+<aside class="callout abstract"><p class="callout-title">Por dónde empiezo</p><ol>
+<li>Lee <a href="#01-digitalizacion-e-it-ot">01 Digitalización e IT-OT</a> (la base de todo).</li>
+<li>Haz el test rápido al final de cada nota.</li>
+<li>Repasa con la <a href="#chuleta-de-conceptos">Chuleta de conceptos</a> antes del examen.</li>
+</ol>
+</aside>
 <h2>Teoría</h2>
+<h3>Bases (1-3)</h3>
 <ol>
 <li><a href="#01-digitalizacion-e-it-ot">01 Digitalización e IT-OT</a> — digitalizar vs automatizar, IT vs OT, de empresa clásica a inteligente</li>
 <li><a href="#02-revoluciones-industriales">02 Revoluciones industriales</a> — 1.0 vapor → 2.0 luz → 3.0 chip → 4.0 datos</li>
 <li><a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS y SaaS</a> — quién gestiona qué + tu plan de Horno Trigal</li>
+</ol>
+<h3>Cerca del sensor (4-5)</h3>
+<ol start="4">
 <li><a href="#04-edge-fog-y-mist">04 Edge, Fog y Mist</a> — procesar cerca del sensor</li>
 <li><a href="#05-iot-y-seguridad-ot">05 IoT y seguridad OT</a> — el ataque al frío de los súper de Francia</li>
+</ol>
+<h3>Datos (6-9)</h3>
+<ol start="6">
 <li><a href="#06-big-data">06 Big data</a> — qué es, para qué sirve y sus riesgos (libro de Elena Gil)</li>
 <li><a href="#07-datos-personales-consentimiento-y-rgpd">07 Datos personales, consentimiento y RGPD</a> — qué es un dato personal, consentimiento, perfiles</li>
 <li><a href="#08-anonimizacion-y-reidentificacion">08 Anonimización y reidentificación</a> — por qué &quot;anónimo&quot; casi nunca lo es</li>
 <li><a href="#09-big-data-e-ia-en-salud">09 Big data e IA en salud</a> — límites y riesgos (artículo 2024)</li>
 </ol>
+<h3>Extra</h3>
 <ul>
 <li><a href="#chuleta-de-conceptos">Chuleta de conceptos</a> — todas las definiciones en una página</li>
 </ul>
@@ -166,6 +181,12 @@
 <p class="lang-note" data-en="Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p></header>
 <section class="note" id="01-digitalizacion-e-it-ot"><h2><a href="#01-digitalizacion-e-it-ot" data-es="01 Digitalización e IT-OT" data-en="01 Digitalization and IT-OT">01 Digitalización e IT-OT</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Digitalizar no es &quot;tener ordenadores&quot;: es <strong>cambiar cómo la empresa produce, gestiona y decide</strong> usando tecnología.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Automatizar</strong> = las tareas se hacen solas. <strong>Digitalizar</strong> = la información fluye y se aprovecha.</li>
+<li><strong>IT</strong> trabaja con información; <strong>OT</strong> controla cosas físicas (SCADA, PLC, sensores).</li>
+<li><strong>Convergencia IT/OT</strong> = conectar los dos mundos; es la base de la Industria 4.0.</li>
+</ul>
+</aside>
 <h3>Palabras que se confunden (salen en el examen)</h3>
 <div class="tbl"><table>
 <thead>
@@ -198,9 +219,19 @@
 </tr>
 </tbody>
 </table></div>
-<p>En una frase: <strong>automatizar = las tareas se hacen solas · digitalizar = la información fluye y se aprovecha.</strong></p>
+<ul>
+<li><strong>Automatizar</strong> — las tareas se hacen solas.</li>
+<li><strong>Digitalizar</strong> — la información fluye y se aprovecha.</li>
+</ul>
 <h3>Qué gana la empresa</h3>
-<p>Menos costes · más eficiencia · menos tiempo · más calidad · innova más rápido · reacciona mejor al mercado → <strong>más competitiva</strong>.</p>
+<ul>
+<li>Menos costes.</li>
+<li>Más eficiencia.</li>
+<li>Menos tiempo.</li>
+<li>Más calidad.</li>
+<li>Innova más rápido.</li>
+<li>Reacciona mejor al mercado → <strong>más competitiva</strong>.</li>
+</ul>
 <h3>IT vs OT</h3>
 <div class="tbl"><table>
 <thead>
@@ -228,16 +259,30 @@
 </tr>
 </tbody>
 </table></div>
+<h4>Convergencia IT/OT</h4>
 <ul>
-<li><strong>Convergencia IT/OT</strong> = conectar los dos mundos. Es la base de la <strong>Industria 4.0</strong>.</li>
-<li>Ejemplo de clase: un sensor de temperatura (OT) avisa a un sistema de análisis (IT) que predice el fallo <strong>antes</strong> de que pase.</li>
-<li>Gana: detectar problemas antes · menos paradas · decidir más rápido.</li>
-<li>Pierde: la OT queda expuesta a ataques → <a href="#05-iot-y-seguridad-ot">05 IoT y seguridad OT</a>.</li>
+<li><strong>Convergencia IT/OT</strong> — conectar los dos mundos. Es la base de la <strong>Industria 4.0</strong>.</li>
+<li><strong>Ejemplo de clase</strong> — un sensor de temperatura (OT) avisa a un sistema de análisis (IT) que predice el fallo <strong>antes</strong> de que pase.</li>
+<li><strong>Gana</strong> — detectar problemas antes.</li>
+<li><strong>Gana</strong> — menos paradas.</li>
+<li><strong>Gana</strong> — decidir más rápido.</li>
+<li><strong>Pierde</strong> — la OT queda expuesta a ataques → <a href="#05-iot-y-seguridad-ot">05 IoT y seguridad OT</a>.</li>
 </ul>
 <h3>Evolución de la empresa</h3>
-<p><strong>Clásica</strong> (papel, manual) → <strong>Informatizada</strong> (ordenadores aislados) → <strong>Digitalizada</strong> (todo conectado, IT+OT, decide con datos) → <strong>Inteligente</strong> (IA + Big Data + automatización, casi autónoma).</p>
+<ol>
+<li><strong>Clásica</strong> — papel, manual.</li>
+<li><strong>Informatizada</strong> — ordenadores aislados.</li>
+<li><strong>Digitalizada</strong> — todo conectado, IT+OT, decide con datos.</li>
+<li><strong>Inteligente</strong> — IA + Big Data + automatización, casi autónoma.</li>
+</ol>
 <h3>Proyecto del capítulo</h3>
-<p><strong>Mapa digital de la empresa</strong>: elige una empresa (real o inventada), dibuja sus áreas IT y OT y marca qué está digitalizado y qué se podría digitalizar. Entrega: infografía (PowerPoint, Canva, Miro…). Tu plan de Horno Trigal (<a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS y SaaS</a>) sirve de base.</p>
+<ul>
+<li><strong>Mapa digital de la empresa</strong> — elige una empresa (real o inventada).</li>
+<li>Dibuja sus áreas IT y OT.</li>
+<li>Marca qué está digitalizado y qué se podría digitalizar.</li>
+<li><strong>Entrega</strong> — infografía (PowerPoint, Canva, Miro…).</li>
+<li>Tu plan de Horno Trigal (<a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS y SaaS</a>) sirve de base.</li>
+</ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Diferencia entre informatización y digitalización</summary><p>Informatizar = usar ordenadores de forma aislada. Digitalizar = integrar la tecnología en todos los procesos para que la información fluya y se decida con datos.</p>
 </details>
@@ -247,6 +292,8 @@
 </details>
 <details class="callout question"><summary>¿Qué tiene una empresa inteligente que no tenga una digitalizada?</summary><p>IA, Big Data y automatización avanzada: opera casi sola.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#02-revoluciones-industriales">02 Revoluciones industriales</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Digitalizing is not &quot;having computers&quot;: it is <strong>changing how the company produces, manages and decides</strong> using technology.</p>
 </aside>
@@ -333,1423 +380,15 @@
 </details>
 <p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#02-revoluciones-industriales">02 Industrial revolutions</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="02-revoluciones-industriales"><h2><a href="#02-revoluciones-industriales" data-es="02 Revoluciones industriales" data-en="02 Industrial revolutions">02 Revoluciones industriales</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Cada revolución cambia <strong>la energía y la tecnología</strong> con la que se fabrica, y cada vez hay menos persona y más máquina.</p>
+<section class="note" id="chuleta-de-conceptos"><h2><a href="#chuleta-de-conceptos" data-es="Chuleta de conceptos" data-en="Concepts cheat sheet">Chuleta de conceptos</a></h2><div data-l="es"><aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Automatizar</strong> = la tarea se hace sola; <strong>digitalizar</strong> = la información fluye.</li>
+<li><strong>Anonimizar</strong> = ya no es dato personal; <strong>pseudonimizar</strong> = sigue siéndolo.</li>
+<li>Orden: <strong>Mist → Edge → Fog → Cloud</strong>.</li>
+</ul>
 </aside>
+<h3>Digitalizar y OT</h3>
+<h4>Palabras que se confunden</h4>
 <div class="tbl"><table>
-<thead>
-<tr>
-<th></th>
-<th>1.0</th>
-<th>2.0</th>
-<th>3.0</th>
-<th>4.0</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Cuándo</strong></td>
-<td>finales s. XVIII</td>
-<td>finales s. XIX – inicios s. XX</td>
-<td>desde ~1970</td>
-<td>hoy</td>
-</tr>
-<tr>
-<td><strong>Energía</strong></td>
-<td>vapor y carbón</td>
-<td>electricidad y petróleo</td>
-<td>electricidad (y nuclear)</td>
-<td>electricidad y renovables</td>
-</tr>
-<tr>
-<td><strong>Idea</strong></td>
-<td><strong>mecanización</strong>: la máquina sustituye la fuerza humana/animal</td>
-<td><strong>producción en masa</strong>: cadenas de montaje, mucho y barato</td>
-<td><strong>automatización</strong>: electrónica e informática controlan procesos</td>
-<td><strong>conectividad e inteligencia</strong>: fábricas conectadas que deciden solas</td>
-</tr>
-<tr>
-<td><strong>Tecnología</strong></td>
-<td>máquina de vapor, telar mecánico, ferrocarril</td>
-<td>motor eléctrico, cadena de montaje, motor de combustión</td>
-<td>PLC (autómatas), robots, ordenadores</td>
-<td>IoT, IA, Big Data, cloud, sistemas ciberfísicos, cobots</td>
-</tr>
-<tr>
-<td><strong>Automatización</strong></td>
-<td>baja</td>
-<td>media</td>
-<td>alta (tareas concretas)</td>
-<td>muy alta (decide en tiempo real)</td>
-</tr>
-</tbody>
-</table></div>
-<p>Truco para acordarte: <strong>vapor → luz → chip → datos</strong>.</p>
-<h3>Palabras de la 4.0</h3>
-<ul>
-<li><strong>Sistema ciberfísico</strong> — máquina física controlada y conectada por software.</li>
-<li><strong>Cobot</strong> — robot que trabaja <strong>junto</strong> a personas.</li>
-<li><strong>IoT</strong> — cosas físicas conectadas a Internet que mandan datos.</li>
-</ul>
-<h3>Test rápido</h3>
-<details class="callout question"><summary>¿Qué revolución trae la cadena de montaje?</summary><p>La 2.0 (producción en masa).</p>
-</details>
-<details class="callout question"><summary>¿Qué tecnología define la 3.0?</summary><p>Electrónica, informática, PLC y robots (automatización).</p>
-</details>
-<details class="callout question"><summary>Tres tecnologías clave de la 4.0</summary><p>IoT, Big Data, IA (también cloud, sistemas ciberfísicos, cobots).</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalización</a> · Fuente: tu tarea <code>J_matthew</code> (actividad preliminar) · Siguiente: <a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS y SaaS</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Each revolution changes <strong>the energy and the technology</strong> used to manufacture, and each time there is less person and more machine.</p>
-</aside>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th></th>
-<th>1.0</th>
-<th>2.0</th>
-<th>3.0</th>
-<th>4.0</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>When</strong></td>
-<td>late 18th c.</td>
-<td>late 19th – early 20th c.</td>
-<td>since ~1970</td>
-<td>today</td>
-</tr>
-<tr>
-<td><strong>Energy</strong></td>
-<td>steam and coal</td>
-<td>electricity and oil</td>
-<td>electricity (and nuclear)</td>
-<td>electricity and renewables</td>
-</tr>
-<tr>
-<td><strong>Idea</strong></td>
-<td><strong>mechanization</strong>: the machine replaces human/animal strength</td>
-<td><strong>mass production</strong>: assembly lines, a lot and cheap</td>
-<td><strong>automation</strong>: electronics and computing control processes</td>
-<td><strong>connectivity and intelligence</strong>: connected factories that decide by themselves</td>
-</tr>
-<tr>
-<td><strong>Technology</strong></td>
-<td>steam engine, mechanical loom, railway</td>
-<td>electric motor, assembly line, combustion engine</td>
-<td>PLC (controllers), robots, computers</td>
-<td>IoT, AI, Big Data, cloud, cyber-physical systems, cobots</td>
-</tr>
-<tr>
-<td><strong>Automation</strong></td>
-<td>low</td>
-<td>medium</td>
-<td>high (specific tasks)</td>
-<td>very high (decides in real time)</td>
-</tr>
-</tbody>
-</table></div>
-<p>Trick to remember: <strong>steam → light → chip → data</strong>.</p>
-<h3>Words of 4.0</h3>
-<ul>
-<li><strong>Cyber-physical system</strong> — physical machine controlled and connected by software.</li>
-<li><strong>Cobot</strong> — robot that works <strong>alongside</strong> people.</li>
-<li><strong>IoT</strong> — physical things connected to the Internet that send data.</li>
-</ul>
-<h3>Quick test</h3>
-<details class="callout question"><summary>Which revolution brings the assembly line?</summary><p>The 2.0 (mass production).</p>
-</details>
-<details class="callout question"><summary>Which technology defines the 3.0?</summary><p>Electronics, computing, PLC and robots (automation).</p>
-</details>
-<details class="callout question"><summary>Three key technologies of the 4.0</summary><p>IoT, Big Data, AI (also cloud, cyber-physical systems, cobots).</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalization</a> · Source: your assignment <code>J_matthew</code> (preliminary activity) · Next: <a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS and SaaS</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="03-cloud-iaas-paas-y-saas"><h2><a href="#03-cloud-iaas-paas-y-saas" data-es="03 Cloud - IaaS, PaaS y SaaS" data-en="03 Cloud - IaaS, PaaS and SaaS">03 Cloud - IaaS, PaaS y SaaS</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>En la nube <strong>alquilas</strong> lo que necesitas. Cuanto más &quot;aaS&quot;, <strong>menos gestionas tú</strong>.</p>
-</aside>
-<h3>Quién gestiona qué (imagen de clase)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Capa</th>
-<th>On-Site</th>
-<th>IaaS</th>
-<th>PaaS</th>
-<th>SaaS</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Aplicaciones</td>
-<td>tú</td>
-<td>tú</td>
-<td>tú</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Datos</td>
-<td>tú</td>
-<td>tú</td>
-<td>tú</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Herramientas dev / BD</td>
-<td>tú</td>
-<td>tú</td>
-<td>proveedor</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Sistema operativo</td>
-<td>tú</td>
-<td>tú</td>
-<td>proveedor</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Máquinas virtuales</td>
-<td>tú</td>
-<td>proveedor</td>
-<td>proveedor</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Servidores / almacenamiento / red</td>
-<td>tú</td>
-<td>proveedor</td>
-<td>proveedor</td>
-<td>proveedor</td>
-</tr>
-</tbody>
-</table></div>
-<h3>En una línea</h3>
-<ul>
-<li><strong>IaaS</strong> — alquilas la máquina (servidores, red, disco); tú pones el SO y todo lo demás. Ej: Compute Engine, Cloud Storage.</li>
-<li><strong>PaaS</strong> — te dan la plataforma lista; tú solo pones tu código y tus datos. Ej: App Engine, Cloud SQL, BigQuery.</li>
-<li><strong>SaaS</strong> — usas un programa ya hecho; no gestionas nada. Ej: Google Workspace, Holded, TPV en la nube.</li>
-</ul>
-<h3>Tu ejemplo: Horno Trigal (tarea 3)</h3>
-<p>Panadería de Coslada (9 personas, obrador + 2 tiendas): pedidos por WhatsApp en libreta, un PC viejo con todo, backup en un USB.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Necesidad</th>
-<th>Servicio</th>
-<th>Modelo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Correo y documentos</td>
-<td>Google Workspace</td>
-<td>SaaS</td>
-</tr>
-<tr>
-<td>Facturas</td>
-<td>Holded</td>
-<td>SaaS</td>
-</tr>
-<tr>
-<td>Cobrar en tienda</td>
-<td>TPV en la nube</td>
-<td>SaaS</td>
-</tr>
-<tr>
-<td>Web de pedidos</td>
-<td>App Engine</td>
-<td>PaaS</td>
-</tr>
-<tr>
-<td>Base de datos</td>
-<td>Cloud SQL</td>
-<td>PaaS</td>
-</tr>
-<tr>
-<td>Panel de temperaturas</td>
-<td>BigQuery + Looker Studio</td>
-<td>PaaS</td>
-</tr>
-<tr>
-<td>Programa viejo (solo Windows)</td>
-<td>Compute Engine (VM)</td>
-<td>IaaS</td>
-</tr>
-<tr>
-<td>Copias de seguridad</td>
-<td>Cloud Storage</td>
-<td>IaaS</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Región Madrid</strong> (europe-southwest1) → los datos se quedan en España → ayuda con el <strong>RGPD</strong>.</li>
-<li><strong>Migración por fases</strong>: preparar → lo fácil (SaaS) → datos (IaaS) → lo nuevo (PaaS) → revisar. El PC viejo sigue de plan B.</li>
-<li><strong>Ventajas</strong>: acceso desde cualquier sitio · copias automáticas · pagas lo que usas · <strong>escala</strong> sola en Navidad.</li>
-<li><strong>Riesgos y solución</strong>: se cae internet → router 4G + TPV offline · gente que no sabe → formación · gastar de más → alertas de presupuesto · datos personales → región UE + permisos por rol + 2FA.</li>
-</ul>
-<h3>Test rápido</h3>
-<details class="callout question"><summary>En PaaS, ¿qué gestionas tú?</summary><p>Solo tu aplicación y tus datos.</p>
-</details>
-<details class="callout question"><summary>¿Por qué el programa viejo va en IaaS y no en PaaS?</summary><p>Porque solo funciona en Windows: necesitas una máquina virtual con ese SO.</p>
-</details>
-<details class="callout question"><summary>¿Por qué elegir la región de Madrid?</summary><p>Los datos se quedan en la UE/España → más fácil cumplir el RGPD (y menos latencia).</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#04-edge-fog-y-mist">04 Edge, Fog y Mist</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>In the cloud you <strong>rent</strong> what you need. The more &quot;aaS&quot;, the <strong>less you manage yourself</strong>.</p>
-</aside>
-<h3>Who manages what (class image)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>On-Site</th>
-<th>IaaS</th>
-<th>PaaS</th>
-<th>SaaS</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Applications</td>
-<td>tú you</td>
-<td>tú you</td>
-<td>tú you</td>
-<td>proveedor provider</td>
-</tr>
-<tr>
-<td>Data</td>
-<td>tú</td>
-<td>tú</td>
-<td>tú</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Dev tools / DB</td>
-<td>tú</td>
-<td>tú</td>
-<td>proveedor</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Operating system</td>
-<td>tú</td>
-<td>tú</td>
-<td>proveedor</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Virtual machines</td>
-<td>tú</td>
-<td>proveedor</td>
-<td>proveedor</td>
-<td>proveedor</td>
-</tr>
-<tr>
-<td>Servers / storage / network</td>
-<td>tú</td>
-<td>proveedor</td>
-<td>proveedor</td>
-<td>proveedor</td>
-</tr>
-</tbody>
-</table></div>
-<h3>In one line</h3>
-<ul>
-<li><strong>IaaS</strong> — you rent the machine (servers, network, disk); you provide the OS and everything else. E.g.: Compute Engine, Cloud Storage.</li>
-<li><strong>PaaS</strong> — they give you the platform ready; you only provide your code and your data. E.g.: App Engine, Cloud SQL, BigQuery.</li>
-<li><strong>SaaS</strong> — you use a program that is already made; you manage nothing. E.g.: Google Workspace, Holded, cloud POS.</li>
-</ul>
-<h3>Your example: Horno Trigal (assignment 3)</h3>
-<p>Bakery in Coslada (9 people, workshop + 2 shops): orders by WhatsApp in a notebook, one old PC with everything, backup on a USB stick.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Need</th>
-<th>Service</th>
-<th>Model</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Email and documents</td>
-<td>Google Workspace</td>
-<td>SaaS</td>
-</tr>
-<tr>
-<td>Invoices</td>
-<td>Holded</td>
-<td>SaaS</td>
-</tr>
-<tr>
-<td>Taking payments in the shop</td>
-<td>cloud POS</td>
-<td>SaaS</td>
-</tr>
-<tr>
-<td>Ordering website</td>
-<td>App Engine</td>
-<td>PaaS</td>
-</tr>
-<tr>
-<td>Database</td>
-<td>Cloud SQL</td>
-<td>PaaS</td>
-</tr>
-<tr>
-<td>Temperature dashboard</td>
-<td>BigQuery + Looker Studio</td>
-<td>PaaS</td>
-</tr>
-<tr>
-<td>Old program (Windows only)</td>
-<td>Compute Engine (VM)</td>
-<td>IaaS</td>
-</tr>
-<tr>
-<td>Backups</td>
-<td>Cloud Storage</td>
-<td>IaaS</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Madrid region</strong> (europe-southwest1) → the data stays in Spain → helps with the <strong>GDPR (RGPD)</strong>.</li>
-<li><strong>Phased migration</strong>: prepare → the easy part (SaaS) → data (IaaS) → the new stuff (PaaS) → review. The old PC stays as plan B.</li>
-<li><strong>Advantages</strong>: access from anywhere · automatic copies · pay for what you use · <strong>scales</strong> by itself at Christmas.</li>
-<li><strong>Risks and solution</strong>: internet goes down → 4G router + offline POS · people who do not know how → training · overspending → budget alerts · personal data → EU region + permissions by role + 2FA.</li>
-</ul>
-<h3>Quick test</h3>
-<details class="callout question"><summary>In PaaS, what do you manage?</summary><p>Only your application and your data.</p>
-</details>
-<details class="callout question"><summary>Why does the old program go in IaaS and not in PaaS?</summary><p>Because it only works on Windows: you need a virtual machine with that OS.</p>
-</details>
-<details class="callout question"><summary>Why choose the Madrid region?</summary><p>The data stays in the EU/Spain → easier to comply with the GDPR (RGPD) (and less latency).</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#04-edge-fog-y-mist">04 Edge, Fog and Mist</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="04-edge-fog-y-mist"><h2><a href="#04-edge-fog-y-mist" data-es="04 Edge, Fog y Mist" data-en="04 Edge, Fog and Mist">04 Edge, Fog y Mist</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>No mandes <strong>todo</strong> a la nube: procesa <strong>cerca de donde nace el dato</strong>. Más rápido, menos internet, y sigue funcionando sin conexión.</p>
-</aside>
-<h3>Las capas (de más cerca a más lejos del sensor)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Capa</th>
-<th>Dónde está</th>
-<th>Qué hace</th>
-<th>Ejemplo (Horno Trigal)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Mist</strong></td>
-<td>en el propio sensor</td>
-<td>reacciona al instante, sin internet</td>
-<td>la nevera pasa de 5 °C → pita y enciende una luz</td>
-</tr>
-<tr>
-<td><strong>Edge</strong></td>
-<td>en el aparato / controlador</td>
-<td>decide en el momento, sin esperar a la nube</td>
-<td>el controlador del horno ajusta el calor solo</td>
-</tr>
-<tr>
-<td><strong>Fog</strong></td>
-<td>un equipo en el local (pasarela)</td>
-<td>junta datos de muchos sensores, filtra y resume</td>
-<td>una Raspberry Pi manda un resumen cada 15 min y avisa al móvil si hay alarma</td>
-</tr>
-<tr>
-<td><strong>Cloud</strong></td>
-<td>centro de datos lejos</td>
-<td>guarda todo, analiza, gráficas, históricos</td>
-<td>BigQuery + Looker Studio</td>
-</tr>
-</tbody>
-</table></div>
-<h3>Por qué importa</h3>
-<ul>
-<li><strong>Latencia</strong> baja → responde al momento.</li>
-<li><strong>Menos datos</strong> subidos → menos internet y menos coste.</li>
-<li><strong>Funciona sin conexión</strong> → las alarmas siguen aunque se caiga internet.</li>
-<li>Ejemplo de Fog en industria: un equipo en la nave junta los datos de las máquinas y solo manda a la nube avisos y resúmenes.</li>
-</ul>
-<h3>Test rápido</h3>
-<details class="callout question"><summary>¿Por qué es clave el edge computing?</summary><p>Procesa cerca del dato: responde más rápido, gasta menos red y funciona sin internet.</p>
-</details>
-<details class="callout question"><summary>¿Qué capa es una Raspberry Pi que junta los datos de todos los sensores del obrador?</summary><p>Fog.</p>
-</details>
-<details class="callout question"><summary>Ordena de más cerca a más lejos del sensor: Cloud, Fog, Mist, Edge</summary><p>Mist → Edge → Fog → Cloud.</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalización</a> · <a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS y SaaS</a> · Siguiente: <a href="#05-iot-y-seguridad-ot">05 IoT y seguridad OT</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Do not send <strong>everything</strong> to the cloud: process <strong>close to where the data is born</strong>. Faster, less internet, and it keeps working without a connection.</p>
-</aside>
-<h3>The layers (from closest to farthest from the sensor)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Where it is</th>
-<th>What it does</th>
-<th>Example (Horno Trigal)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Mist</strong></td>
-<td>in the sensor itself</td>
-<td>reacts instantly, without internet</td>
-<td>the fridge goes over 5 °C → it beeps and turns on a light</td>
-</tr>
-<tr>
-<td><strong>Edge</strong></td>
-<td>in the device / controller</td>
-<td>decides on the spot, without waiting for the cloud</td>
-<td>the oven controller adjusts the heat by itself</td>
-</tr>
-<tr>
-<td><strong>Fog</strong></td>
-<td>a machine on the premises (gateway)</td>
-<td>gathers data from many sensors, filters and summarizes</td>
-<td>a Raspberry Pi sends a summary every 15 min and alerts the phone if there is an alarm</td>
-</tr>
-<tr>
-<td><strong>Cloud</strong></td>
-<td>data center far away</td>
-<td>stores everything, analyzes, charts, histories</td>
-<td>BigQuery + Looker Studio</td>
-</tr>
-</tbody>
-</table></div>
-<h3>Why it matters</h3>
-<ul>
-<li>Low <strong>latency</strong> → it responds right away.</li>
-<li><strong>Less data</strong> uploaded → less internet and lower cost.</li>
-<li><strong>Works without a connection</strong> → alarms keep working even if the internet goes down.</li>
-<li>Fog example in industry: a machine in the plant gathers the data from the machines and only sends alerts and summaries to the cloud.</li>
-</ul>
-<h3>Quick test</h3>
-<details class="callout question"><summary>Why is edge computing key?</summary><p>It processes close to the data: it responds faster, uses less network and works without internet.</p>
-</details>
-<details class="callout question"><summary>Which layer is a Raspberry Pi that gathers the data from all the sensors in the bakery workshop?</summary><p>Fog.</p>
-</details>
-<details class="callout question"><summary>Order from closest to farthest from the sensor: Cloud, Fog, Mist, Edge</summary><p>Mist → Edge → Fog → Cloud.</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalization</a> · <a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS and SaaS</a> · Next: <a href="#05-iot-y-seguridad-ot">05 IoT and OT security</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="05-iot-y-seguridad-ot"><h2><a href="#05-iot-y-seguridad-ot" data-es="05 IoT y seguridad OT" data-en="05 IoT and OT security">05 IoT y seguridad OT</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Conectar una máquina a Internet la hace <strong>más útil</strong> pero también <strong>atacable desde cualquier sitio</strong>.</p>
-</aside>
-<h3>El caso (octubre 2026, tu actividad)</h3>
-<ul>
-<li>Atacaron el sistema de <strong>frío</strong> de unos <strong>700 supermercados</strong> franceses (de ~10.000) a través de un <strong>proveedor</strong> que gestionaba los equipos (fabricante Danfoss).</li>
-<li>No robaron datos ni cifraron nada: <strong>cambiaron la temperatura</strong> de las cámaras (hasta 50 °C) → daño <strong>físico</strong> → es un ataque a la <strong>OT</strong>.</li>
-</ul>
-<h3>Manual vs digital</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Clásico (termostato + persona)</th>
-<th>Conectado (sensores IoT)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>✓ simple, no se puede atacar desde fuera</td>
-<td>✓ alarmas al momento, registro automático (sanidad), ahorro de energía, todo desde una central, mantenimiento predictivo</td>
-</tr>
-<tr>
-<td>✗ si falla de noche nadie se entera, sin registro</td>
-<td>✗ nuevos riesgos: fallos de software, contraseñas por defecto, equipos sin actualizar, <strong>un ataque tumba muchas tiendas</strong></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Por qué la OT entra en la &quot;superficie de ataque&quot;</h3>
-<ul>
-<li>Antes había que estar <strong>en la tienda</strong> para tocar la nevera; ahora se puede <strong>desde cualquier sitio</strong>.</li>
-<li>Están hechos para <strong>funcionar</strong>, no para ser <strong>seguros</strong>: software viejo, sin actualizar, contraseñas por defecto.</li>
-<li>Si están en la misma red que el resto → <strong>puerta de entrada</strong> a toda la empresa.</li>
-<li>Cuanto más <strong>centralizado</strong> el control, más tiendas caen con un solo ataque.</li>
-</ul>
-<h3>Medidas (súper español)</h3>
-<ul>
-<li><strong>Separar la red OT</strong> de la IT y de la wifi; nada expuesto a Internet; acceso remoto solo por <strong>VPN</strong>.</li>
-<li>Cambiar contraseñas por defecto + <strong>MFA</strong>.</li>
-<li>Actualizar software y <strong>firmware</strong>.</li>
-<li>Límites en el propio equipo (temperatura máxima no cambiable en remoto) + alarmas locales.</li>
-<li>Controlar los accesos de los <strong>proveedores</strong> de mantenimiento.</li>
-<li>Plan para pasar a <strong>control manual</strong> si hay ataque.</li>
-</ul>
-<h3>Procesos de un súper que se pueden digitalizar</h3>
-<p>Aprovisionamiento (ERP) · inventario (código de barras / <strong>RFID</strong>) · refrigeración (sensores IoT) · pago (TPV, NFC, autopago) · pedidos online (web en la nube).</p>
-<h3>Test rápido</h3>
-<details class="callout question"><summary>¿Por qué el ataque de Francia es a la OT y no a la IT?</summary><p>Porque actuaron sobre una máquina real (la temperatura), no sobre datos.</p>
-</details>
-<details class="callout question"><summary>¿Por qué un equipo OT conectado es más vulnerable?</summary><p>Se puede atacar desde cualquier sitio, suele tener software viejo y contraseñas por defecto, y puede abrir la puerta a la red de la empresa.</p>
-</details>
-<details class="callout question"><summary>Tres medidas para proteger el frío de un súper</summary><p>Separar la red OT (VPN para acceso remoto), MFA y cambiar contraseñas por defecto, actualizar firmware (también límites locales y plan manual).</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalización</a> · Va con <a href="ciberseguridad.html#06-defensa-y-navegacion-segura">06 Defensa y navegación segura</a> (Ciberseguridad) · Siguiente: <a href="#06-big-data">06 Big data</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Connecting a machine to the Internet makes it <strong>more useful</strong> but also <strong>attackable from anywhere</strong>.</p>
-</aside>
-<h3>The case (October 2026, your activity)</h3>
-<ul>
-<li>The <strong>cold</strong> system of about <strong>700 French supermarkets</strong> (out of ~10,000) was attacked through a <strong>supplier</strong> that managed the equipment (manufacturer Danfoss).</li>
-<li>They did not steal data or encrypt anything: they <strong>changed the temperature</strong> of the chambers (up to 50 °C) → <strong>physical</strong> damage → it is an attack on the <strong>OT</strong>.</li>
-</ul>
-<h3>Manual vs digital</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Classic (thermostat + person)</th>
-<th>Connected (IoT sensors)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>✓ simple, cannot be attacked from outside</td>
-<td>✓ instant alarms, automatic log (health inspection), energy savings, everything from one center, predictive maintenance</td>
-</tr>
-<tr>
-<td>✗ if it fails at night nobody finds out, no log</td>
-<td>✗ new risks: software failures, default passwords, equipment not updated, <strong>one attack takes down many stores</strong></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Why OT enters the &quot;attack surface&quot;</h3>
-<ul>
-<li>Before you had to be <strong>in the store</strong> to touch the fridge; now it can be done <strong>from anywhere</strong>.</li>
-<li>They are made to <strong>work</strong>, not to be <strong>secure</strong>: old software, not updated, default passwords.</li>
-<li>If they are on the same network as the rest → <strong>entry door</strong> to the whole company.</li>
-<li>The more <strong>centralized</strong> the control, the more stores fall with a single attack.</li>
-</ul>
-<h3>Measures (Spanish supermarket)</h3>
-<ul>
-<li><strong>Separate the OT network</strong> from the IT one and from the wifi; nothing exposed to the Internet; remote access only through <strong>VPN</strong>.</li>
-<li>Change default passwords + <strong>MFA</strong>.</li>
-<li>Update software and <strong>firmware</strong>.</li>
-<li>Limits in the equipment itself (maximum temperature not changeable remotely) + local alarms.</li>
-<li>Control the access of maintenance <strong>suppliers</strong>.</li>
-<li>Plan to switch to <strong>manual control</strong> if there is an attack.</li>
-</ul>
-<h3>Supermarket processes that can be digitalized</h3>
-<p>Procurement (ERP) · inventory (barcode / <strong>RFID</strong>) · refrigeration (IoT sensors) · payment (POS, NFC, self-checkout) · online orders (cloud website).</p>
-<h3>Quick test</h3>
-<details class="callout question"><summary>Why is the France attack on the OT and not on the IT?</summary><p>Because they acted on a real machine (the temperature), not on data.</p>
-</details>
-<details class="callout question"><summary>Why is a connected OT device more vulnerable?</summary><p>It can be attacked from anywhere, it usually has old software and default passwords, and it can open the door to the company network.</p>
-</details>
-<details class="callout question"><summary>Three measures to protect a supermarket's cold chain</summary><p>Separate the OT network (VPN for remote access), MFA and change default passwords, update firmware (also local limits and a manual plan).</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalization</a> · Goes with <a href="ciberseguridad.html#06-defensa-y-navegacion-segura">06 Defense and safe browsing</a> (Cybersecurity) · Next: <a href="#06-big-data">06 Big data</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="06-big-data"><h2><a href="#06-big-data" data-es="06 Big data" data-en="06 Big data">06 Big data</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Big data = <strong>juntar muchísimos datos de muchas fuentes</strong> y usar algoritmos para <strong>sacar conocimiento</strong> que no se veía. No es una tecnología: es una forma de trabajar.</p>
-</aside>
-<p>Fuente: libro <em>Big data, privacidad y protección de datos</em> (Elena Gil, AEPD, 2016)</p>
-<h3>Cómo funciona</h3>
-<p>Fuentes (sensores, GPS, webs, redes sociales, tarjetas, e-mail…) → <strong>Big Data</strong> → <strong>algoritmos</strong> → <strong>conocimiento</strong>.</p>
-<ul>
-<li><strong>Dataficación</strong> — convertir en datos cosas que antes no se medían (dónde estás, tus &quot;likes&quot;, tus amigos).</li>
-<li><strong>Metadatos</strong> — datos sobre los datos (fecha y lugar de una foto).</li>
-<li><strong>Machine learning</strong> — el algoritmo aprende de sus propios resultados.</li>
-</ul>
-<h3>Las 6 V</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>V</th>
-<th>Qué es</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Volumen</strong></td>
-<td>muchísimos datos</td>
-</tr>
-<tr>
-<td><strong>Velocidad</strong></td>
-<td>llegan y se analizan rápido (tiempo real)</td>
-</tr>
-<tr>
-<td><strong>Variedad</strong></td>
-<td>de muchas fuentes y formatos (la más importante)</td>
-</tr>
-<tr>
-<td><strong>Veracidad</strong></td>
-<td>calidad: que los datos sean fiables</td>
-</tr>
-<tr>
-<td><strong>Visualización</strong></td>
-<td>poder entenderlos (gráficas, mapas de calor)</td>
-</tr>
-<tr>
-<td><strong>Valor</strong></td>
-<td>el objetivo: sacar beneficio</td>
-</tr>
-<tr>
-<td>Antes había que &quot;elegir dos&quot; de las 3 primeras; con big data se tienen las tres.</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Cambio de forma de pensar</h3>
-<p>De <strong>&quot;una muestra&quot;</strong> a <strong>&quot;todo&quot;</strong> · de datos <strong>limpios</strong> a <strong>caóticos</strong> · de <strong>causa</strong> a <strong>correlación</strong> (importa <em>qué</em> pasa, no <em>por qué</em>).</p>
-<h3>Beneficios (ejemplos del libro)</h3>
-<ul>
-<li>Amazon recomienda; LinkedIn sugiere contactos.</li>
-<li>Walmart: antes de un huracán se vende mucha más cerveza y Pop Tarts → reponen antes.</li>
-<li>Sanidad (tratamientos personalizados), tráfico, smart cities, turismo con datos de móviles anonimizados.</li>
-<li>Reutilizar datos: los sensores de averías de un parque eólico sirven también para elegir proveedores.</li>
-</ul>
-<h3>Riesgos</h3>
-<ol>
-<li><strong>Conclusiones erróneas que nadie revisa</strong> — <strong>correlación no es causalidad</strong>.
-<ul>
-<li><strong>Error por azar</strong> — cuantas más variables miras, más coincidencias falsas salen.</li>
-<li><strong>Error por confusión</strong> — una tercera variable oculta mueve las dos (cigüeñas y nacimientos suben juntos porque los dos dependen de las cosechas).</li>
-<li>Ejemplos absurdos (Tyler Vigen): el gasto en ciencia de EE. UU. &quot;correlaciona&quot; un 99,8 % con suicidios.</li>
-</ul>
-</li>
-<li><strong>Decisiones automatizadas</strong> — el algoritmo decide (préstamo, diagnóstico) sin persona → hoy lo limita el <strong>art. 22 RGPD</strong> y el <strong>AI Act</strong>.</li>
-<li><strong>Privacidad</strong> — el &quot;talón de Aquiles&quot; → <a href="#07-datos-personales-consentimiento-y-rgpd">07 Datos personales, consentimiento y RGPD</a> y <a href="#08-anonimizacion-y-reidentificacion">08 Anonimización y reidentificación</a>.</li>
-</ol>
-<h3>Test rápido</h3>
-<details class="callout question"><summary>Di las 6 V</summary><p>Volumen, velocidad, variedad, veracidad, visualización y valor.</p>
-</details>
-<details class="callout question"><summary>Error por azar vs error por confusión</summary><p>Azar: pura coincidencia (crece con el nº de variables). Confusión: una tercera variable oculta explica las dos.</p>
-</details>
-<details class="callout question"><summary>¿Qué es la dataficación?</summary><p>Convertir en datos cosas que antes no se medían.</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#07-datos-personales-consentimiento-y-rgpd">07 Datos personales, consentimiento y RGPD</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Big data = <strong>gathering huge amounts of data from many sources</strong> and using algorithms to <strong>extract knowledge</strong> that was not visible. It is not a technology: it is a way of working.</p>
-</aside>
-<p>Source: book <em>Big data, privacidad y protección de datos</em> (Elena Gil, AEPD, 2016)</p>
-<h3>How it works</h3>
-<p>Sources (sensors, GPS, websites, social networks, cards, e-mail…) → <strong>Big Data</strong> → <strong>algorithms</strong> → <strong>knowledge</strong>.</p>
-<ul>
-<li><strong>Datafication</strong> — turning into data things that were not measured before (where you are, your &quot;likes&quot;, your friends).</li>
-<li><strong>Metadata</strong> — data about the data (date and place of a photo).</li>
-<li><strong>Machine learning</strong> — the algorithm learns from its own results.</li>
-</ul>
-<h3>The 6 Vs</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>V</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Volume</strong></td>
-<td>huge amounts of data</td>
-</tr>
-<tr>
-<td><strong>Velocity</strong></td>
-<td>it arrives and is analyzed fast (real time)</td>
-</tr>
-<tr>
-<td><strong>Variety</strong></td>
-<td>from many sources and formats (the most important)</td>
-</tr>
-<tr>
-<td><strong>Veracity</strong></td>
-<td>quality: the data must be reliable</td>
-</tr>
-<tr>
-<td><strong>Visualization</strong></td>
-<td>being able to understand it (charts, heat maps)</td>
-</tr>
-<tr>
-<td><strong>Value</strong></td>
-<td>the goal: getting benefit</td>
-</tr>
-<tr>
-<td>Before, you had to &quot;pick two&quot; of the first 3; with big data you get all three.</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Change in the way of thinking</h3>
-<p>From <strong>&quot;a sample&quot;</strong> to <strong>&quot;everything&quot;</strong> · from <strong>clean</strong> data to <strong>messy</strong> data · from <strong>cause</strong> to <strong>correlation</strong> (what matters is <em>what</em> happens, not <em>why</em>).</p>
-<h3>Benefits (examples from the book)</h3>
-<ul>
-<li>Amazon recommends; LinkedIn suggests contacts.</li>
-<li>Walmart: before a hurricane much more beer and Pop Tarts are sold → they restock earlier.</li>
-<li>Healthcare (personalized treatments), traffic, smart cities, tourism with anonymized mobile data.</li>
-<li>Reusing data: the breakdown sensors of a wind farm also serve to choose suppliers.</li>
-</ul>
-<h3>Risks</h3>
-<ol>
-<li><strong>Wrong conclusions that nobody reviews</strong> — <strong>correlation is not causation</strong>.
-<ul>
-<li><strong>Error by chance</strong> — the more variables you look at, the more false coincidences appear.</li>
-<li><strong>Error by confounding</strong> — a hidden third variable moves both (storks and births go up together because both depend on the harvests).</li>
-<li>Absurd examples (Tyler Vigen): US spending on science &quot;correlates&quot; 99.8 % with suicides.</li>
-</ul>
-</li>
-<li><strong>Automated decisions</strong> — the algorithm decides (loan, diagnosis) without a person → today limited by <strong>art. 22 GDPR (RGPD)</strong> and the <strong>AI Act</strong>.</li>
-<li><strong>Privacy</strong> — the &quot;Achilles heel&quot; → <a href="#07-datos-personales-consentimiento-y-rgpd">07 Personal data, consent and GDPR</a> and <a href="#08-anonimizacion-y-reidentificacion">08 Anonymization and re-identification</a>.</li>
-</ol>
-<h3>Quick test</h3>
-<details class="callout question"><summary>Say the 6 Vs</summary><p>Volume, velocity, variety, veracity, visualization and value.</p>
-</details>
-<details class="callout question"><summary>Error by chance vs error by confounding</summary><p>Chance: pure coincidence (grows with the number of variables). Confounding: a hidden third variable explains both.</p>
-</details>
-<details class="callout question"><summary>What is datafication?</summary><p>Turning into data things that were not measured before.</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#07-datos-personales-consentimiento-y-rgpd">07 Personal data, consent and GDPR</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="07-datos-personales-consentimiento-y-rgpd"><h2><a href="#07-datos-personales-consentimiento-y-rgpd" data-es="07 Datos personales, consentimiento y RGPD" data-en="07 Personal data, consent and GDPR">07 Datos personales, consentimiento y RGPD</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Si un dato permite saber <strong>quién eres</strong> (aunque no diga tu nombre), es <strong>dato personal</strong> y la ley lo protege.</p>
-</aside>
-<aside class="callout warning"><p class="callout-title">El libro es de 2016</p><p>Habla de la &quot;Propuesta de Reglamento&quot;, la Directiva 95/46 y la LOPD 15/1999. <strong>Hoy</strong> rigen el <strong>RGPD</strong> (Reglamento UE 2016/679, aplicable desde el <strong>25 de mayo de 2018</strong>) y en España la <strong>LOPDGDD</strong> (LO 3/2018). El antiguo &quot;GT29&quot; es hoy el <strong>CEPD</strong> (Comité Europeo de Protección de Datos).</p>
-</aside>
-<h3>Dato personal</h3>
-<ul>
-<li><strong>Qué es</strong>: cualquier información sobre una <strong>persona física identificada o identificable</strong>.</li>
-<li>&quot;Cualquier información&quot;: verdadera o falsa, objetiva u opinión, texto, voz, imagen…</li>
-<li><strong>Identificable</strong> ≠ saber el nombre: basta con poder <strong>distinguirte</strong> de los demás (cookie, ID del móvil, voz grabada).</li>
-<li><strong>Datos especiales</strong> (más protegidos): salud, religión, ideología, origen racial, orientación sexual, afiliación sindical (+ genéticos y biométricos en el RGPD).</li>
-<li><strong>Fuera de la ley</strong>: datos de uso doméstico y datos <strong>anónimos de verdad</strong>.</li>
-</ul>
-<h3>Por qué el big data choca con la ley</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Regla</th>
-<th>Choque</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Minimización</strong> (solo los datos necesarios)</td>
-<td>big data quiere <strong>todos</strong></td>
-</tr>
-<tr>
-<td><strong>Finalidad</strong> (usar para lo que dijiste)</td>
-<td>big data <strong>reutiliza</strong> para fines nuevos</td>
-</tr>
-<tr>
-<td><strong>Consentimiento</strong></td>
-<td>nadie sabe al recoger para qué se usará después</td>
-</tr>
-<tr>
-<td><strong>Anonimización</strong></td>
-<td>casi nunca es 100 %</td>
-</tr>
-<tr>
-<td><strong>Decisiones automáticas</strong></td>
-<td>el algoritmo decide sin persona</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Dos fases del big data</strong> (idea de la autora): 1) crear el modelo con datos pseudónimos (poco riesgo) · 2) <strong>aplicarlo a una persona</strong> concreta (ahí está el riesgo: discriminación).</p>
-<h3>Consentimiento</h3>
-<ul>
-<li>Una de las <strong>6 bases legales</strong> para tratar datos (art. 6 RGPD).</li>
-<li>Tiene que ser <strong>libre, específico, informado e inequívoco</strong> (declaración o <strong>acción clara</strong>).</li>
-<li><strong>No vale</strong>: el silencio, las casillas premarcadas ni &quot;no hacer nada&quot;.</li>
-<li><strong>Explícito</strong> para datos especiales y decisiones automáticas.</li>
-<li><strong>Opt-in</strong> = tienes que aceptar tú · <strong>Opt-out</strong> = está activado y tienes que darte de baja.</li>
-</ul>
-<p><strong>Problemas del consentimiento con big data</strong>:</p>
-<ul>
-<li>Nadie lee las políticas (leerlas todas costaría ~781.000 M$/año en EE. UU.).</li>
-<li>&quot;Cheque en blanco&quot;: el uso futuro no se conoce.</li>
-<li><strong>Tiranía de la minoría</strong>: con los datos de unos pocos se adivina lo de todos (Target predice embarazos por la cesta; &quot;Gaydar&quot; deduce la orientación por los amigos).</li>
-<li>Ejemplo real: papeleras de Londres (2012) que leían la MAC de los móviles → retiradas.</li>
-</ul>
-<h3>Lo que ya es ley (antes era &quot;propuesta&quot;)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Derecho / obligación</th>
-<th>Artículo RGPD</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Acceso, rectificación, <strong>supresión (&quot;olvido&quot;)</strong>, oposición, limitación, <strong>portabilidad</strong> (antes &quot;ARCO&quot;)</td>
-<td>arts. 15-22</td>
-</tr>
-<tr>
-<td>No ser objeto de <strong>decisiones solo automáticas</strong> (perfiles incluidos)</td>
-<td>art. 22</td>
-</tr>
-<tr>
-<td><strong>Privacidad desde el diseño y por defecto</strong></td>
-<td>art. 25</td>
-</tr>
-<tr>
-<td><strong>Responsabilidad proactiva</strong>: demostrar que cumples</td>
-<td>art. 5.2</td>
-</tr>
-<tr>
-<td>Informar sobre la lógica de los perfiles</td>
-<td>arts. 13-15</td>
-</tr>
-<tr>
-<td>Y para la IA: <strong>AI Act</strong> (Reglamento UE 2024/1689), en vigor desde agosto de 2024 por fases.</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Diseño</strong> = la privacidad se mete desde el principio del proyecto.</li>
-<li><strong>Por defecto</strong> = la configuración inicial es la más protectora.</li>
-<li><strong>Perfil</strong> = clasificarte por lo que se ve para adivinar lo que no se ve (ej.: fumador → más riesgo para la aseguradora).</li>
-</ul>
-<h3>Test rápido</h3>
-<details class="callout question"><summary>¿Una cookie es dato personal?</summary><p>Puede serlo: si permite distinguir a una persona, sí.</p>
-</details>
-<details class="callout question"><summary>Cuatro requisitos del consentimiento</summary><p>Libre, específico, informado e inequívoco.</p>
-</details>
-<details class="callout question"><summary>¿Qué es la &quot;tiranía de la minoría&quot;?</summary><p>Con los datos de quienes sí consienten se infieren los de quienes no.</p>
-</details>
-<details class="callout question"><summary>Privacidad desde el diseño vs por defecto</summary><p>Diseño: pensada desde el inicio. Por defecto: los ajustes de fábrica son los más privados.</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#08-anonimizacion-y-reidentificacion">08 Anonimización y reidentificación</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>If a piece of data lets you know <strong>who you are</strong> (even if it does not say your name), it is <strong>personal data</strong> and the law protects it.</p>
-</aside>
-<aside class="callout warning"><p class="callout-title">The book is from 2016</p><p>It talks about the &quot;Proposed Regulation&quot;, Directive 95/46 and LOPD 15/1999. <strong>Today</strong> the <strong>RGPD (GDPR)</strong> applies (EU Regulation 2016/679, applicable since <strong>25 May 2018</strong>) and in Spain the <strong>LOPDGDD</strong> (LO 3/2018). The old &quot;GT29&quot; (Article 29 Working Party) is today the <strong>CEPD</strong> (European Data Protection Board).</p>
-</aside>
-<h3>Personal data</h3>
-<ul>
-<li><strong>What it is</strong>: any information about an <strong>identified or identifiable natural person</strong>.</li>
-<li>&quot;Any information&quot;: true or false, objective or opinion, text, voice, image…</li>
-<li><strong>Identifiable</strong> ≠ knowing the name: it is enough to be able to <strong>tell you apart</strong> from others (cookie, phone ID, recorded voice).</li>
-<li><strong>Special data</strong> (more protected): health, religion, ideology, racial origin, sexual orientation, union membership (+ genetic and biometric in the GDPR).</li>
-<li><strong>Outside the law</strong>: data for household use and truly <strong>anonymous</strong> data.</li>
-</ul>
-<h3>Why big data clashes with the law</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Rule</th>
-<th>Clash</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Minimization</strong> (only the necessary data)</td>
-<td>big data wants <strong>all of it</strong></td>
-</tr>
-<tr>
-<td><strong>Purpose</strong> (use it for what you said)</td>
-<td>big data <strong>reuses</strong> it for new purposes</td>
-</tr>
-<tr>
-<td><strong>Consent</strong></td>
-<td>nobody knows when collecting what it will be used for later</td>
-</tr>
-<tr>
-<td><strong>Anonymization</strong></td>
-<td>it is almost never 100 %</td>
-</tr>
-<tr>
-<td><strong>Automated decisions</strong></td>
-<td>the algorithm decides without a person</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Two phases of big data</strong> (the author's idea): 1) create the model with pseudonymous data (low risk) · 2) <strong>apply it to a specific person</strong> (that is where the risk is: discrimination).</p>
-<h3>Consent</h3>
-<ul>
-<li>One of the <strong>6 legal bases</strong> for processing data (art. 6 GDPR).</li>
-<li>It must be <strong>free, specific, informed and unambiguous</strong> (statement or <strong>clear action</strong>).</li>
-<li><strong>Not valid</strong>: silence, pre-ticked boxes or &quot;doing nothing&quot;.</li>
-<li><strong>Explicit</strong> for special data and automated decisions.</li>
-<li><strong>Opt-in</strong> = you have to accept · <strong>Opt-out</strong> = it is turned on and you have to unsubscribe.</li>
-</ul>
-<p><strong>Problems of consent with big data</strong>:</p>
-<ul>
-<li>Nobody reads the policies (reading them all would cost ~781,000 M$/year in the US).</li>
-<li>&quot;Blank check&quot;: future use is not known.</li>
-<li><strong>Tyranny of the minority</strong>: with the data of a few you guess the data of everyone (Target predicts pregnancies from the shopping basket; &quot;Gaydar&quot; deduces orientation from friends).</li>
-<li>Real example: London bins (2012) that read the MAC of phones → removed.</li>
-</ul>
-<h3>What is already law (before it was a &quot;proposal&quot;)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Right / obligation</th>
-<th>GDPR article</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Access, rectification, <strong>erasure (&quot;right to be forgotten&quot;)</strong>, objection, restriction, <strong>portability</strong> (before &quot;ARCO&quot;)</td>
-<td>arts. 15-22</td>
-</tr>
-<tr>
-<td>Not to be subject to <strong>solely automated decisions</strong> (profiles included)</td>
-<td>art. 22</td>
-</tr>
-<tr>
-<td><strong>Privacy by design and by default</strong></td>
-<td>art. 25</td>
-</tr>
-<tr>
-<td><strong>Accountability</strong>: show that you comply</td>
-<td>art. 5.2</td>
-</tr>
-<tr>
-<td>Inform about the logic of profiles</td>
-<td>arts. 13-15</td>
-</tr>
-<tr>
-<td>And for AI: <strong>AI Act</strong> (EU Regulation 2024/1689), in force since August 2024 in phases.</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Design</strong> = privacy is built in from the start of the project.</li>
-<li><strong>By default</strong> = the initial configuration is the most protective one.</li>
-<li><strong>Profile</strong> = classifying you by what can be seen to guess what cannot be seen (e.g.: smoker → more risk for the insurer).</li>
-</ul>
-<h3>Quick test</h3>
-<details class="callout question"><summary>Is a cookie personal data?</summary><p>It can be: if it lets you tell one person apart, yes.</p>
-</details>
-<details class="callout question"><summary>Four requirements of consent</summary><p>Free, specific, informed and unambiguous.</p>
-</details>
-<details class="callout question"><summary>What is the &quot;tyranny of the minority&quot;?</summary><p>With the data of those who do consent, the data of those who do not is inferred.</p>
-</details>
-<details class="callout question"><summary>Privacy by design vs by default</summary><p>Design: thought out from the start. By default: the factory settings are the most private.</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#08-anonimizacion-y-reidentificacion">08 Anonymization and re-identification</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="08-anonimizacion-y-reidentificacion"><h2><a href="#08-anonimizacion-y-reidentificacion" data-es="08 Anonimización y reidentificación" data-en="08 Anonymization and re-identification">08 Anonimización y reidentificación</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Quitar el nombre <strong>no</strong> hace anónimo un dato: cruzándolo con otra fuente se puede saber quién eres.</p>
-</aside>
-<h3>Anonimizar vs pseudonimizar</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th></th>
-<th>Anonimizar</th>
-<th>Pseudonimizar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Qué es</td>
-<td>que ya <strong>nadie</strong> pueda saber quién es</td>
-<td>cambiar el nombre por un <strong>código o alias</strong></td>
-</tr>
-<tr>
-<td>¿Sigue siendo dato personal?</td>
-<td><strong>No</strong> (sale de la ley)</td>
-<td><strong>Sí</strong> (art. 4.5 y considerando 26 RGPD)</td>
-</tr>
-<tr>
-<td>Ejemplo</td>
-<td>&quot;2 mujeres con problemas respiratorios&quot;</td>
-<td>&quot;Paciente 17556639&quot;</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Anonimato absoluto</strong> (riesgo cero) casi nunca existe → se acepta el <strong>funcional</strong> (riesgo insignificante).</li>
-<li>Frase del libro (Ohm): los datos son <strong>útiles o perfectamente anónimos, nunca las dos cosas</strong>.</li>
-</ul>
-<h3>Casos famosos de reidentificación</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Caso</th>
-<th>Qué pasó</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>AOL (2006)</strong></td>
-<td>publicó 20 M de búsquedas &quot;anónimas&quot; con códigos → el NYT identificó a Thelma Arnold, 62 años</td>
-</tr>
-<tr>
-<td><strong>Gobernador Weld (Massachusetts)</strong></td>
-<td>Sweeney cruzó datos médicos con el censo electoral (20 $) usando <strong>CP + fecha de nacimiento + sexo</strong></td>
-</tr>
-<tr>
-<td><strong>87 %</strong></td>
-<td>de los estadounidenses son únicos con ese trío (CP + fecha + sexo)</td>
-</tr>
-<tr>
-<td><strong>Netflix (2006)</strong></td>
-<td>valoraciones &quot;anónimas&quot; cruzadas con IMDb → identifican usuarios; con 6 películas raras, al 84 %</td>
-</tr>
-<tr>
-<td><strong>Twitter + Flickr</strong></td>
-<td>cruzando amistades reidentificaron a 1/3 de los usuarios</td>
-</tr>
-<tr>
-<td><strong>Huella del navegador</strong></td>
-<td>tu navegador puede ser único entre millones (web de la EFF &quot;Cover Your Tracks&quot;)</td>
-</tr>
-</tbody>
-</table></div>
-<h3>Qué NO debe permitir un fichero anónimo (GT29 / hoy CEPD)</h3>
-<ul>
-<li><strong>Singularizar</strong> — aislar a una persona.</li>
-<li><strong>Asociar</strong> — unir dos datos de la misma persona.</li>
-<li><strong>Inferir</strong> — deducir un dato nuevo de otros.
-(La autora critica que prohibir asociar e inferir deja los datos casi inútiles.)</li>
-</ul>
-<h3>Técnicas</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Técnica</th>
-<th>Qué hace</th>
-<th>Ejemplo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Suprimir</strong></td>
-<td>borrar identificadores</td>
-<td>quitar nombre y DNI</td>
-</tr>
-<tr>
-<td><strong>Randomizar</strong></td>
-<td>meter &quot;ruido&quot; o mezclar valores</td>
-<td>alturas ±5 cm</td>
-</tr>
-<tr>
-<td><strong>Generalizar</strong></td>
-<td>cambiar la escala</td>
-<td>año en vez de fecha, CP <code>021**</code></td>
-</tr>
-<tr>
-<td><strong>Agregar</strong></td>
-<td>dar solo estadísticas</td>
-<td>&quot;2 mujeres con X&quot;</td>
-</tr>
-<tr>
-<td><strong>k-anonimato</strong></td>
-<td>que al menos <strong>k</strong> personas compartan los mismos valores</td>
-<td>k=5 → te confundes con 4 más</td>
-</tr>
-<tr>
-<td><strong>Privacidad diferencial</strong></td>
-<td>estar en la base no te añade riesgo</td>
-<td>ruido matemático en los resultados</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Adversario motivado</strong> — el atacante &quot;tipo&quot;: competente, usa fuentes públicas, sin hackear. Se anonimiza pensando en él.</li>
-<li>Reidentificar a alguien sin permiso = obtener datos de forma <strong>ilegal</strong> (multa).</li>
-</ul>
-<h3>Test rápido</h3>
-<details class="callout question"><summary>¿Pseudonimizar es anonimizar?</summary><p>No. Siguen siendo datos personales y se puede reidentificar (caso AOL).</p>
-</details>
-<details class="callout question"><summary>¿Qué trío identifica al 87 % de los estadounidenses?</summary><p>Código postal + fecha de nacimiento + sexo.</p>
-</details>
-<details class="callout question"><summary>Randomizar vs generalizar</summary><p>Randomizar cambia el valor (ruido); generalizar cambia la escala (año en vez de fecha).</p>
-</details>
-<details class="callout question"><summary>¿Qué es el k-anonimato?</summary><p>Que al menos k personas tengan los mismos valores; a más k, más privacidad.</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#09-big-data-e-ia-en-salud">09 Big data e IA en salud</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Removing the name does <strong>not</strong> make data anonymous: by crossing it with another source you can find out who you are.</p>
-</aside>
-<h3>Anonymizing vs pseudonymizing</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th></th>
-<th>Anonymizing</th>
-<th>Pseudonymizing</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>What it is</td>
-<td><strong>nobody</strong> can know who it is anymore</td>
-<td>changing the name to a <strong>code or alias</strong></td>
-</tr>
-<tr>
-<td>Is it still personal data?</td>
-<td><strong>No</strong> (it leaves the law)</td>
-<td><strong>Yes</strong> (art. 4.5 and recital 26 GDPR (RGPD))</td>
-</tr>
-<tr>
-<td>Example</td>
-<td>&quot;2 women with breathing problems&quot;</td>
-<td>&quot;Patient 17556639&quot;</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Absolute anonymity</strong> (zero risk) almost never exists → <strong>functional</strong> anonymity (insignificant risk) is accepted.</li>
-<li>Quote from the book (Ohm): data can be <strong>useful or perfectly anonymous, never both</strong>.</li>
-</ul>
-<h3>Famous re-identification cases</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Case</th>
-<th>What happened</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>AOL (2006)</strong></td>
-<td>published 20 M &quot;anonymous&quot; searches with codes → the NYT identified Thelma Arnold, 62 years old</td>
-</tr>
-<tr>
-<td><strong>Governor Weld (Massachusetts)</strong></td>
-<td>Sweeney crossed medical data with the voter registry ($20) using <strong>ZIP code + date of birth + sex</strong></td>
-</tr>
-<tr>
-<td><strong>87 %</strong></td>
-<td>of Americans are unique with that trio (ZIP code + date + sex)</td>
-</tr>
-<tr>
-<td><strong>Netflix (2006)</strong></td>
-<td>&quot;anonymous&quot; ratings crossed with IMDb → users identified; with 6 rare movies, 84 %</td>
-</tr>
-<tr>
-<td><strong>Twitter + Flickr</strong></td>
-<td>by crossing friendships they re-identified 1/3 of the users</td>
-</tr>
-<tr>
-<td><strong>Browser fingerprint</strong></td>
-<td>your browser can be unique among millions (EFF website &quot;Cover Your Tracks&quot;)</td>
-</tr>
-</tbody>
-</table></div>
-<h3>What an anonymous file must NOT allow (GT29 / today CEPD)</h3>
-<ul>
-<li><strong>Singling out</strong> — isolating one person.</li>
-<li><strong>Linking</strong> — joining two pieces of data of the same person.</li>
-<li><strong>Inferring</strong> — deducing a new piece of data from others.
-(The author criticizes that forbidding linking and inferring leaves the data almost useless.)</li>
-</ul>
-<h3>Techniques</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Technique</th>
-<th>What it does</th>
-<th>Example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Suppress</strong></td>
-<td>delete identifiers</td>
-<td>remove name and ID number</td>
-</tr>
-<tr>
-<td><strong>Randomize</strong></td>
-<td>add &quot;noise&quot; or shuffle values</td>
-<td>heights ±5 cm</td>
-</tr>
-<tr>
-<td><strong>Generalize</strong></td>
-<td>change the scale</td>
-<td>year instead of date, ZIP code <code>021**</code></td>
-</tr>
-<tr>
-<td><strong>Aggregate</strong></td>
-<td>give only statistics</td>
-<td>&quot;2 women with X&quot;</td>
-</tr>
-<tr>
-<td><strong>k-anonymity</strong></td>
-<td>at least <strong>k</strong> people share the same values</td>
-<td>k=5 → you blend in with 4 others</td>
-</tr>
-<tr>
-<td><strong>Differential privacy</strong></td>
-<td>being in the database adds no risk for you</td>
-<td>mathematical noise in the results</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Motivated adversary</strong> — the &quot;typical&quot; attacker: competent, uses public sources, without hacking. You anonymize with them in mind.</li>
-<li>Re-identifying someone without permission = obtaining data <strong>illegally</strong> (fine).</li>
-</ul>
-<h3>Quick test</h3>
-<details class="callout question"><summary>Is pseudonymizing the same as anonymizing?</summary><p>No. It is still personal data and it can be re-identified (AOL case).</p>
-</details>
-<details class="callout question"><summary>Which trio identifies 87 % of Americans?</summary><p>ZIP code + date of birth + sex.</p>
-</details>
-<details class="callout question"><summary>Randomizing vs generalizing</summary><p>Randomizing changes the value (noise); generalizing changes the scale (year instead of date).</p>
-</details>
-<details class="callout question"><summary>What is k-anonymity?</summary><p>At least k people have the same values; the higher k, the more privacy.</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#09-big-data-e-ia-en-salud">09 Big data and AI in health</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="09-big-data-e-ia-en-salud"><h2><a href="#09-big-data-e-ia-en-salud" data-es="09 Big data e IA en salud" data-en="09 Big data and AI in health">09 Big data e IA en salud</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Big data + IA pueden dar una medicina <strong>predictiva y personalizada</strong>, pero hay <strong>límites</strong> (sistemas viejos, pocos expertos) y <strong>riesgos</strong> (privacidad, control, discriminación). La IA <strong>ayuda</strong> al médico, <strong>no lo sustituye</strong>.</p>
-</aside>
-<p>Fuente: Leticia Latorre Luna, <em>Límites y riesgos del big data y de la IA en el sector de la salud</em> (Derecho y Salud, 2024)</p>
-<h3>Límites (por qué va lento)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Tipo</th>
-<th>Qué pasa</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Organizativos</strong></td>
-<td>sistemas sanitarios viejos que no comparten la información; poca colaboración pública-privada</td>
-</tr>
-<tr>
-<td><strong>Técnicos</strong></td>
-<td>sistemas mal integrados (datos de mala calidad), casi todo son proyectos piloto</td>
-</tr>
-<tr>
-<td><strong>De mercado</strong></td>
-<td>pocos expertos en big data e IA sanitaria</td>
-</tr>
-</tbody>
-</table></div>
-<p>Ideal según la autora: un <strong>registro central</strong> del Sistema Nacional de Salud con todos los datos del paciente.</p>
-<h3>Riesgos jurídicos</h3>
-<ul>
-<li><strong>Anonimizar no es 100 % seguro</strong> → si se puede reidentificar, sigue siendo dato personal y aplica el RGPD.</li>
-<li><strong>Consentimiento</strong> — el uso futuro no se conoce al recoger el dato (ej.: COVID-19), y hay datos de sensores o fuentes públicas.</li>
-<li><strong>Decisiones automatizadas</strong> sin persona → obligación de transparencia (arts. 13 y 22 RGPD).</li>
-<li><strong>Responsabilidad proactiva</strong> (art. 5.2 RGPD): detectar riesgos, reducirlos y <strong>demostrar</strong> que cumples.</li>
-<li>Datos <strong>no personales</strong> (de máquinas, agregados, anonimizados) → Reglamento UE 2018/1807 (libre circulación en la UE).</li>
-</ul>
-<h3>Medidas de privacidad (tabla de la AEPD)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Medida</th>
-<th>Técnica</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Minimizar / agregar</td>
-<td>anonimización</td>
-</tr>
-<tr>
-<td>Ocultar / separar</td>
-<td>cifrado</td>
-</tr>
-<tr>
-<td>Informar / controlar</td>
-<td>control de acceso</td>
-</tr>
-<tr>
-<td>Cumplir / demostrar</td>
-<td>trazabilidad</td>
-</tr>
-</tbody>
-</table></div>
-<h3>Riesgos éticos</h3>
-<ul>
-<li><strong>Brecha de acceso</strong> — mayores, niños o gente sin recursos se quedan fuera.</li>
-<li><strong>Control excesivo</strong> — el paciente pierde autonomía frente a sanidad y empresas (aseguradoras, bancos).</li>
-<li><strong>Dictadura de datos</strong> — estereotipos y exclusión; la gente se fía más de la máquina que del médico.</li>
-<li><strong>Biomonitorización excesiva</strong> — vigilarte todo el rato te quita poder de decisión.</li>
-<li><strong>Sesgo algorítmico</strong> — el algoritmo discrimina si los datos no representan a todos.</li>
-</ul>
-<h3>Conclusión de la autora</h3>
-<p>Hace falta una <strong>ley específica</strong> de datos de salud con <strong>privacidad desde el diseño</strong>, comités de ética y educación en valores.</p>
-<aside class="callout info"><p class="callout-title">ℹHoy (2026)</p><p>Ya existen el <strong>AI Act</strong> (Reglamento UE 2024/1689; la IA médica suele ser de <strong>alto riesgo</strong>) y el <strong>Espacio Europeo de Datos Sanitarios</strong> (Reglamento UE 2025/327), que se aplica poco a poco.</p>
-</aside>
-<h3>Test rápido</h3>
-<details class="callout question"><summary>Tres tipos de límites del big data en salud</summary><p>Organizativos, técnicos y de mercado.</p>
-</details>
-<details class="callout question"><summary>¿Qué es la responsabilidad proactiva?</summary><p>Detectar riesgos, reducirlos y poder demostrar que cumples el RGPD (art. 5.2).</p>
-</details>
-<details class="callout question"><summary>Relaciona: ocultar/separar → ?</summary><p>Cifrado.</p>
-</details>
-<details class="callout question"><summary>Di dos riesgos éticos</summary><p>Brecha de acceso y control excesivo del paciente (también dictadura de datos, biomonitorización, sesgo).</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalización</a> · <a href="#07-datos-personales-consentimiento-y-rgpd">07 Datos personales, consentimiento y RGPD</a></p>
-</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Big data + AI can give a <strong>predictive and personalized</strong> medicine, but there are <strong>limits</strong> (old systems, few experts) and <strong>risks</strong> (privacy, control, discrimination). AI <strong>helps</strong> the doctor, it <strong>does not replace</strong> them.</p>
-</aside>
-<p>Source: Leticia Latorre Luna, <em>Límites y riesgos del big data y de la IA en el sector de la salud</em> (Derecho y Salud, 2024)</p>
-<h3>Limits (why it is slow)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Type</th>
-<th>What happens</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Organizational</strong></td>
-<td>old health systems that do not share information; little public-private collaboration</td>
-</tr>
-<tr>
-<td><strong>Technical</strong></td>
-<td>badly integrated systems (poor quality data), almost everything is pilot projects</td>
-</tr>
-<tr>
-<td><strong>Market</strong></td>
-<td>few experts in healthcare big data and AI</td>
-</tr>
-</tbody>
-</table></div>
-<p>Ideal according to the author: a <strong>central registry</strong> of the National Health System (Sistema Nacional de Salud) with all of the patient's data.</p>
-<h3>Legal risks</h3>
-<ul>
-<li><strong>Anonymizing is not 100 % safe</strong> → if it can be re-identified, it is still personal data and the GDPR (RGPD) applies.</li>
-<li><strong>Consent</strong> — future use is not known when the data is collected (e.g.: COVID-19), and there is data from sensors or public sources.</li>
-<li><strong>Automated decisions</strong> without a person → transparency obligation (arts. 13 and 22 GDPR).</li>
-<li><strong>Accountability</strong> (art. 5.2 GDPR): detect risks, reduce them and <strong>show</strong> that you comply.</li>
-<li><strong>Non-personal</strong> data (from machines, aggregated, anonymized) → EU Regulation 2018/1807 (free flow in the EU).</li>
-</ul>
-<h3>Privacy measures (AEPD table)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Measure</th>
-<th>Technique</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Minimize / aggregate</td>
-<td>anonymization</td>
-</tr>
-<tr>
-<td>Hide / separate</td>
-<td>encryption</td>
-</tr>
-<tr>
-<td>Inform / control</td>
-<td>access control</td>
-</tr>
-<tr>
-<td>Comply / show</td>
-<td>traceability</td>
-</tr>
-</tbody>
-</table></div>
-<h3>Ethical risks</h3>
-<ul>
-<li><strong>Access gap</strong> — older people, children or people without resources are left out.</li>
-<li><strong>Excessive control</strong> — the patient loses autonomy in front of the health system and companies (insurers, banks).</li>
-<li><strong>Data dictatorship</strong> — stereotypes and exclusion; people trust the machine more than the doctor.</li>
-<li><strong>Excessive biomonitoring</strong> — being watched all the time takes away your power to decide.</li>
-<li><strong>Algorithmic bias</strong> — the algorithm discriminates if the data does not represent everyone.</li>
-</ul>
-<h3>The author's conclusion</h3>
-<p>A <strong>specific law</strong> on health data is needed, with <strong>privacy by design</strong>, ethics committees and education in values.</p>
-<aside class="callout info"><p class="callout-title">ℹToday (2026)</p><p>The <strong>AI Act</strong> (EU Regulation 2024/1689; medical AI is usually <strong>high risk</strong>) and the <strong>European Health Data Space</strong> (EU Regulation 2025/327) already exist, and it is being applied gradually.</p>
-</aside>
-<h3>Quick test</h3>
-<details class="callout question"><summary>Three types of limits of big data in health</summary><p>Organizational, technical and market.</p>
-</details>
-<details class="callout question"><summary>What is accountability?</summary><p>Detecting risks, reducing them and being able to show that you comply with the GDPR (art. 5.2).</p>
-</details>
-<details class="callout question"><summary>Match: hide/separate → ?</summary><p>Encryption.</p>
-</details>
-<details class="callout question"><summary>Say two ethical risks</summary><p>Access gap and excessive control of the patient (also data dictatorship, biomonitoring, bias).</p>
-</details>
-<p>Related: <a href="digitalizacion.html">Digitalization</a> · <a href="#07-datos-personales-consentimiento-y-rgpd">07 Personal data, consent and GDPR</a></p>
-</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="chuleta-de-conceptos"><h2><a href="#chuleta-de-conceptos" data-es="Chuleta de conceptos" data-en="Concepts cheat sheet">Chuleta de conceptos</a></h2><div data-l="es"><div class="tbl"><table>
 <thead>
 <tr>
 <th>Concepto</th>
@@ -1773,6 +412,17 @@
 <td>Transformación digital</td>
 <td>cambiar toda la forma de trabajar con tecnología</td>
 </tr>
+</tbody>
+</table></div>
+<h4>IT y OT</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>IT</td>
 <td>tecnología de la <strong>información</strong> (servidores, software, redes)</td>
@@ -1793,6 +443,18 @@
 <td>Sistema ciberfísico</td>
 <td>máquina física controlada por software conectado</td>
 </tr>
+</tbody>
+</table></div>
+<h3>Máquinas y nube</h3>
+<h4>Robots y nube</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Cobot</td>
 <td>robot que trabaja junto a personas</td>
@@ -1813,6 +475,17 @@
 <td>Mist / Edge / Fog / Cloud</td>
 <td>en el sensor / en el aparato / en el local / en el centro de datos</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Seguridad y big data</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Superficie de ataque</td>
 <td>todo lo que un atacante puede intentar tocar</td>
@@ -1833,6 +506,18 @@
 <td>Correlación ≠ causalidad</td>
 <td>que dos cosas vayan juntas no significa que una cause la otra</td>
 </tr>
+</tbody>
+</table></div>
+<h3>Datos personales y RGPD</h3>
+<h4>Errores y datos</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Error por azar / confusión</td>
 <td>coincidencia / tercera variable oculta</td>
@@ -1853,6 +538,17 @@
 <td>Opt-in / opt-out</td>
 <td>aceptas tú / te tienes que dar de baja</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Principios y decisiones</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Minimización</td>
 <td>recoger solo lo necesario</td>
@@ -1873,6 +569,18 @@
 <td>Responsabilidad proactiva</td>
 <td>demostrar que cumples (art. 5.2)</td>
 </tr>
+</tbody>
+</table></div>
+<h3>Anonimización y leyes</h3>
+<h4>Anonimización</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Anonimizar</td>
 <td>nadie puede saber quién es → ya no es dato personal</td>
@@ -1893,6 +601,17 @@
 <td>Privacidad diferencial</td>
 <td>estar en la base no te añade riesgo</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Leyes</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>RGPD</td>
 <td>Reglamento UE 2016/679, aplica desde 25-5-2018</td>
@@ -1911,6 +630,8 @@
 </tr>
 </tbody>
 </table></div>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa la columna de la derecha y di cada definición en voz alta.</p>
+</aside>
 <p>Related: <a href="digitalizacion.html">Digitalización</a></p>
 </div><div data-l="en" lang="en" hidden><div class="tbl"><table>
 <thead>
@@ -2075,6 +796,1601 @@
 </tbody>
 </table></div>
 <p>Related: <a href="digitalizacion.html">Digitalization</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="02-revoluciones-industriales"><h2><a href="#02-revoluciones-industriales" data-es="02 Revoluciones industriales" data-en="02 Industrial revolutions">02 Revoluciones industriales</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Cada revolución cambia <strong>la energía y la tecnología</strong> con la que se fabrica, y cada vez hay menos persona y más máquina.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Truco: <strong>vapor → luz → chip → datos</strong> (1.0 → 2.0 → 3.0 → 4.0).</li>
+<li>1.0 mecanización · 2.0 producción en masa · 3.0 automatización · 4.0 conectividad e inteligencia.</li>
+<li>Palabras de la 4.0: sistema ciberfísico, cobot, IoT.</li>
+</ul>
+</aside>
+<h4>Cuándo y con qué energía</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>1.0</th>
+<th>2.0</th>
+<th>3.0</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cuándo</strong></td>
+<td>finales s. XVIII</td>
+<td>finales s. XIX – inicios s. XX</td>
+<td>desde ~1970</td>
+<td>hoy</td>
+</tr>
+<tr>
+<td><strong>Energía</strong></td>
+<td>vapor y carbón</td>
+<td>electricidad y petróleo</td>
+<td>electricidad (y nuclear)</td>
+<td>electricidad y renovables</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Idea, tecnología y automatización</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>1.0</th>
+<th>2.0</th>
+<th>3.0</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Idea</strong></td>
+<td><strong>mecanización</strong>: la máquina sustituye la fuerza humana/animal</td>
+<td><strong>producción en masa</strong>: cadenas de montaje, mucho y barato</td>
+<td><strong>automatización</strong>: electrónica e informática controlan procesos</td>
+<td><strong>conectividad e inteligencia</strong>: fábricas conectadas que deciden solas</td>
+</tr>
+<tr>
+<td><strong>Tecnología</strong></td>
+<td>máquina de vapor, telar mecánico, ferrocarril</td>
+<td>motor eléctrico, cadena de montaje, motor de combustión</td>
+<td>PLC (autómatas), robots, ordenadores</td>
+<td>IoT, IA, Big Data, cloud, sistemas ciberfísicos, cobots</td>
+</tr>
+<tr>
+<td><strong>Automatización</strong></td>
+<td>baja</td>
+<td>media</td>
+<td>alta (tareas concretas)</td>
+<td>muy alta (decide en tiempo real)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Truco para acordarte: <strong>vapor → luz → chip → datos</strong>.</p>
+<h3>Palabras de la 4.0</h3>
+<ul>
+<li><strong>Sistema ciberfísico</strong> — máquina física controlada y conectada por software.</li>
+<li><strong>Cobot</strong> — robot que trabaja <strong>junto</strong> a personas.</li>
+<li><strong>IoT</strong> — cosas físicas conectadas a Internet que mandan datos.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Qué revolución trae la cadena de montaje?</summary><p>La 2.0 (producción en masa).</p>
+</details>
+<details class="callout question"><summary>¿Qué tecnología define la 3.0?</summary><p>Electrónica, informática, PLC y robots (automatización).</p>
+</details>
+<details class="callout question"><summary>Tres tecnologías clave de la 4.0</summary><p>IoT, Big Data, IA (también cloud, sistemas ciberfísicos, cobots).</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa la tabla y escribe de memoria energía e idea de las 4 revoluciones.</p>
+</aside>
+<p>Related: <a href="digitalizacion.html">Digitalización</a> · Fuente: tu tarea <code>J_matthew</code> (actividad preliminar) · Siguiente: <a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS y SaaS</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Each revolution changes <strong>the energy and the technology</strong> used to manufacture, and each time there is less person and more machine.</p>
+</aside>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>1.0</th>
+<th>2.0</th>
+<th>3.0</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>When</strong></td>
+<td>late 18th c.</td>
+<td>late 19th – early 20th c.</td>
+<td>since ~1970</td>
+<td>today</td>
+</tr>
+<tr>
+<td><strong>Energy</strong></td>
+<td>steam and coal</td>
+<td>electricity and oil</td>
+<td>electricity (and nuclear)</td>
+<td>electricity and renewables</td>
+</tr>
+<tr>
+<td><strong>Idea</strong></td>
+<td><strong>mechanization</strong>: the machine replaces human/animal strength</td>
+<td><strong>mass production</strong>: assembly lines, a lot and cheap</td>
+<td><strong>automation</strong>: electronics and computing control processes</td>
+<td><strong>connectivity and intelligence</strong>: connected factories that decide by themselves</td>
+</tr>
+<tr>
+<td><strong>Technology</strong></td>
+<td>steam engine, mechanical loom, railway</td>
+<td>electric motor, assembly line, combustion engine</td>
+<td>PLC (controllers), robots, computers</td>
+<td>IoT, AI, Big Data, cloud, cyber-physical systems, cobots</td>
+</tr>
+<tr>
+<td><strong>Automation</strong></td>
+<td>low</td>
+<td>medium</td>
+<td>high (specific tasks)</td>
+<td>very high (decides in real time)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trick to remember: <strong>steam → light → chip → data</strong>.</p>
+<h3>Words of 4.0</h3>
+<ul>
+<li><strong>Cyber-physical system</strong> — physical machine controlled and connected by software.</li>
+<li><strong>Cobot</strong> — robot that works <strong>alongside</strong> people.</li>
+<li><strong>IoT</strong> — physical things connected to the Internet that send data.</li>
+</ul>
+<h3>Quick test</h3>
+<details class="callout question"><summary>Which revolution brings the assembly line?</summary><p>The 2.0 (mass production).</p>
+</details>
+<details class="callout question"><summary>Which technology defines the 3.0?</summary><p>Electronics, computing, PLC and robots (automation).</p>
+</details>
+<details class="callout question"><summary>Three key technologies of the 4.0</summary><p>IoT, Big Data, AI (also cloud, cyber-physical systems, cobots).</p>
+</details>
+<p>Related: <a href="digitalizacion.html">Digitalization</a> · Source: your assignment <code>J_matthew</code> (preliminary activity) · Next: <a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS and SaaS</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="03-cloud-iaas-paas-y-saas"><h2><a href="#03-cloud-iaas-paas-y-saas" data-es="03 Cloud - IaaS, PaaS y SaaS" data-en="03 Cloud - IaaS, PaaS and SaaS">03 Cloud - IaaS, PaaS y SaaS</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>En la nube <strong>alquilas</strong> lo que necesitas. Cuanto más &quot;aaS&quot;, <strong>menos gestionas tú</strong>.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>IaaS</strong> = alquilas la máquina; <strong>PaaS</strong> = pones solo código y datos; <strong>SaaS</strong> = usas un programa hecho.</li>
+<li>En PaaS gestionas solo tu aplicación y tus datos.</li>
+<li>Horno Trigal: SaaS para lo fácil, PaaS para lo nuevo, IaaS para el programa viejo y las copias.</li>
+</ul>
+</aside>
+<h3>Quién gestiona qué (imagen de clase)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>On-Site</th>
+<th>IaaS</th>
+<th>PaaS</th>
+<th>SaaS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicaciones</td>
+<td>tú</td>
+<td>tú</td>
+<td>tú</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>tú</td>
+<td>tú</td>
+<td>tú</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Herramientas dev / BD</td>
+<td>tú</td>
+<td>tú</td>
+<td>proveedor</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Sistema operativo</td>
+<td>tú</td>
+<td>tú</td>
+<td>proveedor</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Máquinas virtuales</td>
+<td>tú</td>
+<td>proveedor</td>
+<td>proveedor</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Servidores / almacenamiento / red</td>
+<td>tú</td>
+<td>proveedor</td>
+<td>proveedor</td>
+<td>proveedor</td>
+</tr>
+</tbody>
+</table></div>
+<h3>En una línea</h3>
+<ul>
+<li><strong>IaaS</strong> — alquilas la máquina (servidores, red, disco); tú pones el SO y todo lo demás.</li>
+<li><strong>IaaS, ejemplos</strong> — Compute Engine, Cloud Storage.</li>
+<li><strong>PaaS</strong> — te dan la plataforma lista; tú solo pones tu código y tus datos.</li>
+<li><strong>PaaS, ejemplos</strong> — App Engine, Cloud SQL, BigQuery.</li>
+<li><strong>SaaS</strong> — usas un programa ya hecho; no gestionas nada.</li>
+<li><strong>SaaS, ejemplos</strong> — Google Workspace, Holded, TPV en la nube.</li>
+</ul>
+<h3>Tu ejemplo: Horno Trigal (tarea 3)</h3>
+<ul>
+<li><strong>El negocio</strong> — panadería de Coslada (9 personas, obrador + 2 tiendas).</li>
+<li><strong>Problema actual</strong> — pedidos por WhatsApp en libreta, un PC viejo con todo, backup en un USB.</li>
+</ul>
+<h4>SaaS y PaaS</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Servicio</th>
+<th>Modelo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correo y documentos</td>
+<td>Google Workspace</td>
+<td>SaaS</td>
+</tr>
+<tr>
+<td>Facturas</td>
+<td>Holded</td>
+<td>SaaS</td>
+</tr>
+<tr>
+<td>Cobrar en tienda</td>
+<td>TPV en la nube</td>
+<td>SaaS</td>
+</tr>
+<tr>
+<td>Web de pedidos</td>
+<td>App Engine</td>
+<td>PaaS</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>Cloud SQL</td>
+<td>PaaS</td>
+</tr>
+<tr>
+<td>Panel de temperaturas</td>
+<td>BigQuery + Looker Studio</td>
+<td>PaaS</td>
+</tr>
+</tbody>
+</table></div>
+<h4>IaaS</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Servicio</th>
+<th>Modelo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programa viejo (solo Windows)</td>
+<td>Compute Engine (VM)</td>
+<td>IaaS</td>
+</tr>
+<tr>
+<td>Copias de seguridad</td>
+<td>Cloud Storage</td>
+<td>IaaS</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Decisiones del plan</h4>
+<ul>
+<li><strong>Región Madrid</strong> (europe-southwest1) — los datos se quedan en España → ayuda con el <strong>RGPD</strong>.</li>
+<li><strong>Migración por fases</strong> — 1. preparar → 2. lo fácil (SaaS) → 3. datos (IaaS) → 4. lo nuevo (PaaS) → 5. revisar.</li>
+<li><strong>Plan B</strong> — el PC viejo sigue de respaldo.</li>
+</ul>
+<h4>Ventajas</h4>
+<ul>
+<li>Acceso desde cualquier sitio.</li>
+<li>Copias automáticas.</li>
+<li>Pagas lo que usas.</li>
+<li><strong>Escala</strong> sola en Navidad.</li>
+</ul>
+<h4>Riesgos → solución</h4>
+<ul>
+<li>Se cae internet → router 4G + TPV offline.</li>
+<li>Gente que no sabe → formación.</li>
+<li>Gastar de más → alertas de presupuesto.</li>
+<li>Datos personales → región UE + permisos por rol + 2FA.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>En PaaS, ¿qué gestionas tú?</summary><p>Solo tu aplicación y tus datos.</p>
+</details>
+<details class="callout question"><summary>¿Por qué el programa viejo va en IaaS y no en PaaS?</summary><p>Porque solo funciona en Windows: necesitas una máquina virtual con ese SO.</p>
+</details>
+<details class="callout question"><summary>¿Por qué elegir la región de Madrid?</summary><p>Los datos se quedan en la UE/España → más fácil cumplir el RGPD (y menos latencia).</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa la tabla de arriba y di en voz alta qué gestionas tú en IaaS, PaaS y SaaS.</p>
+</aside>
+<p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#04-edge-fog-y-mist">04 Edge, Fog y Mist</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>In the cloud you <strong>rent</strong> what you need. The more &quot;aaS&quot;, the <strong>less you manage yourself</strong>.</p>
+</aside>
+<h3>Who manages what (class image)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>On-Site</th>
+<th>IaaS</th>
+<th>PaaS</th>
+<th>SaaS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applications</td>
+<td>tú you</td>
+<td>tú you</td>
+<td>tú you</td>
+<td>proveedor provider</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>tú</td>
+<td>tú</td>
+<td>tú</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Dev tools / DB</td>
+<td>tú</td>
+<td>tú</td>
+<td>proveedor</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>tú</td>
+<td>tú</td>
+<td>proveedor</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Virtual machines</td>
+<td>tú</td>
+<td>proveedor</td>
+<td>proveedor</td>
+<td>proveedor</td>
+</tr>
+<tr>
+<td>Servers / storage / network</td>
+<td>tú</td>
+<td>proveedor</td>
+<td>proveedor</td>
+<td>proveedor</td>
+</tr>
+</tbody>
+</table></div>
+<h3>In one line</h3>
+<ul>
+<li><strong>IaaS</strong> — you rent the machine (servers, network, disk); you provide the OS and everything else. E.g.: Compute Engine, Cloud Storage.</li>
+<li><strong>PaaS</strong> — they give you the platform ready; you only provide your code and your data. E.g.: App Engine, Cloud SQL, BigQuery.</li>
+<li><strong>SaaS</strong> — you use a program that is already made; you manage nothing. E.g.: Google Workspace, Holded, cloud POS.</li>
+</ul>
+<h3>Your example: Horno Trigal (assignment 3)</h3>
+<p>Bakery in Coslada (9 people, workshop + 2 shops): orders by WhatsApp in a notebook, one old PC with everything, backup on a USB stick.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Service</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email and documents</td>
+<td>Google Workspace</td>
+<td>SaaS</td>
+</tr>
+<tr>
+<td>Invoices</td>
+<td>Holded</td>
+<td>SaaS</td>
+</tr>
+<tr>
+<td>Taking payments in the shop</td>
+<td>cloud POS</td>
+<td>SaaS</td>
+</tr>
+<tr>
+<td>Ordering website</td>
+<td>App Engine</td>
+<td>PaaS</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Cloud SQL</td>
+<td>PaaS</td>
+</tr>
+<tr>
+<td>Temperature dashboard</td>
+<td>BigQuery + Looker Studio</td>
+<td>PaaS</td>
+</tr>
+<tr>
+<td>Old program (Windows only)</td>
+<td>Compute Engine (VM)</td>
+<td>IaaS</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>Cloud Storage</td>
+<td>IaaS</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Madrid region</strong> (europe-southwest1) → the data stays in Spain → helps with the <strong>GDPR (RGPD)</strong>.</li>
+<li><strong>Phased migration</strong>: prepare → the easy part (SaaS) → data (IaaS) → the new stuff (PaaS) → review. The old PC stays as plan B.</li>
+<li><strong>Advantages</strong>: access from anywhere · automatic copies · pay for what you use · <strong>scales</strong> by itself at Christmas.</li>
+<li><strong>Risks and solution</strong>: internet goes down → 4G router + offline POS · people who do not know how → training · overspending → budget alerts · personal data → EU region + permissions by role + 2FA.</li>
+</ul>
+<h3>Quick test</h3>
+<details class="callout question"><summary>In PaaS, what do you manage?</summary><p>Only your application and your data.</p>
+</details>
+<details class="callout question"><summary>Why does the old program go in IaaS and not in PaaS?</summary><p>Because it only works on Windows: you need a virtual machine with that OS.</p>
+</details>
+<details class="callout question"><summary>Why choose the Madrid region?</summary><p>The data stays in the EU/Spain → easier to comply with the GDPR (RGPD) (and less latency).</p>
+</details>
+<p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#04-edge-fog-y-mist">04 Edge, Fog and Mist</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="04-edge-fog-y-mist"><h2><a href="#04-edge-fog-y-mist" data-es="04 Edge, Fog y Mist" data-en="04 Edge, Fog and Mist">04 Edge, Fog y Mist</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>No mandes <strong>todo</strong> a la nube: procesa <strong>cerca de donde nace el dato</strong>. Más rápido, menos internet, y sigue funcionando sin conexión.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Orden de más cerca a más lejos del sensor: <strong>Mist → Edge → Fog → Cloud</strong>.</li>
+<li>Fog = un equipo local que junta datos de muchos sensores (ej. una Raspberry Pi).</li>
+<li>Ventajas: baja latencia, menos datos subidos, funciona sin conexión.</li>
+</ul>
+</aside>
+<h3>Las capas (de más cerca a más lejos del sensor)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Dónde está</th>
+<th>Qué hace</th>
+<th>Ejemplo (Horno Trigal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mist</strong></td>
+<td>en el propio sensor</td>
+<td>reacciona al instante, sin internet</td>
+<td>la nevera pasa de 5 °C → pita y enciende una luz</td>
+</tr>
+<tr>
+<td><strong>Edge</strong></td>
+<td>en el aparato / controlador</td>
+<td>decide en el momento, sin esperar a la nube</td>
+<td>el controlador del horno ajusta el calor solo</td>
+</tr>
+<tr>
+<td><strong>Fog</strong></td>
+<td>un equipo en el local (pasarela)</td>
+<td>junta datos de muchos sensores, filtra y resume</td>
+<td>una Raspberry Pi manda un resumen cada 15 min y avisa al móvil si hay alarma</td>
+</tr>
+<tr>
+<td><strong>Cloud</strong></td>
+<td>centro de datos lejos</td>
+<td>guarda todo, analiza, gráficas, históricos</td>
+<td>BigQuery + Looker Studio</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Por qué importa</h3>
+<ul>
+<li><strong>Latencia</strong> baja → responde al momento.</li>
+<li><strong>Menos datos</strong> subidos → menos internet y menos coste.</li>
+<li><strong>Funciona sin conexión</strong> → las alarmas siguen aunque se caiga internet.</li>
+<li><strong>Ejemplo de Fog en industria</strong> — un equipo en la nave junta los datos de las máquinas.</li>
+<li><strong>Qué sube a la nube</strong> — solo avisos y resúmenes.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Por qué es clave el edge computing?</summary><p>Procesa cerca del dato: responde más rápido, gasta menos red y funciona sin internet.</p>
+</details>
+<details class="callout question"><summary>¿Qué capa es una Raspberry Pi que junta los datos de todos los sensores del obrador?</summary><p>Fog.</p>
+</details>
+<details class="callout question"><summary>Ordena de más cerca a más lejos del sensor: Cloud, Fog, Mist, Edge</summary><p>Mist → Edge → Fog → Cloud.</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria el orden Mist → Edge → Fog → Cloud y un ejemplo de cada capa.</p>
+</aside>
+<p>Related: <a href="digitalizacion.html">Digitalización</a> · <a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS y SaaS</a> · Siguiente: <a href="#05-iot-y-seguridad-ot">05 IoT y seguridad OT</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Do not send <strong>everything</strong> to the cloud: process <strong>close to where the data is born</strong>. Faster, less internet, and it keeps working without a connection.</p>
+</aside>
+<h3>The layers (from closest to farthest from the sensor)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Where it is</th>
+<th>What it does</th>
+<th>Example (Horno Trigal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mist</strong></td>
+<td>in the sensor itself</td>
+<td>reacts instantly, without internet</td>
+<td>the fridge goes over 5 °C → it beeps and turns on a light</td>
+</tr>
+<tr>
+<td><strong>Edge</strong></td>
+<td>in the device / controller</td>
+<td>decides on the spot, without waiting for the cloud</td>
+<td>the oven controller adjusts the heat by itself</td>
+</tr>
+<tr>
+<td><strong>Fog</strong></td>
+<td>a machine on the premises (gateway)</td>
+<td>gathers data from many sensors, filters and summarizes</td>
+<td>a Raspberry Pi sends a summary every 15 min and alerts the phone if there is an alarm</td>
+</tr>
+<tr>
+<td><strong>Cloud</strong></td>
+<td>data center far away</td>
+<td>stores everything, analyzes, charts, histories</td>
+<td>BigQuery + Looker Studio</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Why it matters</h3>
+<ul>
+<li>Low <strong>latency</strong> → it responds right away.</li>
+<li><strong>Less data</strong> uploaded → less internet and lower cost.</li>
+<li><strong>Works without a connection</strong> → alarms keep working even if the internet goes down.</li>
+<li>Fog example in industry: a machine in the plant gathers the data from the machines and only sends alerts and summaries to the cloud.</li>
+</ul>
+<h3>Quick test</h3>
+<details class="callout question"><summary>Why is edge computing key?</summary><p>It processes close to the data: it responds faster, uses less network and works without internet.</p>
+</details>
+<details class="callout question"><summary>Which layer is a Raspberry Pi that gathers the data from all the sensors in the bakery workshop?</summary><p>Fog.</p>
+</details>
+<details class="callout question"><summary>Order from closest to farthest from the sensor: Cloud, Fog, Mist, Edge</summary><p>Mist → Edge → Fog → Cloud.</p>
+</details>
+<p>Related: <a href="digitalizacion.html">Digitalization</a> · <a href="#03-cloud-iaas-paas-y-saas">03 Cloud - IaaS, PaaS and SaaS</a> · Next: <a href="#05-iot-y-seguridad-ot">05 IoT and OT security</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="05-iot-y-seguridad-ot"><h2><a href="#05-iot-y-seguridad-ot" data-es="05 IoT y seguridad OT" data-en="05 IoT and OT security">05 IoT y seguridad OT</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Conectar una máquina a Internet la hace <strong>más útil</strong> pero también <strong>atacable desde cualquier sitio</strong>.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>El ataque de Francia cambió la temperatura de las cámaras: daño <strong>físico</strong> → ataque a la <strong>OT</strong>.</li>
+<li>La OT está hecha para <strong>funcionar</strong>, no para ser <strong>segura</strong>.</li>
+<li>Medidas clave: separar la red OT, VPN, MFA y actualizar firmware.</li>
+</ul>
+</aside>
+<h3>El caso (octubre 2026, tu actividad)</h3>
+<ul>
+<li><strong>Víctimas</strong> — unos <strong>700 supermercados</strong> franceses (de ~10.000), sistema de <strong>frío</strong>.</li>
+<li><strong>Vía de entrada</strong> — un <strong>proveedor</strong> que gestionaba los equipos (fabricante Danfoss).</li>
+<li><strong>Lo que no hicieron</strong> — no robaron datos ni cifraron nada.</li>
+<li><strong>Lo que hicieron</strong> — <strong>cambiaron la temperatura</strong> de las cámaras (hasta 50 °C).</li>
+<li><strong>Por qué es OT</strong> — daño <strong>físico</strong>, no de datos.</li>
+</ul>
+<h3>Manual vs digital</h3>
+<h4>Clásico (termostato + persona)</h4>
+<ul>
+<li>✓ simple.</li>
+<li>✓ no se puede atacar desde fuera.</li>
+<li>✗ si falla de noche nadie se entera.</li>
+<li>✗ sin registro.</li>
+</ul>
+<h4>Conectado (sensores IoT)</h4>
+<ul>
+<li>✓ alarmas al momento.</li>
+<li>✓ registro automático (sanidad).</li>
+<li>✓ ahorro de energía.</li>
+<li>✓ todo desde una central.</li>
+<li>✓ mantenimiento predictivo.</li>
+<li>✗ nuevos riesgos: fallos de software.</li>
+<li>✗ contraseñas por defecto.</li>
+<li>✗ equipos sin actualizar.</li>
+<li>✗ <strong>un ataque tumba muchas tiendas</strong>.</li>
+</ul>
+<h3>Por qué la OT entra en la &quot;superficie de ataque&quot;</h3>
+<ul>
+<li>Antes había que estar <strong>en la tienda</strong> para tocar la nevera; ahora se puede <strong>desde cualquier sitio</strong>.</li>
+<li>Están hechos para <strong>funcionar</strong>, no para ser <strong>seguros</strong>: software viejo, sin actualizar, contraseñas por defecto.</li>
+<li>Si están en la misma red que el resto → <strong>puerta de entrada</strong> a toda la empresa.</li>
+<li>Cuanto más <strong>centralizado</strong> el control, más tiendas caen con un solo ataque.</li>
+</ul>
+<h3>Medidas (súper español)</h3>
+<h4>Red y accesos</h4>
+<ul>
+<li><strong>Separar la red OT</strong> de la IT y de la wifi.</li>
+<li>Nada expuesto a Internet.</li>
+<li>Acceso remoto solo por <strong>VPN</strong>.</li>
+<li>Cambiar contraseñas por defecto + <strong>MFA</strong>.</li>
+<li>Controlar los accesos de los <strong>proveedores</strong> de mantenimiento.</li>
+</ul>
+<h4>Equipos y plan</h4>
+<ul>
+<li>Actualizar software y <strong>firmware</strong>.</li>
+<li>Límites en el propio equipo (temperatura máxima no cambiable en remoto).</li>
+<li>Alarmas locales.</li>
+<li>Plan para pasar a <strong>control manual</strong> si hay ataque.</li>
+</ul>
+<h3>Procesos de un súper que se pueden digitalizar</h3>
+<ul>
+<li><strong>Aprovisionamiento</strong> — ERP.</li>
+<li><strong>Inventario</strong> — código de barras / <strong>RFID</strong>.</li>
+<li><strong>Refrigeración</strong> — sensores IoT.</li>
+<li><strong>Pago</strong> — TPV, NFC, autopago.</li>
+<li><strong>Pedidos online</strong> — web en la nube.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Por qué el ataque de Francia es a la OT y no a la IT?</summary><p>Porque actuaron sobre una máquina real (la temperatura), no sobre datos.</p>
+</details>
+<details class="callout question"><summary>¿Por qué un equipo OT conectado es más vulnerable?</summary><p>Se puede atacar desde cualquier sitio, suele tener software viejo y contraseñas por defecto, y puede abrir la puerta a la red de la empresa.</p>
+</details>
+<details class="callout question"><summary>Tres medidas para proteger el frío de un súper</summary><p>Separar la red OT (VPN para acceso remoto), MFA y cambiar contraseñas por defecto, actualizar firmware (también límites locales y plan manual).</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y escribe 3 medidas para proteger el frío de un súper.</p>
+</aside>
+<p>Related: <a href="digitalizacion.html">Digitalización</a> · Va con <a href="ciberseguridad.html#06-defensa-y-navegacion-segura">06 Defensa y navegación segura</a> (Ciberseguridad) · Siguiente: <a href="#06-big-data">06 Big data</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Connecting a machine to the Internet makes it <strong>more useful</strong> but also <strong>attackable from anywhere</strong>.</p>
+</aside>
+<h3>The case (October 2026, your activity)</h3>
+<ul>
+<li>The <strong>cold</strong> system of about <strong>700 French supermarkets</strong> (out of ~10,000) was attacked through a <strong>supplier</strong> that managed the equipment (manufacturer Danfoss).</li>
+<li>They did not steal data or encrypt anything: they <strong>changed the temperature</strong> of the chambers (up to 50 °C) → <strong>physical</strong> damage → it is an attack on the <strong>OT</strong>.</li>
+</ul>
+<h3>Manual vs digital</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Classic (thermostat + person)</th>
+<th>Connected (IoT sensors)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✓ simple, cannot be attacked from outside</td>
+<td>✓ instant alarms, automatic log (health inspection), energy savings, everything from one center, predictive maintenance</td>
+</tr>
+<tr>
+<td>✗ if it fails at night nobody finds out, no log</td>
+<td>✗ new risks: software failures, default passwords, equipment not updated, <strong>one attack takes down many stores</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Why OT enters the &quot;attack surface&quot;</h3>
+<ul>
+<li>Before you had to be <strong>in the store</strong> to touch the fridge; now it can be done <strong>from anywhere</strong>.</li>
+<li>They are made to <strong>work</strong>, not to be <strong>secure</strong>: old software, not updated, default passwords.</li>
+<li>If they are on the same network as the rest → <strong>entry door</strong> to the whole company.</li>
+<li>The more <strong>centralized</strong> the control, the more stores fall with a single attack.</li>
+</ul>
+<h3>Measures (Spanish supermarket)</h3>
+<ul>
+<li><strong>Separate the OT network</strong> from the IT one and from the wifi; nothing exposed to the Internet; remote access only through <strong>VPN</strong>.</li>
+<li>Change default passwords + <strong>MFA</strong>.</li>
+<li>Update software and <strong>firmware</strong>.</li>
+<li>Limits in the equipment itself (maximum temperature not changeable remotely) + local alarms.</li>
+<li>Control the access of maintenance <strong>suppliers</strong>.</li>
+<li>Plan to switch to <strong>manual control</strong> if there is an attack.</li>
+</ul>
+<h3>Supermarket processes that can be digitalized</h3>
+<p>Procurement (ERP) · inventory (barcode / <strong>RFID</strong>) · refrigeration (IoT sensors) · payment (POS, NFC, self-checkout) · online orders (cloud website).</p>
+<h3>Quick test</h3>
+<details class="callout question"><summary>Why is the France attack on the OT and not on the IT?</summary><p>Because they acted on a real machine (the temperature), not on data.</p>
+</details>
+<details class="callout question"><summary>Why is a connected OT device more vulnerable?</summary><p>It can be attacked from anywhere, it usually has old software and default passwords, and it can open the door to the company network.</p>
+</details>
+<details class="callout question"><summary>Three measures to protect a supermarket's cold chain</summary><p>Separate the OT network (VPN for remote access), MFA and change default passwords, update firmware (also local limits and a manual plan).</p>
+</details>
+<p>Related: <a href="digitalizacion.html">Digitalization</a> · Goes with <a href="ciberseguridad.html#06-defensa-y-navegacion-segura">06 Defense and safe browsing</a> (Cybersecurity) · Next: <a href="#06-big-data">06 Big data</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="06-big-data"><h2><a href="#06-big-data" data-es="06 Big data" data-en="06 Big data">06 Big data</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Big data = <strong>juntar muchísimos datos de muchas fuentes</strong> y usar algoritmos para <strong>sacar conocimiento</strong> que no se veía. No es una tecnología: es una forma de trabajar.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Las <strong>6 V</strong>: volumen, velocidad, variedad, veracidad, visualización, valor.</li>
+<li><strong>Correlación no es causalidad</strong>: error por azar o por confusión.</li>
+<li>El gran riesgo es la privacidad (notas 07 y 08).</li>
+</ul>
+</aside>
+<p>Fuente: libro <em>Big data, privacidad y protección de datos</em> (Elena Gil, AEPD, 2016)</p>
+<h3>Cómo funciona</h3>
+<ul>
+<li><strong>Recorrido</strong> — fuentes (sensores, GPS, webs, redes sociales, tarjetas, e-mail…) → <strong>Big Data</strong> → <strong>algoritmos</strong> → <strong>conocimiento</strong>.</li>
+<li><strong>Dataficación</strong> — convertir en datos cosas que antes no se medían (dónde estás, tus &quot;likes&quot;, tus amigos).</li>
+<li><strong>Metadatos</strong> — datos sobre los datos (fecha y lugar de una foto).</li>
+<li><strong>Machine learning</strong> — el algoritmo aprende de sus propios resultados.</li>
+</ul>
+<h3>Las 6 V</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>V</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volumen</strong></td>
+<td>muchísimos datos</td>
+</tr>
+<tr>
+<td><strong>Velocidad</strong></td>
+<td>llegan y se analizan rápido (tiempo real)</td>
+</tr>
+<tr>
+<td><strong>Variedad</strong></td>
+<td>de muchas fuentes y formatos (la más importante)</td>
+</tr>
+<tr>
+<td><strong>Veracidad</strong></td>
+<td>calidad: que los datos sean fiables</td>
+</tr>
+<tr>
+<td><strong>Visualización</strong></td>
+<td>poder entenderlos (gráficas, mapas de calor)</td>
+</tr>
+<tr>
+<td><strong>Valor</strong></td>
+<td>el objetivo: sacar beneficio</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Antes</strong> — había que &quot;elegir dos&quot; de las 3 primeras.</li>
+<li><strong>Con big data</strong> — se tienen las tres.</li>
+</ul>
+<h3>Cambio de forma de pensar</h3>
+<ul>
+<li>De <strong>&quot;una muestra&quot;</strong> a <strong>&quot;todo&quot;</strong>.</li>
+<li>De datos <strong>limpios</strong> a <strong>caóticos</strong>.</li>
+<li>De <strong>causa</strong> a <strong>correlación</strong> (importa <em>qué</em> pasa, no <em>por qué</em>).</li>
+</ul>
+<h3>Beneficios (ejemplos del libro)</h3>
+<ul>
+<li><strong>Amazon y LinkedIn</strong> — Amazon recomienda; LinkedIn sugiere contactos.</li>
+<li><strong>Walmart</strong> — antes de un huracán se vende mucha más cerveza y Pop Tarts → reponen antes.</li>
+<li><strong>Otros usos</strong> — sanidad (tratamientos personalizados), tráfico, smart cities, turismo con datos de móviles anonimizados.</li>
+<li><strong>Reutilizar datos</strong> — los sensores de averías de un parque eólico sirven también para elegir proveedores.</li>
+</ul>
+<h3>Riesgos</h3>
+<ol>
+<li><strong>Conclusiones erróneas que nadie revisa</strong> — <strong>correlación no es causalidad</strong>.</li>
+<li><strong>Decisiones automatizadas</strong> — el algoritmo decide (préstamo, diagnóstico) sin persona → hoy lo limita el <strong>art. 22 RGPD</strong> y el <strong>AI Act</strong>.</li>
+<li><strong>Privacidad</strong> — el &quot;talón de Aquiles&quot; → <a href="#07-datos-personales-consentimiento-y-rgpd">07 Datos personales, consentimiento y RGPD</a> y <a href="#08-anonimizacion-y-reidentificacion">08 Anonimización y reidentificación</a>.</li>
+</ol>
+<h4>Correlación no es causalidad</h4>
+<ul>
+<li><strong>Error por azar</strong> — cuantas más variables miras, más coincidencias falsas salen.</li>
+<li><strong>Error por confusión</strong> — una tercera variable oculta mueve las dos.</li>
+<li><strong>Ejemplo de confusión</strong> — cigüeñas y nacimientos suben juntos porque los dos dependen de las cosechas.</li>
+<li><strong>Ejemplo absurdo (Tyler Vigen)</strong> — el gasto en ciencia de EE. UU. &quot;correlaciona&quot; un 99,8 % con suicidios.</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>Di las 6 V</summary><p>Volumen, velocidad, variedad, veracidad, visualización y valor.</p>
+</details>
+<details class="callout question"><summary>Error por azar vs error por confusión</summary><p>Azar: pura coincidencia (crece con el nº de variables). Confusión: una tercera variable oculta explica las dos.</p>
+</details>
+<details class="callout question"><summary>¿Qué es la dataficación?</summary><p>Convertir en datos cosas que antes no se medían.</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria las 6 V y una frase para cada una.</p>
+</aside>
+<p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#07-datos-personales-consentimiento-y-rgpd">07 Datos personales, consentimiento y RGPD</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Big data = <strong>gathering huge amounts of data from many sources</strong> and using algorithms to <strong>extract knowledge</strong> that was not visible. It is not a technology: it is a way of working.</p>
+</aside>
+<p>Source: book <em>Big data, privacidad y protección de datos</em> (Elena Gil, AEPD, 2016)</p>
+<h3>How it works</h3>
+<p>Sources (sensors, GPS, websites, social networks, cards, e-mail…) → <strong>Big Data</strong> → <strong>algorithms</strong> → <strong>knowledge</strong>.</p>
+<ul>
+<li><strong>Datafication</strong> — turning into data things that were not measured before (where you are, your &quot;likes&quot;, your friends).</li>
+<li><strong>Metadata</strong> — data about the data (date and place of a photo).</li>
+<li><strong>Machine learning</strong> — the algorithm learns from its own results.</li>
+</ul>
+<h3>The 6 Vs</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>V</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volume</strong></td>
+<td>huge amounts of data</td>
+</tr>
+<tr>
+<td><strong>Velocity</strong></td>
+<td>it arrives and is analyzed fast (real time)</td>
+</tr>
+<tr>
+<td><strong>Variety</strong></td>
+<td>from many sources and formats (the most important)</td>
+</tr>
+<tr>
+<td><strong>Veracity</strong></td>
+<td>quality: the data must be reliable</td>
+</tr>
+<tr>
+<td><strong>Visualization</strong></td>
+<td>being able to understand it (charts, heat maps)</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>the goal: getting benefit</td>
+</tr>
+<tr>
+<td>Before, you had to &quot;pick two&quot; of the first 3; with big data you get all three.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Change in the way of thinking</h3>
+<p>From <strong>&quot;a sample&quot;</strong> to <strong>&quot;everything&quot;</strong> · from <strong>clean</strong> data to <strong>messy</strong> data · from <strong>cause</strong> to <strong>correlation</strong> (what matters is <em>what</em> happens, not <em>why</em>).</p>
+<h3>Benefits (examples from the book)</h3>
+<ul>
+<li>Amazon recommends; LinkedIn suggests contacts.</li>
+<li>Walmart: before a hurricane much more beer and Pop Tarts are sold → they restock earlier.</li>
+<li>Healthcare (personalized treatments), traffic, smart cities, tourism with anonymized mobile data.</li>
+<li>Reusing data: the breakdown sensors of a wind farm also serve to choose suppliers.</li>
+</ul>
+<h3>Risks</h3>
+<ol>
+<li><strong>Wrong conclusions that nobody reviews</strong> — <strong>correlation is not causation</strong>.
+<ul>
+<li><strong>Error by chance</strong> — the more variables you look at, the more false coincidences appear.</li>
+<li><strong>Error by confounding</strong> — a hidden third variable moves both (storks and births go up together because both depend on the harvests).</li>
+<li>Absurd examples (Tyler Vigen): US spending on science &quot;correlates&quot; 99.8 % with suicides.</li>
+</ul>
+</li>
+<li><strong>Automated decisions</strong> — the algorithm decides (loan, diagnosis) without a person → today limited by <strong>art. 22 GDPR (RGPD)</strong> and the <strong>AI Act</strong>.</li>
+<li><strong>Privacy</strong> — the &quot;Achilles heel&quot; → <a href="#07-datos-personales-consentimiento-y-rgpd">07 Personal data, consent and GDPR</a> and <a href="#08-anonimizacion-y-reidentificacion">08 Anonymization and re-identification</a>.</li>
+</ol>
+<h3>Quick test</h3>
+<details class="callout question"><summary>Say the 6 Vs</summary><p>Volume, velocity, variety, veracity, visualization and value.</p>
+</details>
+<details class="callout question"><summary>Error by chance vs error by confounding</summary><p>Chance: pure coincidence (grows with the number of variables). Confounding: a hidden third variable explains both.</p>
+</details>
+<details class="callout question"><summary>What is datafication?</summary><p>Turning into data things that were not measured before.</p>
+</details>
+<p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#07-datos-personales-consentimiento-y-rgpd">07 Personal data, consent and GDPR</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="07-datos-personales-consentimiento-y-rgpd"><h2><a href="#07-datos-personales-consentimiento-y-rgpd" data-es="07 Datos personales, consentimiento y RGPD" data-en="07 Personal data, consent and GDPR">07 Datos personales, consentimiento y RGPD</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Si un dato permite saber <strong>quién eres</strong> (aunque no diga tu nombre), es <strong>dato personal</strong> y la ley lo protege.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Dato personal</strong> = información de una persona identificada o <strong>identificable</strong>.</li>
+<li><strong>Consentimiento</strong> = libre, específico, informado e inequívoco.</li>
+<li>El <strong>art. 22 RGPD</strong> limita las decisiones solo automáticas.</li>
+</ul>
+</aside>
+<aside class="callout warning"><p class="callout-title">El libro es de 2016</p><ul>
+<li>El libro habla de la &quot;Propuesta de Reglamento&quot;, la Directiva 95/46 y la LOPD 15/1999 → <strong>hoy</strong> rige el <strong>RGPD</strong> (Reglamento UE 2016/679, aplicable desde el <strong>25 de mayo de 2018</strong>).</li>
+<li>En España hoy rige la <strong>LOPDGDD</strong> (LO 3/2018).</li>
+<li>El antiguo &quot;GT29&quot; → hoy es el <strong>CEPD</strong> (Comité Europeo de Protección de Datos).</li>
+</ul>
+</aside>
+<h3>Dato personal</h3>
+<ul>
+<li><strong>Qué es</strong> — cualquier información sobre una <strong>persona física identificada o identificable</strong>.</li>
+<li><strong>&quot;Cualquier información&quot;</strong> — verdadera o falsa, objetiva u opinión, texto, voz, imagen…</li>
+<li><strong>Identificable</strong> ≠ saber el nombre — basta con poder <strong>distinguirte</strong> de los demás (cookie, ID del móvil, voz grabada).</li>
+<li><strong>Datos especiales</strong> (más protegidos) — salud, religión, ideología, origen racial, orientación sexual, afiliación sindical (+ genéticos y biométricos en el RGPD).</li>
+<li><strong>Fuera de la ley</strong> — datos de uso doméstico y datos <strong>anónimos de verdad</strong>.</li>
+</ul>
+<h3>Por qué el big data choca con la ley</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Choque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimización</strong> (solo los datos necesarios)</td>
+<td>big data quiere <strong>todos</strong></td>
+</tr>
+<tr>
+<td><strong>Finalidad</strong> (usar para lo que dijiste)</td>
+<td>big data <strong>reutiliza</strong> para fines nuevos</td>
+</tr>
+<tr>
+<td><strong>Consentimiento</strong></td>
+<td>nadie sabe al recoger para qué se usará después</td>
+</tr>
+<tr>
+<td><strong>Anonimización</strong></td>
+<td>casi nunca es 100 %</td>
+</tr>
+<tr>
+<td><strong>Decisiones automáticas</strong></td>
+<td>el algoritmo decide sin persona</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Dos fases del big data (idea de la autora)</h4>
+<ol>
+<li>Crear el modelo con datos pseudónimos (poco riesgo).</li>
+<li><strong>Aplicarlo a una persona</strong> concreta (ahí está el riesgo: discriminación).</li>
+</ol>
+<h3>Consentimiento</h3>
+<ul>
+<li>Una de las <strong>6 bases legales</strong> para tratar datos (art. 6 RGPD).</li>
+<li>Tiene que ser <strong>libre, específico, informado e inequívoco</strong> (declaración o <strong>acción clara</strong>).</li>
+<li><strong>No vale</strong> — el silencio, las casillas premarcadas ni &quot;no hacer nada&quot;.</li>
+<li><strong>Explícito</strong> — para datos especiales y decisiones automáticas.</li>
+<li><strong>Opt-in</strong> — tienes que aceptar tú.</li>
+<li><strong>Opt-out</strong> — está activado y tienes que darte de baja.</li>
+</ul>
+<h4>Problemas del consentimiento con big data</h4>
+<ul>
+<li><strong>Nadie lee las políticas</strong> — leerlas todas costaría ~781.000 M$/año en EE. UU.</li>
+<li><strong>&quot;Cheque en blanco&quot;</strong> — el uso futuro no se conoce.</li>
+<li><strong>Tiranía de la minoría</strong> — con los datos de unos pocos se adivina lo de todos.</li>
+<li><strong>Ejemplos de tiranía</strong> — Target predice embarazos por la cesta; &quot;Gaydar&quot; deduce la orientación por los amigos.</li>
+<li><strong>Ejemplo real</strong> — papeleras de Londres (2012) que leían la MAC de los móviles → retiradas.</li>
+</ul>
+<h3>Lo que ya es ley (antes era &quot;propuesta&quot;)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Derecho / obligación</th>
+<th>Artículo RGPD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceso, rectificación, <strong>supresión (&quot;olvido&quot;)</strong>, oposición, limitación, <strong>portabilidad</strong> (antes &quot;ARCO&quot;)</td>
+<td>arts. 15-22</td>
+</tr>
+<tr>
+<td>No ser objeto de <strong>decisiones solo automáticas</strong> (perfiles incluidos)</td>
+<td>art. 22</td>
+</tr>
+<tr>
+<td><strong>Privacidad desde el diseño y por defecto</strong></td>
+<td>art. 25</td>
+</tr>
+<tr>
+<td><strong>Responsabilidad proactiva</strong>: demostrar que cumples</td>
+<td>art. 5.2</td>
+</tr>
+<tr>
+<td>Informar sobre la lógica de los perfiles</td>
+<td>arts. 13-15</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>IA</strong> — <strong>AI Act</strong> (Reglamento UE 2024/1689), en vigor desde agosto de 2024 por fases.</li>
+<li><strong>Diseño</strong> — la privacidad se mete desde el principio del proyecto.</li>
+<li><strong>Por defecto</strong> — la configuración inicial es la más protectora.</li>
+<li><strong>Perfil</strong> — clasificarte por lo que se ve para adivinar lo que no se ve (ej.: fumador → más riesgo para la aseguradora).</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Una cookie es dato personal?</summary><p>Puede serlo: si permite distinguir a una persona, sí.</p>
+</details>
+<details class="callout question"><summary>Cuatro requisitos del consentimiento</summary><p>Libre, específico, informado e inequívoco.</p>
+</details>
+<details class="callout question"><summary>¿Qué es la &quot;tiranía de la minoría&quot;?</summary><p>Con los datos de quienes sí consienten se infieren los de quienes no.</p>
+</details>
+<details class="callout question"><summary>Privacidad desde el diseño vs por defecto</summary><p>Diseño: pensada desde el inicio. Por defecto: los ajustes de fábrica son los más privados.</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
+<p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#08-anonimizacion-y-reidentificacion">08 Anonimización y reidentificación</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>If a piece of data lets you know <strong>who you are</strong> (even if it does not say your name), it is <strong>personal data</strong> and the law protects it.</p>
+</aside>
+<aside class="callout warning"><p class="callout-title">The book is from 2016</p><p>It talks about the &quot;Proposed Regulation&quot;, Directive 95/46 and LOPD 15/1999. <strong>Today</strong> the <strong>RGPD (GDPR)</strong> applies (EU Regulation 2016/679, applicable since <strong>25 May 2018</strong>) and in Spain the <strong>LOPDGDD</strong> (LO 3/2018). The old &quot;GT29&quot; (Article 29 Working Party) is today the <strong>CEPD</strong> (European Data Protection Board).</p>
+</aside>
+<h3>Personal data</h3>
+<ul>
+<li><strong>What it is</strong>: any information about an <strong>identified or identifiable natural person</strong>.</li>
+<li>&quot;Any information&quot;: true or false, objective or opinion, text, voice, image…</li>
+<li><strong>Identifiable</strong> ≠ knowing the name: it is enough to be able to <strong>tell you apart</strong> from others (cookie, phone ID, recorded voice).</li>
+<li><strong>Special data</strong> (more protected): health, religion, ideology, racial origin, sexual orientation, union membership (+ genetic and biometric in the GDPR).</li>
+<li><strong>Outside the law</strong>: data for household use and truly <strong>anonymous</strong> data.</li>
+</ul>
+<h3>Why big data clashes with the law</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Clash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimization</strong> (only the necessary data)</td>
+<td>big data wants <strong>all of it</strong></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong> (use it for what you said)</td>
+<td>big data <strong>reuses</strong> it for new purposes</td>
+</tr>
+<tr>
+<td><strong>Consent</strong></td>
+<td>nobody knows when collecting what it will be used for later</td>
+</tr>
+<tr>
+<td><strong>Anonymization</strong></td>
+<td>it is almost never 100 %</td>
+</tr>
+<tr>
+<td><strong>Automated decisions</strong></td>
+<td>the algorithm decides without a person</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two phases of big data</strong> (the author's idea): 1) create the model with pseudonymous data (low risk) · 2) <strong>apply it to a specific person</strong> (that is where the risk is: discrimination).</p>
+<h3>Consent</h3>
+<ul>
+<li>One of the <strong>6 legal bases</strong> for processing data (art. 6 GDPR).</li>
+<li>It must be <strong>free, specific, informed and unambiguous</strong> (statement or <strong>clear action</strong>).</li>
+<li><strong>Not valid</strong>: silence, pre-ticked boxes or &quot;doing nothing&quot;.</li>
+<li><strong>Explicit</strong> for special data and automated decisions.</li>
+<li><strong>Opt-in</strong> = you have to accept · <strong>Opt-out</strong> = it is turned on and you have to unsubscribe.</li>
+</ul>
+<p><strong>Problems of consent with big data</strong>:</p>
+<ul>
+<li>Nobody reads the policies (reading them all would cost ~781,000 M$/year in the US).</li>
+<li>&quot;Blank check&quot;: future use is not known.</li>
+<li><strong>Tyranny of the minority</strong>: with the data of a few you guess the data of everyone (Target predicts pregnancies from the shopping basket; &quot;Gaydar&quot; deduces orientation from friends).</li>
+<li>Real example: London bins (2012) that read the MAC of phones → removed.</li>
+</ul>
+<h3>What is already law (before it was a &quot;proposal&quot;)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Right / obligation</th>
+<th>GDPR article</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access, rectification, <strong>erasure (&quot;right to be forgotten&quot;)</strong>, objection, restriction, <strong>portability</strong> (before &quot;ARCO&quot;)</td>
+<td>arts. 15-22</td>
+</tr>
+<tr>
+<td>Not to be subject to <strong>solely automated decisions</strong> (profiles included)</td>
+<td>art. 22</td>
+</tr>
+<tr>
+<td><strong>Privacy by design and by default</strong></td>
+<td>art. 25</td>
+</tr>
+<tr>
+<td><strong>Accountability</strong>: show that you comply</td>
+<td>art. 5.2</td>
+</tr>
+<tr>
+<td>Inform about the logic of profiles</td>
+<td>arts. 13-15</td>
+</tr>
+<tr>
+<td>And for AI: <strong>AI Act</strong> (EU Regulation 2024/1689), in force since August 2024 in phases.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Design</strong> = privacy is built in from the start of the project.</li>
+<li><strong>By default</strong> = the initial configuration is the most protective one.</li>
+<li><strong>Profile</strong> = classifying you by what can be seen to guess what cannot be seen (e.g.: smoker → more risk for the insurer).</li>
+</ul>
+<h3>Quick test</h3>
+<details class="callout question"><summary>Is a cookie personal data?</summary><p>It can be: if it lets you tell one person apart, yes.</p>
+</details>
+<details class="callout question"><summary>Four requirements of consent</summary><p>Free, specific, informed and unambiguous.</p>
+</details>
+<details class="callout question"><summary>What is the &quot;tyranny of the minority&quot;?</summary><p>With the data of those who do consent, the data of those who do not is inferred.</p>
+</details>
+<details class="callout question"><summary>Privacy by design vs by default</summary><p>Design: thought out from the start. By default: the factory settings are the most private.</p>
+</details>
+<p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#08-anonimizacion-y-reidentificacion">08 Anonymization and re-identification</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="08-anonimizacion-y-reidentificacion"><h2><a href="#08-anonimizacion-y-reidentificacion" data-es="08 Anonimización y reidentificación" data-en="08 Anonymization and re-identification">08 Anonimización y reidentificación</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Quitar el nombre <strong>no</strong> hace anónimo un dato: cruzándolo con otra fuente se puede saber quién eres.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Anonimizar</strong> = ya nadie sabe quién es (sale de la ley); <strong>pseudonimizar</strong> = nombre → código (<strong>sigue siendo</strong> dato personal).</li>
+<li>Código postal + fecha de nacimiento + sexo identifica al 87 % de los estadounidenses.</li>
+<li>Técnicas: suprimir, randomizar, generalizar, agregar, k-anonimato, privacidad diferencial.</li>
+</ul>
+</aside>
+<h3>Anonimizar vs pseudonimizar</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Anonimizar</th>
+<th>Pseudonimizar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué es</td>
+<td>que ya <strong>nadie</strong> pueda saber quién es</td>
+<td>cambiar el nombre por un <strong>código o alias</strong></td>
+</tr>
+<tr>
+<td>¿Sigue siendo dato personal?</td>
+<td><strong>No</strong> (sale de la ley)</td>
+<td><strong>Sí</strong> (art. 4.5 y considerando 26 RGPD)</td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td>&quot;2 mujeres con problemas respiratorios&quot;</td>
+<td>&quot;Paciente 17556639&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Anonimato absoluto</strong> (riesgo cero) — casi nunca existe.</li>
+<li><strong>Anonimato funcional</strong> (riesgo insignificante) — es el que se acepta.</li>
+<li><strong>Frase del libro (Ohm)</strong> — los datos son <strong>útiles o perfectamente anónimos, nunca las dos cosas</strong>.</li>
+</ul>
+<h3>Casos famosos de reidentificación</h3>
+<h4>Datos publicados</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Qué pasó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AOL (2006)</strong></td>
+<td>publicó 20 M de búsquedas &quot;anónimas&quot; con códigos → el NYT identificó a Thelma Arnold, 62 años</td>
+</tr>
+<tr>
+<td><strong>Gobernador Weld (Massachusetts)</strong></td>
+<td>Sweeney cruzó datos médicos con el censo electoral (20 $) usando <strong>CP + fecha de nacimiento + sexo</strong></td>
+</tr>
+<tr>
+<td><strong>87 %</strong></td>
+<td>de los estadounidenses son únicos con ese trío (CP + fecha + sexo)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Cruces de fuentes</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Qué pasó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Netflix (2006)</strong></td>
+<td>valoraciones &quot;anónimas&quot; cruzadas con IMDb → identifican usuarios; con 6 películas raras, al 84 %</td>
+</tr>
+<tr>
+<td><strong>Twitter + Flickr</strong></td>
+<td>cruzando amistades reidentificaron a 1/3 de los usuarios</td>
+</tr>
+<tr>
+<td><strong>Huella del navegador</strong></td>
+<td>tu navegador puede ser único entre millones (web de la EFF &quot;Cover Your Tracks&quot;)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Qué NO debe permitir un fichero anónimo (GT29 / hoy CEPD)</h3>
+<ul>
+<li><strong>Singularizar</strong> — aislar a una persona.</li>
+<li><strong>Asociar</strong> — unir dos datos de la misma persona.</li>
+<li><strong>Inferir</strong> — deducir un dato nuevo de otros.</li>
+<li><strong>Crítica de la autora</strong> — prohibir asociar e inferir deja los datos casi inútiles.</li>
+</ul>
+<h3>Técnicas</h3>
+<h4>Quitar o cambiar datos</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Suprimir</strong></td>
+<td>borrar identificadores</td>
+<td>quitar nombre y DNI</td>
+</tr>
+<tr>
+<td><strong>Randomizar</strong></td>
+<td>meter &quot;ruido&quot; o mezclar valores</td>
+<td>alturas ±5 cm</td>
+</tr>
+<tr>
+<td><strong>Generalizar</strong></td>
+<td>cambiar la escala</td>
+<td>año en vez de fecha, CP <code>021**</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Dar menos detalle</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agregar</strong></td>
+<td>dar solo estadísticas</td>
+<td>&quot;2 mujeres con X&quot;</td>
+</tr>
+<tr>
+<td><strong>k-anonimato</strong></td>
+<td>que al menos <strong>k</strong> personas compartan los mismos valores</td>
+<td>k=5 → te confundes con 4 más</td>
+</tr>
+<tr>
+<td><strong>Privacidad diferencial</strong></td>
+<td>estar en la base no te añade riesgo</td>
+<td>ruido matemático en los resultados</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Adversario motivado</strong> — el atacante &quot;tipo&quot;: competente, usa fuentes públicas, sin hackear. Se anonimiza pensando en él.</li>
+<li><strong>Reidentificar sin permiso</strong> — es obtener datos de forma <strong>ilegal</strong> (multa).</li>
+</ul>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>¿Pseudonimizar es anonimizar?</summary><p>No. Siguen siendo datos personales y se puede reidentificar (caso AOL).</p>
+</details>
+<details class="callout question"><summary>¿Qué trío identifica al 87 % de los estadounidenses?</summary><p>Código postal + fecha de nacimiento + sexo.</p>
+</details>
+<details class="callout question"><summary>Randomizar vs generalizar</summary><p>Randomizar cambia el valor (ruido); generalizar cambia la escala (año en vez de fecha).</p>
+</details>
+<details class="callout question"><summary>¿Qué es el k-anonimato?</summary><p>Que al menos k personas tengan los mismos valores; a más k, más privacidad.</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
+<p>Related: <a href="digitalizacion.html">Digitalización</a> · Siguiente: <a href="#09-big-data-e-ia-en-salud">09 Big data e IA en salud</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Removing the name does <strong>not</strong> make data anonymous: by crossing it with another source you can find out who you are.</p>
+</aside>
+<h3>Anonymizing vs pseudonymizing</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Anonymizing</th>
+<th>Pseudonymizing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td><strong>nobody</strong> can know who it is anymore</td>
+<td>changing the name to a <strong>code or alias</strong></td>
+</tr>
+<tr>
+<td>Is it still personal data?</td>
+<td><strong>No</strong> (it leaves the law)</td>
+<td><strong>Yes</strong> (art. 4.5 and recital 26 GDPR (RGPD))</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>&quot;2 women with breathing problems&quot;</td>
+<td>&quot;Patient 17556639&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Absolute anonymity</strong> (zero risk) almost never exists → <strong>functional</strong> anonymity (insignificant risk) is accepted.</li>
+<li>Quote from the book (Ohm): data can be <strong>useful or perfectly anonymous, never both</strong>.</li>
+</ul>
+<h3>Famous re-identification cases</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AOL (2006)</strong></td>
+<td>published 20 M &quot;anonymous&quot; searches with codes → the NYT identified Thelma Arnold, 62 years old</td>
+</tr>
+<tr>
+<td><strong>Governor Weld (Massachusetts)</strong></td>
+<td>Sweeney crossed medical data with the voter registry ($20) using <strong>ZIP code + date of birth + sex</strong></td>
+</tr>
+<tr>
+<td><strong>87 %</strong></td>
+<td>of Americans are unique with that trio (ZIP code + date + sex)</td>
+</tr>
+<tr>
+<td><strong>Netflix (2006)</strong></td>
+<td>&quot;anonymous&quot; ratings crossed with IMDb → users identified; with 6 rare movies, 84 %</td>
+</tr>
+<tr>
+<td><strong>Twitter + Flickr</strong></td>
+<td>by crossing friendships they re-identified 1/3 of the users</td>
+</tr>
+<tr>
+<td><strong>Browser fingerprint</strong></td>
+<td>your browser can be unique among millions (EFF website &quot;Cover Your Tracks&quot;)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What an anonymous file must NOT allow (GT29 / today CEPD)</h3>
+<ul>
+<li><strong>Singling out</strong> — isolating one person.</li>
+<li><strong>Linking</strong> — joining two pieces of data of the same person.</li>
+<li><strong>Inferring</strong> — deducing a new piece of data from others.
+(The author criticizes that forbidding linking and inferring leaves the data almost useless.)</li>
+</ul>
+<h3>Techniques</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Suppress</strong></td>
+<td>delete identifiers</td>
+<td>remove name and ID number</td>
+</tr>
+<tr>
+<td><strong>Randomize</strong></td>
+<td>add &quot;noise&quot; or shuffle values</td>
+<td>heights ±5 cm</td>
+</tr>
+<tr>
+<td><strong>Generalize</strong></td>
+<td>change the scale</td>
+<td>year instead of date, ZIP code <code>021**</code></td>
+</tr>
+<tr>
+<td><strong>Aggregate</strong></td>
+<td>give only statistics</td>
+<td>&quot;2 women with X&quot;</td>
+</tr>
+<tr>
+<td><strong>k-anonymity</strong></td>
+<td>at least <strong>k</strong> people share the same values</td>
+<td>k=5 → you blend in with 4 others</td>
+</tr>
+<tr>
+<td><strong>Differential privacy</strong></td>
+<td>being in the database adds no risk for you</td>
+<td>mathematical noise in the results</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Motivated adversary</strong> — the &quot;typical&quot; attacker: competent, uses public sources, without hacking. You anonymize with them in mind.</li>
+<li>Re-identifying someone without permission = obtaining data <strong>illegally</strong> (fine).</li>
+</ul>
+<h3>Quick test</h3>
+<details class="callout question"><summary>Is pseudonymizing the same as anonymizing?</summary><p>No. It is still personal data and it can be re-identified (AOL case).</p>
+</details>
+<details class="callout question"><summary>Which trio identifies 87 % of Americans?</summary><p>ZIP code + date of birth + sex.</p>
+</details>
+<details class="callout question"><summary>Randomizing vs generalizing</summary><p>Randomizing changes the value (noise); generalizing changes the scale (year instead of date).</p>
+</details>
+<details class="callout question"><summary>What is k-anonymity?</summary><p>At least k people have the same values; the higher k, the more privacy.</p>
+</details>
+<p>Related: <a href="digitalizacion.html">Digitalization</a> · Next: <a href="#09-big-data-e-ia-en-salud">09 Big data and AI in health</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="09-big-data-e-ia-en-salud"><h2><a href="#09-big-data-e-ia-en-salud" data-es="09 Big data e IA en salud" data-en="09 Big data and AI in health">09 Big data e IA en salud</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Big data + IA pueden dar una medicina <strong>predictiva y personalizada</strong>, pero hay <strong>límites</strong> (sistemas viejos, pocos expertos) y <strong>riesgos</strong> (privacidad, control, discriminación). La IA <strong>ayuda</strong> al médico, <strong>no lo sustituye</strong>.</p>
+</aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Límites: organizativos, técnicos y de mercado.</li>
+<li>Riesgos jurídicos: anonimizar no es 100 % seguro, consentimiento, decisiones automatizadas.</li>
+<li>Riesgos éticos: brecha de acceso, control excesivo, dictadura de datos, biomonitorización, sesgo.</li>
+</ul>
+</aside>
+<p>Fuente: Leticia Latorre Luna, <em>Límites y riesgos del big data y de la IA en el sector de la salud</em> (Derecho y Salud, 2024)</p>
+<h3>Límites (por qué va lento)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué pasa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Organizativos</strong></td>
+<td>sistemas sanitarios viejos que no comparten la información; poca colaboración pública-privada</td>
+</tr>
+<tr>
+<td><strong>Técnicos</strong></td>
+<td>sistemas mal integrados (datos de mala calidad), casi todo son proyectos piloto</td>
+</tr>
+<tr>
+<td><strong>De mercado</strong></td>
+<td>pocos expertos en big data e IA sanitaria</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Ideal según la autora</strong> — un <strong>registro central</strong> del Sistema Nacional de Salud con todos los datos del paciente.</li>
+</ul>
+<h3>Riesgos jurídicos</h3>
+<ul>
+<li><strong>Anonimizar no es 100 % seguro</strong> — si se puede reidentificar, sigue siendo dato personal y aplica el RGPD.</li>
+<li><strong>Consentimiento</strong> — el uso futuro no se conoce al recoger el dato (ej.: COVID-19).</li>
+<li><strong>Consentimiento, otro problema</strong> — hay datos de sensores o fuentes públicas.</li>
+<li><strong>Decisiones automatizadas</strong> sin persona → obligación de transparencia (arts. 13 y 22 RGPD).</li>
+<li><strong>Responsabilidad proactiva</strong> (art. 5.2 RGPD) — detectar riesgos, reducirlos y <strong>demostrar</strong> que cumples.</li>
+<li><strong>Datos no personales</strong> (de máquinas, agregados, anonimizados) → Reglamento UE 2018/1807 (libre circulación en la UE).</li>
+</ul>
+<h3>Medidas de privacidad (tabla de la AEPD)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Técnica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimizar / agregar</td>
+<td>anonimización</td>
+</tr>
+<tr>
+<td>Ocultar / separar</td>
+<td>cifrado</td>
+</tr>
+<tr>
+<td>Informar / controlar</td>
+<td>control de acceso</td>
+</tr>
+<tr>
+<td>Cumplir / demostrar</td>
+<td>trazabilidad</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riesgos éticos</h3>
+<ul>
+<li><strong>Brecha de acceso</strong> — mayores, niños o gente sin recursos se quedan fuera.</li>
+<li><strong>Control excesivo</strong> — el paciente pierde autonomía frente a sanidad y empresas (aseguradoras, bancos).</li>
+<li><strong>Dictadura de datos</strong> — estereotipos y exclusión.</li>
+<li><strong>Dictadura de datos, efecto</strong> — la gente se fía más de la máquina que del médico.</li>
+<li><strong>Biomonitorización excesiva</strong> — vigilarte todo el rato te quita poder de decisión.</li>
+<li><strong>Sesgo algorítmico</strong> — el algoritmo discrimina si los datos no representan a todos.</li>
+</ul>
+<h3>Conclusión de la autora</h3>
+<ul>
+<li>Hace falta una <strong>ley específica</strong> de datos de salud con <strong>privacidad desde el diseño</strong>.</li>
+<li>Hacen falta comités de ética.</li>
+<li>Hace falta educación en valores.</li>
+</ul>
+<aside class="callout info"><p class="callout-title">ℹHoy (2026)</p><ul>
+<li>✓ <strong>AI Act</strong> (Reglamento UE 2024/1689) → la IA médica suele ser de <strong>alto riesgo</strong>.</li>
+<li>✓ <strong>Espacio Europeo de Datos Sanitarios</strong> (Reglamento UE 2025/327) → se aplica poco a poco.</li>
+</ul>
+</aside>
+<h3>Test rápido</h3>
+<details class="callout question"><summary>Tres tipos de límites del big data en salud</summary><p>Organizativos, técnicos y de mercado.</p>
+</details>
+<details class="callout question"><summary>¿Qué es la responsabilidad proactiva?</summary><p>Detectar riesgos, reducirlos y poder demostrar que cumples el RGPD (art. 5.2).</p>
+</details>
+<details class="callout question"><summary>Relaciona: ocultar/separar → ?</summary><p>Cifrado.</p>
+</details>
+<details class="callout question"><summary>Di dos riesgos éticos</summary><p>Brecha de acceso y control excesivo del paciente (también dictadura de datos, biomonitorización, sesgo).</p>
+</details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
+<p>Related: <a href="digitalizacion.html">Digitalización</a> · <a href="#07-datos-personales-consentimiento-y-rgpd">07 Datos personales, consentimiento y RGPD</a></p>
+</div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Big data + AI can give a <strong>predictive and personalized</strong> medicine, but there are <strong>limits</strong> (old systems, few experts) and <strong>risks</strong> (privacy, control, discrimination). AI <strong>helps</strong> the doctor, it <strong>does not replace</strong> them.</p>
+</aside>
+<p>Source: Leticia Latorre Luna, <em>Límites y riesgos del big data y de la IA en el sector de la salud</em> (Derecho y Salud, 2024)</p>
+<h3>Limits (why it is slow)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Organizational</strong></td>
+<td>old health systems that do not share information; little public-private collaboration</td>
+</tr>
+<tr>
+<td><strong>Technical</strong></td>
+<td>badly integrated systems (poor quality data), almost everything is pilot projects</td>
+</tr>
+<tr>
+<td><strong>Market</strong></td>
+<td>few experts in healthcare big data and AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ideal according to the author: a <strong>central registry</strong> of the National Health System (Sistema Nacional de Salud) with all of the patient's data.</p>
+<h3>Legal risks</h3>
+<ul>
+<li><strong>Anonymizing is not 100 % safe</strong> → if it can be re-identified, it is still personal data and the GDPR (RGPD) applies.</li>
+<li><strong>Consent</strong> — future use is not known when the data is collected (e.g.: COVID-19), and there is data from sensors or public sources.</li>
+<li><strong>Automated decisions</strong> without a person → transparency obligation (arts. 13 and 22 GDPR).</li>
+<li><strong>Accountability</strong> (art. 5.2 GDPR): detect risks, reduce them and <strong>show</strong> that you comply.</li>
+<li><strong>Non-personal</strong> data (from machines, aggregated, anonymized) → EU Regulation 2018/1807 (free flow in the EU).</li>
+</ul>
+<h3>Privacy measures (AEPD table)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimize / aggregate</td>
+<td>anonymization</td>
+</tr>
+<tr>
+<td>Hide / separate</td>
+<td>encryption</td>
+</tr>
+<tr>
+<td>Inform / control</td>
+<td>access control</td>
+</tr>
+<tr>
+<td>Comply / show</td>
+<td>traceability</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ethical risks</h3>
+<ul>
+<li><strong>Access gap</strong> — older people, children or people without resources are left out.</li>
+<li><strong>Excessive control</strong> — the patient loses autonomy in front of the health system and companies (insurers, banks).</li>
+<li><strong>Data dictatorship</strong> — stereotypes and exclusion; people trust the machine more than the doctor.</li>
+<li><strong>Excessive biomonitoring</strong> — being watched all the time takes away your power to decide.</li>
+<li><strong>Algorithmic bias</strong> — the algorithm discriminates if the data does not represent everyone.</li>
+</ul>
+<h3>The author's conclusion</h3>
+<p>A <strong>specific law</strong> on health data is needed, with <strong>privacy by design</strong>, ethics committees and education in values.</p>
+<aside class="callout info"><p class="callout-title">ℹToday (2026)</p><p>The <strong>AI Act</strong> (EU Regulation 2024/1689; medical AI is usually <strong>high risk</strong>) and the <strong>European Health Data Space</strong> (EU Regulation 2025/327) already exist, and it is being applied gradually.</p>
+</aside>
+<h3>Quick test</h3>
+<details class="callout question"><summary>Three types of limits of big data in health</summary><p>Organizational, technical and market.</p>
+</details>
+<details class="callout question"><summary>What is accountability?</summary><p>Detecting risks, reducing them and being able to show that you comply with the GDPR (art. 5.2).</p>
+</details>
+<details class="callout question"><summary>Match: hide/separate → ?</summary><p>Encryption.</p>
+</details>
+<details class="callout question"><summary>Say two ethical risks</summary><p>Access gap and excessive control of the patient (also data dictatorship, biomonitoring, bias).</p>
+</details>
+<p>Related: <a href="digitalizacion.html">Digitalization</a> · <a href="#07-datos-personales-consentimiento-y-rgpd">07 Personal data, consent and GDPR</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section></main></div>
 <footer>ASIR · Madrid · <span data-en="notes written for studying, labs from my own Packet Tracer files" data-es="apuntes para estudiar, labs hechos con mis propios archivos de Packet Tracer">apuntes para estudiar</span></footer>
 <script>

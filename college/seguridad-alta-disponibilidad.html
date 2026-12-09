@@ -69,6 +69,7 @@
   .callout > :last-child { margin-bottom:0; } .callout p:first-child { margin-top:0; }
   .callout-title { font:14px var(--display); text-transform:uppercase; margin:0 0 6px; }
   .callout.tip { border-style:dashed; } .callout.warning { border-width:2px 2px 2px 8px; } .callout.success { background:var(--hi); } .callout.info, .callout.note { border-style:dotted; }
+  .callout.abstract { border-width:3px; background:var(--hi); } .callout.todo { border-width:2px 2px 2px 8px; border-style:solid; }
   details.callout { padding:0; border-style:dashed; }
   details.callout summary { cursor:pointer; padding:12px 16px; list-style:none; font-family:var(--type); }
   details.callout summary::-webkit-details-marker { display:none; }
@@ -113,7 +114,17 @@
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
 <div data-l="es"><h1 class="class-title">Seguridad y alta disponibilidad (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> proteger sistemas y redes y que los servicios no se caigan. Este zip es la <strong>UD1</strong> (introducción a la seguridad) + tus prácticas de cifrado, PKI, MITM y Wireshark.</p>
-<p><strong>Unidades del curso</strong>: UD1 Introducción · UD2 Seguridad activa · UD3 Seguridad perimetral · UD4 Cortafuegos · UD5 Proxy · UD6 VPN · UD7 Alta disponibilidad.</p>
+<aside class="callout abstract"><p class="callout-title">Por dónde empiezo</p><ol>
+<li>Lee <a href="#01-seguridad-informatica-conceptos-y-cia">01 Seguridad informática - conceptos y CIA</a>.</li>
+<li>Haz su test rápido (tapa las respuestas).</li>
+<li>Sigue con la 02 y repite.</li>
+</ol>
+</aside>
+<p><strong>Unidades del curso</strong></p>
+<ul>
+<li>UD1 Introducción · UD2 Seguridad activa · UD3 Seguridad perimetral · UD4 Cortafuegos</li>
+<li>UD5 Proxy · UD6 VPN · UD7 Alta disponibilidad</li>
+</ul>
 <h2>Teoría (UD1)</h2>
 <ol>
 <li><a href="#01-seguridad-informatica-conceptos-y-cia">01 Seguridad informática - conceptos y CIA</a> — sistema informático vs SI, CIA, AAA</li>
@@ -123,15 +134,17 @@
 <li><a href="#05-servicios-puertos-y-tcp">05 Servicios, puertos y TCP</a> — rangos de puertos, flags, handshake</li>
 </ol>
 <h2>Tus prácticas</h2>
-<ol start="6">
-<li><a href="#06-cia-en-la-practica-efs-sfc-y-nueves">06 CIA en la práctica - EFS, sfc y nueves</a></li>
-<li><a href="#07-malware-y-ataque-mitm">07 Malware y ataque MITM</a> — ARP spoofing con Kali</li>
-<li><a href="#08-contrasenas-y-autenticacion">08 Contraseñas y autenticación</a> — hashes, sal, MFA, IAM</li>
-<li><a href="#09-criptografia-clasica-y-esteganografia">09 Criptografía clásica y esteganografía</a> — ADFGVX, Steghide, historia del cifrado</li>
-<li><a href="#10-cifrado-simetrico-asimetrico-e-hibrido">10 Cifrado simétrico, asimétrico e híbrido</a> — OpenSSL: cifrar, firmar, verificar</li>
-<li><a href="#11-pki-y-autoridad-de-certificacion">11 PKI y autoridad de certificación</a> — Easy-RSA</li>
-<li><a href="#12-wireshark-filtros">12 Wireshark - filtros</a></li>
-</ol>
+<p><strong>CIA, malware y claves</strong>
+6. <a href="#06-cia-en-la-practica-efs-sfc-y-nueves">06 CIA en la práctica - EFS, sfc y nueves</a>
+7. <a href="#07-malware-y-ataque-mitm">07 Malware y ataque MITM</a> — ARP spoofing con Kali
+8. <a href="#08-contrasenas-y-autenticacion">08 Contraseñas y autenticación</a> — hashes, sal, MFA, IAM</p>
+<p><strong>Cifrado y PKI</strong>
+9. <a href="#09-criptografia-clasica-y-esteganografia">09 Criptografía clásica y esteganografía</a> — ADFGVX, Steghide, historia del cifrado
+10. <a href="#10-cifrado-simetrico-asimetrico-e-hibrido">10 Cifrado simétrico, asimétrico e híbrido</a> — OpenSSL: cifrar, firmar, verificar
+11. <a href="#11-pki-y-autoridad-de-certificacion">11 PKI y autoridad de certificación</a> — Easy-RSA</p>
+<p><strong>Análisis de red</strong>
+12. <a href="#12-wireshark-filtros">12 Wireshark - filtros</a></p>
+<p><strong>Extras</strong></p>
 <ul>
 <li><a href="#chuleta-de-comandos-sad">Chuleta de comandos SAD</a> — todos los comandos en una página</li>
 </ul>
@@ -187,6 +200,12 @@
 <p class="lang-note" data-en="Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p></header>
 <section class="note" id="01-seguridad-informatica-conceptos-y-cia"><h2><a href="#01-seguridad-informatica-conceptos-y-cia" data-es="01 Seguridad informática - conceptos y CIA" data-en="01 Computer security - concepts and CIA">01 Seguridad informática - conceptos y CIA</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Proteger los <strong>activos</strong> de la empresa para que la información sea <strong>secreta, correcta y esté disponible</strong>. Nada es 100 % seguro: es un <strong>proceso</strong>, no un producto.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>CIA</strong> = Confidencialidad (persona correcta), Integridad (información correcta), Disponibilidad (momento adecuado).</li>
+<li><strong>Sistema informático</strong> = físicos + lógicos + humanos; es solo una parte del <strong>SI</strong>.</li>
+<li><strong>Autenticación</strong> = quién eres; <strong>autorización</strong> = qué puedes hacer.</li>
+</ul>
+</aside>
 <h3>Las definiciones que tenías pendientes</h3>
 <div class="tbl"><table>
 <thead>
@@ -204,18 +223,30 @@
 <td><strong>Sistema de información (SI)</strong></td>
 <td>elementos organizados para que una organización cumpla sus objetivos: recursos físicos y lógicos, <strong>personas</strong>, <strong>información</strong> y <strong>actividades</strong></td>
 </tr>
-<tr>
-<td>El sistema informático es <strong>solo una parte</strong> del SI (que además incluye personal, instalaciones, servicios y almacenamiento).</td>
-<td></td>
-</tr>
 </tbody>
 </table></div>
-<h3>Más conceptos</h3>
 <ul>
-<li><strong>Activo</strong> — lo que tiene valor para la empresa. <strong>Tangible</strong> (personas, edificios, equipos, datos) o <strong>intangible</strong> (imagen, credibilidad).</li>
-<li><strong>Seguridad de la información</strong> — medidas <strong>técnicas, organizativas y legales</strong> (nivel <strong>estratégico</strong>: análisis de riesgos, normativas, plan director).</li>
-<li><strong>Seguridad informática</strong> — solo medidas <strong>técnicas</strong> (nivel <strong>operativo</strong>: hardening, firewall, antivirus, IDS).</li>
-<li>Amenazas: internas / externas · físicas / humanas. Estrategia actual: <strong>prevenir</strong> antes de que pase.</li>
+<li>El sistema informático es <strong>solo una parte</strong> del SI.</li>
+<li>El SI además incluye personal, instalaciones, servicios y almacenamiento.</li>
+</ul>
+<h3>Más conceptos</h3>
+<p><strong>Activos</strong></p>
+<ul>
+<li><strong>Activo</strong> — lo que tiene valor para la empresa.</li>
+<li><strong>Tangible</strong> — personas, edificios, equipos, datos.</li>
+<li><strong>Intangible</strong> — imagen, credibilidad.</li>
+</ul>
+<p><strong>Seguridad de la información vs informática</strong></p>
+<ul>
+<li><strong>Seguridad de la información</strong> — medidas <strong>técnicas, organizativas y legales</strong>.</li>
+<li>Nivel <strong>estratégico</strong>: análisis de riesgos, normativas, plan director.</li>
+<li><strong>Seguridad informática</strong> — solo medidas <strong>técnicas</strong>.</li>
+<li>Nivel <strong>operativo</strong>: hardening, firewall, antivirus, IDS.</li>
+</ul>
+<p><strong>Amenazas</strong></p>
+<ul>
+<li>Internas / externas · físicas / humanas.</li>
+<li><strong>Estrategia actual</strong> — <strong>prevenir</strong> antes de que pase.</li>
 </ul>
 <h3>La tríada CIA</h3>
 <div class="tbl"><table>
@@ -246,8 +277,11 @@
 </table></div>
 <h3>Otros servicios de seguridad</h3>
 <ul>
-<li><strong>Autenticación</strong> — comprobar quién eres. <strong>No repudio</strong> — no poder negar que enviaste (<strong>origen</strong>) o que recibiste (<strong>destino</strong>).</li>
-<li><strong>Control de acceso</strong> — quién usa cada recurso. <strong>Trazabilidad</strong> — quién hizo qué y cuándo. <strong>Fiabilidad</strong> — tiempo sin fallos.</li>
+<li><strong>Autenticación</strong> — comprobar quién eres.</li>
+<li><strong>No repudio</strong> — no poder negar que enviaste (<strong>origen</strong>) o que recibiste (<strong>destino</strong>).</li>
+<li><strong>Control de acceso</strong> — quién usa cada recurso.</li>
+<li><strong>Trazabilidad</strong> — quién hizo qué y cuándo.</li>
+<li><strong>Fiabilidad</strong> — tiempo sin fallos.</li>
 </ul>
 <h3>AAA y compañía</h3>
 <div class="tbl"><table>
@@ -277,10 +311,15 @@
 </tbody>
 </table></div>
 <ul>
-<li>Personas + procesos + tecnología = seguridad.</li>
-<li><strong>Alta disponibilidad</strong> — servicio <strong>24x7</strong>. Interrupciones <strong>previstas</strong> (mantenimiento) e <strong>imprevistas</strong> (apagón, fallo, desastre, virus).</li>
+<li><strong>Seguridad</strong> — personas + procesos + tecnología.</li>
+<li><strong>Alta disponibilidad</strong> — servicio <strong>24x7</strong>.</li>
+<li>Interrupciones <strong>previstas</strong> — mantenimiento.</li>
+<li>Interrupciones <strong>imprevistas</strong> — apagón, fallo, desastre, virus.</li>
 </ul>
-<aside class="callout info"><p class="callout-title">ℹOjo, desactualizado en el tema</p><p>Cambiar la contraseña cada 30-45 días ya <strong>no se recomienda</strong> (NIST): mejor larga, comprobada contra listas filtradas, con gestor y <strong>MFA</strong>. Y la tarjeta de banda magnética se clona fácil: hoy se usan chip, app autenticadora o llave FIDO2/passkey.</p>
+<aside class="callout info"><p class="callout-title">ℹOjo, desactualizado en el tema</p><ul>
+<li><strong>Cambiar la contraseña cada 30-45 días</strong> → ya <strong>no se recomienda</strong> (NIST): mejor larga, comprobada contra listas filtradas, con gestor y <strong>MFA</strong>.</li>
+<li><strong>Tarjeta de banda magnética</strong> → se clona fácil: hoy chip, app autenticadora o llave FIDO2/passkey.</li>
+</ul>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Los 3 elementos de un sistema informático</summary><p>Físicos (hardware), lógicos (software) y humanos (personas).</p>
@@ -291,6 +330,8 @@
 </details>
 <details class="callout question"><summary>Autenticación vs autorización</summary><p>Autenticación: quién eres. Autorización: qué puedes hacer.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="#06-cia-en-la-practica-efs-sfc-y-nueves">06 CIA en la práctica - EFS, sfc y nueves</a> · Siguiente: <a href="#02-vulnerabilidades-amenazas-y-riesgo">02 Vulnerabilidades, amenazas y riesgo</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Protect the company's <strong>assets</strong> so that information is <strong>secret, correct and available</strong>. Nothing is 100 % secure: it is a <strong>process</strong>, not a product.</p>
 </aside>
@@ -402,6 +443,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="02-vulnerabilidades-amenazas-y-riesgo"><h2><a href="#02-vulnerabilidades-amenazas-y-riesgo" data-es="02 Vulnerabilidades, amenazas y riesgo" data-en="02 Vulnerabilities, threats and risk">02 Vulnerabilidades, amenazas y riesgo</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>La <strong>vulnerabilidad</strong> es el agujero, la <strong>amenaza</strong> es quien lo usa, y el <strong>riesgo = probabilidad × impacto</strong>.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Riesgo = p × I</strong> (probabilidad × impacto).</li>
+<li><strong>Día cero</strong> = se sabe explotar y aún no hay parche.</li>
+<li>Ataques activos: interrupción (D), interceptación (C), modificación (I), fabricación (autenticidad).</li>
+</ul>
+</aside>
 <h3>Las palabras clave</h3>
 <div class="tbl"><table>
 <thead>
@@ -441,7 +488,13 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Ante un riesgo</strong>: controlarlo · eliminarlo · <strong>transferirlo</strong> (seguro) · aceptarlo.</p>
+<p><strong>Ante un riesgo, 4 opciones</strong></p>
+<ul>
+<li><strong>Controlarlo</strong>.</li>
+<li><strong>Eliminarlo</strong>.</li>
+<li><strong>Transferirlo</strong> (seguro).</li>
+<li><strong>Aceptarlo</strong>.</li>
+</ul>
 <h3>Matriz de riesgo (1 a 3 cada eje)</h3>
 <div class="tbl"><table>
 <thead>
@@ -471,21 +524,33 @@
 <td>2</td>
 <td>3</td>
 </tr>
-<tr>
-<td>Probabilidad: baja = 1 vez al año · media = 1 vez al mes · alta = 1 vez a la semana.</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹOjo</p><p>En el tema las tablas de &quot;probabilidad&quot; e &quot;impacto&quot; tienen los <strong>títulos cambiados</strong>: la de impacto habla de gravedad y la de probabilidad de frecuencia.</p>
+<p><strong>Probabilidad</strong></p>
+<ul>
+<li>Baja = 1 vez al año.</li>
+<li>Media = 1 vez al mes.</li>
+<li>Alta = 1 vez a la semana.</li>
+</ul>
+<aside class="callout info"><p class="callout-title">ℹOjo</p><p><strong>Tablas de &quot;probabilidad&quot; e &quot;impacto&quot; del tema</strong> → tienen los <strong>títulos cambiados</strong>: la de impacto habla de gravedad y la de probabilidad de frecuencia.</p>
 </aside>
 <h3>Vulnerabilidades</h3>
+<p><strong>Tipos</strong></p>
 <ul>
-<li><strong>Tipos</strong>: de <strong>diseño</strong> · de <strong>implementación</strong> · de <strong>uso</strong> · <strong>día cero</strong> (se sabe explotar y no hay parche).</li>
-<li><strong>Dónde</strong>: hardware (defectos, picos de tensión) · software (bugs, mala configuración) · personas · datos · <strong>red</strong> (las más críticas).</li>
+<li>De <strong>diseño</strong>.</li>
+<li>De <strong>implementación</strong>.</li>
+<li>De <strong>uso</strong>.</li>
+<li><strong>Día cero</strong> — se sabe explotar y no hay parche.</li>
 </ul>
+<p><strong>Dónde</strong></p>
+<ul>
+<li>Hardware (defectos, picos de tensión).</li>
+<li>Software (bugs, mala configuración).</li>
+<li>Personas.</li>
+<li>Datos.</li>
+<li><strong>Red</strong> (las más críticas).</li>
+</ul>
+<h4>Técnicas de explotación</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -524,12 +589,35 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Fallos típicos</strong>: ACL mal configurada · contraseñas débiles o repetidas · cuentas con demasiados privilegios · sin parches · configuración por defecto · confianzas excesivas · acceso remoto sin vigilar.</p>
-<h3>Amenazas: clasificaciones</h3>
+<p><strong>Fallos típicos (parte 1)</strong></p>
 <ul>
-<li>Por <strong>cómo</strong>: naturales · accidentales · intencionales.</li>
-<li>Por <strong>qué afectan</strong>: físicas · lógicas (malware, exploits, puertas traseras, herramientas de seguridad mal usadas).</li>
-<li>Por <strong>efecto</strong>: <strong>pasivas</strong> (solo escuchan: análisis de tráfico; el cifrado las frustra) · <strong>activas</strong> (modifican o inventan).</li>
+<li>ACL mal configurada.</li>
+<li>Contraseñas débiles o repetidas.</li>
+<li>Cuentas con demasiados privilegios.</li>
+</ul>
+<p><strong>Fallos típicos (parte 2)</strong></p>
+<ul>
+<li>Sin parches.</li>
+<li>Configuración por defecto.</li>
+<li>Confianzas excesivas.</li>
+<li>Acceso remoto sin vigilar.</li>
+</ul>
+<h3>Amenazas: clasificaciones</h3>
+<p><strong>Por cómo</strong></p>
+<ul>
+<li>Naturales.</li>
+<li>Accidentales.</li>
+<li>Intencionales.</li>
+</ul>
+<p><strong>Por qué afectan</strong></p>
+<ul>
+<li><strong>Físicas</strong>.</li>
+<li><strong>Lógicas</strong> — malware, exploits, puertas traseras, herramientas de seguridad mal usadas.</li>
+</ul>
+<p><strong>Por efecto</strong></p>
+<ul>
+<li><strong>Pasivas</strong> — solo escuchan (análisis de tráfico); el cifrado las frustra.</li>
+<li><strong>Activas</strong> — modifican o inventan.</li>
 </ul>
 <div class="tbl"><table>
 <thead>
@@ -562,7 +650,12 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹMás &quot;ojos&quot;</p><p>El tema dice que la fabricación ataca la CIA; en la clasificación clásica ataca la <strong>autenticidad</strong>. La lista de malware del tema es antigua (le falta el <strong>ransomware</strong>). <strong>INTECO</strong> ahora se llama <strong>INCIBE</strong>. <strong>WEP, WPA y WPS</strong> están rotos: hoy <strong>WPA3</strong>.</p>
+<aside class="callout info"><p class="callout-title">ℹMás &quot;ojos&quot;</p><ul>
+<li><strong>Fabricación</strong> → el tema dice que ataca la CIA; en la clasificación clásica ataca la <strong>autenticidad</strong>.</li>
+<li><strong>Lista de malware del tema</strong> → es antigua, le falta el <strong>ransomware</strong>.</li>
+<li><strong>INTECO</strong> → ahora se llama <strong>INCIBE</strong>.</li>
+<li><strong>WEP, WPA y WPS</strong> → están rotos: hoy <strong>WPA3</strong>.</li>
+</ul>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Probabilidad media (2) e impacto alto (3): ¿riesgo?</summary><p>6 (alto).</p>
@@ -573,6 +666,8 @@
 </details>
 <details class="callout question"><summary>Las 4 formas de tratar un riesgo</summary><p>Controlarlo, eliminarlo, transferirlo (seguro) o aceptarlo.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Calcula de memoria el riesgo de probabilidad baja (1) e impacto alto (3), y comprueba en la matriz.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · Siguiente: <a href="#03-tipos-de-seguridad">03 Tipos de seguridad</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>The <strong>vulnerability</strong> is the hole, the <strong>threat</strong> is whoever uses it, and the <strong>risk = probability × impact</strong>.</p>
 </aside>
@@ -751,6 +846,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="03-tipos-de-seguridad"><h2><a href="#03-tipos-de-seguridad" data-es="03 Tipos de seguridad" data-en="03 Types of security">03 Tipos de seguridad</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Dos preguntas: <strong>¿qué proteges?</strong> (física = hardware / lógica = programas y datos) y <strong>¿cuándo actúas?</strong> (activa = antes / pasiva = después).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Activa</strong> = prevenir/detectar; <strong>pasiva</strong> = minimizar daño/recuperar.</li>
+<li>Antivirus = lógica activa; <strong>copia de seguridad</strong> = lógica pasiva; SAI = física pasiva.</li>
+<li>Las particiones <strong>no</strong> son copia de seguridad (regla <strong>3-2-1</strong>).</li>
+</ul>
+</aside>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -773,21 +874,42 @@
 </tbody>
 </table></div>
 <h3>Seguridad física</h3>
+<p><strong>Amenazas más frecuentes</strong></p>
 <ul>
-<li>Amenazas más frecuentes: <strong>acceso físico</strong> · entorno y averías (picos, apagones, incendio, agua) · <strong>radiaciones</strong> (un teclado inalámbrico se puede &quot;escuchar&quot;) · desastres naturales.</li>
-<li>Si alguien <strong>toca</strong> el equipo, ya no hay seguridad. Error típico: <strong>tomas de red libres</strong>.</li>
+<li><strong>Acceso físico</strong>.</li>
+<li>Entorno y averías (picos, apagones, incendio, agua).</li>
+<li><strong>Radiaciones</strong> — un teclado inalámbrico se puede &quot;escuchar&quot;.</li>
+<li>Desastres naturales.</li>
+</ul>
+<p><strong>A tener en cuenta</strong></p>
+<ul>
+<li>Si alguien <strong>toca</strong> el equipo, ya no hay seguridad.</li>
+<li>Error típico: <strong>tomas de red libres</strong>.</li>
 <li>Clave: <strong>ubicar bien</strong> los equipos + climatización propia.</li>
 </ul>
 <h3>Seguridad lógica</h3>
 <ul>
-<li>Que solo los autorizados lleguen a los datos, que no toquen lo ajeno, que los datos lleguen bien y al destinatario correcto.</li>
+<li>Que solo los autorizados lleguen a los datos.</li>
+<li>Que no toquen lo ajeno.</li>
+<li>Que los datos lleguen bien.</li>
+<li>Que lleguen al destinatario correcto.</li>
 </ul>
 <h3>Consejos de seguridad activa (lógica)</h3>
+<p><strong>Cuenta y contraseñas</strong></p>
 <ul>
 <li><strong>No usar la cuenta de administrador</strong> para el día a día (mínimo privilegio).</li>
-<li>Contraseñas fuertes · antivirus con firmas al día · <strong>parchear el sistema</strong> (el antivirus solo no basta).</li>
+<li>Contraseñas fuertes.</li>
+</ul>
+<p><strong>Protección del equipo</strong></p>
+<ul>
+<li>Antivirus con firmas al día.</li>
+<li><strong>Parchear el sistema</strong> (el antivirus solo no basta).</li>
 <li>Cortafuegos en el cliente (evita acabar en una <strong>botnet</strong>).</li>
-<li>Cuidado con descargas, USB y scripts. <strong>Mostrar extensiones</strong>: <code>ListaCompra.txt.exe</code> es un programa.</li>
+</ul>
+<p><strong>Hábitos</strong></p>
+<ul>
+<li>Cuidado con descargas, USB y scripts.</li>
+<li><strong>Mostrar extensiones</strong> — <code>ListaCompra.txt.exe</code> es un programa.</li>
 </ul>
 <h3>Seguridad pasiva</h3>
 <div class="tbl"><table>
@@ -812,11 +934,15 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹOjo</p><p>Hacer <strong>particiones no es una copia de seguridad</strong>: si muere el disco, se pierden todas. La copia va en <strong>otro soporte</strong> (regla <strong>3-2-1</strong>: 3 copias, 2 soportes, 1 fuera).</p>
+<aside class="callout info"><p class="callout-title">ℹOjo</p><p><strong>Particiones como copia de seguridad</strong> → no lo son: si muere el disco, se pierden todas. La copia va en <strong>otro soporte</strong> (regla <strong>3-2-1</strong>: 3 copias, 2 soportes, 1 fuera).</p>
 </aside>
 <h3>Política de seguridad</h3>
 <ul>
-<li>Qué está <strong>permitido</strong> y qué no. Buena = <strong>holística</strong> (cubre todo), <strong>adecuada</strong> a la empresa, <strong>atemporal</strong>, con criterios generales. Necesita compromiso de la dirección.</li>
+<li>Dice qué está <strong>permitido</strong> y qué no.</li>
+<li>Una buena política es <strong>holística</strong> (cubre todo).</li>
+<li><strong>Adecuada</strong> a la empresa.</li>
+<li><strong>Atemporal</strong>, con criterios generales.</li>
+<li>Necesita compromiso de la dirección.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Clasifica: SAI, antivirus, copia de seguridad</summary><p>SAI: física pasiva. Antivirus: lógica activa. Copia: lógica pasiva.</p>
@@ -825,6 +951,8 @@
 </details>
 <details class="callout question"><summary>¿Por qué mostrar las extensiones de archivo?</summary><p>Para ver ejecutables disfrazados con doble extensión (<code>.txt.exe</code>).</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Dibuja de memoria la tabla activa/pasiva × física/lógica con un ejemplo en cada casilla.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · Siguiente: <a href="#04-seguridad-fisica">04 Seguridad física</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Two questions: <strong>what do you protect?</strong> (physical = hardware / logical = programs and data) and <strong>when do you act?</strong> (active = before / passive = after).</p>
 </aside>
@@ -906,6 +1034,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="04-seguridad-fisica"><h2><a href="#04-seguridad-fisica" data-es="04 Seguridad física" data-en="04 Physical security">04 Seguridad física</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Proteger <strong>servidores (CPD), ordenadores y red</strong> de la naturaleza, de los accidentes y de las personas (de fuera y de dentro).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Control de acceso</strong> = identificación → autenticación → autorización.</li>
+<li>El peligro de <strong>dentro</strong> (empleados) es tan real como el de fuera: mínimo privilegio.</li>
+<li>Cifrar el disco no basta si roban el equipo <strong>encendido</strong> (cold boot).</li>
+</ul>
+</aside>
 <h3>Amenazas y medidas</h3>
 <div class="tbl"><table>
 <thead>
@@ -934,28 +1068,62 @@
 </tbody>
 </table></div>
 <h3>Ingeniería social (amenaza de fuera)</h3>
-<p><strong>Phishing</strong> (correo falso) · <strong>vishing</strong> (llamada) · <strong>cebo</strong> (USB &quot;olvidado&quot;) · <strong>shoulder surfing</strong> (mirar por encima del hombro) · <strong>mascarada</strong> (hacerse pasar por alguien de vacaciones) · <strong>basureo</strong> (buscar en la basura) · abuso de la <strong>centralita (PBX)</strong>. Defensa: <strong>formación</strong> y cumplir la política.</p>
+<p><strong>Por correo o teléfono</strong></p>
+<ul>
+<li><strong>Phishing</strong> — correo falso.</li>
+<li><strong>Vishing</strong> — llamada falsa.</li>
+<li>Abuso de la <strong>centralita (PBX)</strong>.</li>
+</ul>
+<p><strong>En persona</strong></p>
+<ul>
+<li><strong>Cebo</strong> — un USB &quot;olvidado&quot;.</li>
+<li><strong>Shoulder surfing</strong> — mirar por encima del hombro.</li>
+<li><strong>Mascarada</strong> — hacerse pasar por alguien (ej. uno que está de vacaciones).</li>
+<li><strong>Basureo</strong> — buscar en la basura.</li>
+</ul>
+<p><strong>Defensa:</strong> <strong>formación</strong> y cumplir la política.</p>
 <h3>El de dentro</h3>
 <ul>
-<li>Peligroso por <strong>conocimiento, experiencia, ocasión y motivo</strong> (ej. despedido con ganas de vengarse).</li>
-<li>Medidas: comprobaciones al contratar (dentro de la ley) · <strong>mínimo privilegio</strong> · evitar el &quot;<strong>empleado clave</strong>&quot; imprescindible · auditorías · separar administrador, seguridad y auditor · <strong>buen ambiente</strong>.</li>
-<li><strong>Visitas</strong>: acompañarlas, credenciales de un solo uso.</li>
+<li><strong>Por qué es peligroso</strong> — tiene <strong>conocimiento, experiencia, ocasión y motivo</strong> (ej. un despedido con ganas de vengarse).</li>
+<li><strong>Visitas</strong> — acompañarlas, credenciales de un solo uso.</li>
+</ul>
+<p><strong>Medidas</strong></p>
+<ul>
+<li>Comprobaciones al contratar (dentro de la ley).</li>
+<li><strong>Mínimo privilegio</strong>.</li>
+<li>Evitar el &quot;<strong>empleado clave</strong>&quot; imprescindible.</li>
+<li>Auditorías y separar administrador, seguridad y auditor.</li>
+<li><strong>Buen ambiente</strong>.</li>
 </ul>
 <h3>Datos, copias y red</h3>
 <ul>
-<li><strong>Robo de datos</strong> → cifrar disco y soportes. Pero si roban el equipo <strong>encendido</strong>, las claves están en la RAM (<strong>cold boot</strong>) → apagar.</li>
-<li><strong>Copias</strong> = mismo valor que los datos reales: etiquetar, buen soporte, <strong>en otra sede</strong>, protegidas.</li>
-<li><strong>Red</strong> → cables ocultos o fibra, <strong>desactivar rosetas libres</strong>, <strong>switches</strong> en vez de hubs (el hub reenvía a todos).</li>
+<li><strong>Robo de datos</strong> → cifrar disco y soportes.</li>
+<li><strong>Equipo robado encendido</strong> → las claves siguen en la RAM (<strong>cold boot</strong>) → apagar.</li>
+<li><strong>Copias</strong> → valen lo mismo que los datos: etiquetar, buen soporte, <strong>en otra sede</strong>, protegidas.</li>
+<li><strong>Red</strong> → cables ocultos o fibra, <strong>desactivar rosetas libres</strong>.</li>
+<li><strong>Switches</strong> en vez de hubs → el hub reenvía a todos.</li>
 </ul>
 <h3>Perímetro y control de acceso</h3>
 <ul>
-<li><strong>Perímetro</strong> — frontera entre zona controlada y no controlada. Antes: paredes y puerta. Hoy: firewalls en cada acceso… y WiFi, móviles y USB lo vuelven a romper.</li>
-<li><strong>Control de acceso</strong> — <strong>identificación</strong> (quién dices ser) → <strong>autenticación</strong> (demuéstralo) → <strong>autorización</strong> (a qué entras). Registra y avisa.</li>
+<li><strong>Perímetro</strong> — frontera entre zona controlada y no controlada.
+<ul>
+<li>Antes: paredes y puerta. Hoy: firewalls en cada acceso.</li>
+<li>WiFi, móviles y USB lo vuelven a romper.</li>
+</ul>
+</li>
+<li><strong>Control de acceso</strong>, en 3 pasos (registra y avisa):
+<ol>
+<li><strong>Identificación</strong> — quién dices ser.</li>
+<li><strong>Autenticación</strong> — demuéstralo.</li>
+<li><strong>Autorización</strong> — a qué puedes entrar.</li>
+</ol>
+</li>
 </ul>
 <h3>Biometría</h3>
 <ul>
-<li><strong>Estática</strong> (lo que eres): huella, iris, retina, cara, mano, venas. <strong>Dinámica</strong> (cómo actúas): voz, firma, tecleo, forma de andar.</li>
-<li>Fases: <strong>inscripción</strong> (guardar el patrón/template) → <strong>identificación</strong> (capturar y comparar).</li>
+<li><strong>Estática</strong> (lo que eres) — huella, iris, retina, cara, mano, venas.</li>
+<li><strong>Dinámica</strong> (cómo actúas) — voz, firma, tecleo, forma de andar.</li>
+<li><strong>Fases</strong> — 1. <strong>inscripción</strong> (guardar el patrón/template) → 2. <strong>identificación</strong> (capturar y comparar).</li>
 </ul>
 <div class="tbl"><table>
 <thead>
@@ -994,9 +1162,9 @@
 </tbody>
 </table></div>
 <aside class="callout info"><p class="callout-title">ℹOjo, desactualizado en el tema</p><ul>
-<li>El <strong>halón</strong> está <strong>prohibido</strong> (Protocolo de Montreal): en un CPD se usan gases limpios (FM-200, Novec) o agua nebulizada.</li>
-<li>Las copias ya no van a CD/DVD: cinta LTO, NAS, nube, regla <strong>3-2-1</strong>.</li>
-<li>El &quot;capítulo 9 de la ISO 27002&quot; es de 2005; en la <strong>ISO 27002:2022</strong> los controles físicos son los <strong>7.1 a 7.14</strong>.</li>
+<li><strong>Halón</strong> → prohibido (Protocolo de Montreal). En un CPD: gases limpios (FM-200, Novec) o agua nebulizada.</li>
+<li><strong>Copias en CD/DVD</strong> → hoy cinta LTO, NAS, nube, regla <strong>3-2-1</strong>.</li>
+<li><strong>&quot;Capítulo 9 de la ISO 27002&quot;</strong> → es de 2005. En la <strong>ISO 27002:2022</strong> los controles físicos son los <strong>7.1 a 7.14</strong>.</li>
 </ul>
 </aside>
 <h3>Test rápido</h3>
@@ -1008,6 +1176,8 @@
 </details>
 <details class="callout question"><summary>¿Qué es la mascarada?</summary><p>Hacerse pasar por otra persona, por ejemplo alguien que está de vacaciones.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · Siguiente: <a href="#05-servicios-puertos-y-tcp">05 Servicios, puertos y TCP</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Protect <strong>servers (data center), computers and network</strong> from nature, from accidents and from people (outside and inside).</p>
 </aside>
@@ -1117,16 +1287,25 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="05-servicios-puertos-y-tcp"><h2><a href="#05-servicios-puertos-y-tcp" data-es="05 Servicios, puertos y TCP" data-en="05 Services, ports and TCP">05 Servicios, puertos y TCP</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Un <strong>servicio</strong> escucha en un <strong>puerto</strong>. Cada puerto abierto es una puerta: si el servicio tiene un fallo, por ahí entran.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Puertos = 16 bits → <strong>0 a 65 535</strong>; bien conocidos 0–1023.</li>
+<li>Puerto <strong>abierto</strong> (escucha), <strong>cerrado</strong> (nadie escucha), <strong>filtrado</strong> (cortafuegos).</li>
+<li>Abrir TCP = <strong>SYN → SYN+ACK → ACK</strong>.</li>
+</ul>
+</aside>
 <h3>Servicios</h3>
 <ul>
 <li><strong>Servicio</strong> — programa en segundo plano que da funciones a otros programas o equipos (impresión, DNS, red…).</li>
-<li>Estados: <strong>en ejecución</strong> · <strong>detenido</strong> · <strong>pausado</strong> · <strong>en transición</strong> (arrancando/parando).</li>
+<li><strong>Estados</strong> — <strong>en ejecución</strong>, <strong>detenido</strong>, <strong>pausado</strong>, <strong>en transición</strong> (arrancando/parando).</li>
 <li>Tipo de inicio (manual/automático) ≠ estado actual.</li>
-<li>El fallo puede estar en el servicio, en su versión o en su <strong>configuración</strong> → mantenerlo actualizado y bien configurado.</li>
+<li>El fallo puede estar en el servicio, en su versión o en su <strong>configuración</strong>.</li>
+<li>Defensa: mantenerlo actualizado y bien configurado.</li>
 </ul>
 <h3>Puertos</h3>
 <ul>
-<li>Número de <strong>16 bits</strong> → <strong>0 a 65 535</strong>. Junto con IP + protocolo (TCP/UDP) identifica a la aplicación. Capa 4 (transporte).</li>
+<li><strong>Tamaño</strong> — número de <strong>16 bits</strong> → <strong>0 a 65 535</strong>.</li>
+<li><strong>Identifica a la aplicación</strong> — junto con IP + protocolo (TCP/UDP).</li>
+<li><strong>Capa</strong> — 4 (transporte).</li>
 </ul>
 <div class="tbl"><table>
 <thead>
@@ -1178,7 +1357,8 @@
 </table></div>
 <h3>TCP</h3>
 <ul>
-<li><strong>TCP</strong> — orientado a conexión: ordena, detecta pérdidas, reenvía. <strong>UDP</strong> — sin esas garantías, más rápido.</li>
+<li><strong>TCP</strong> — orientado a conexión: ordena, detecta pérdidas, reenvía.</li>
+<li><strong>UDP</strong> — sin esas garantías, más rápido.</li>
 <li>TCP no es &quot;más seguro&quot; por sí mismo: la seguridad la dan el <strong>cifrado</strong> y la <strong>autenticación</strong>.</li>
 </ul>
 <div class="tbl"><table>
@@ -1215,9 +1395,21 @@
 </tr>
 </tbody>
 </table></div>
+<p><strong>Abrir (3 pasos)</strong></p>
+<ol>
+<li>SYN</li>
+<li>SYN+ACK</li>
+<li>ACK</li>
+</ol>
+<p><strong>Cerrar (4 pasos)</strong></p>
+<ol>
+<li>FIN</li>
+<li>ACK</li>
+<li>FIN</li>
+<li>ACK</li>
+</ol>
 <ul>
-<li><strong>Abrir (3 pasos):</strong> SYN → SYN+ACK → ACK.</li>
-<li><strong>Cerrar (4 pasos):</strong> FIN → ACK → FIN → ACK (a veces FIN+ACK junto y se ven 3).</li>
+<li>A veces FIN+ACK va junto y se ven 3 pasos.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Cuántos puertos hay y por qué?</summary><p>65 536 (0–65 535), porque el número tiene 16 bits.</p>
@@ -1226,6 +1418,8 @@
 </details>
 <details class="callout question"><summary>Los 3 pasos para abrir una conexión TCP</summary><p>SYN, SYN+ACK, ACK.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="#12-wireshark-filtros">12 Wireshark - filtros</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>A <strong>service</strong> listens on a <strong>port</strong>. Every open port is a door: if the service has a flaw, that is how they get in.</p>
 </aside>
@@ -1342,20 +1536,41 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="06-cia-en-la-practica-efs-sfc-y-nueves"><h2><a href="#06-cia-en-la-practica-efs-sfc-y-nueves" data-es="06 CIA en la práctica - EFS, sfc y nueves" data-en="06 CIA in practice - EFS, sfc and nines">06 CIA en la práctica - EFS, sfc y nueves</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Cada letra de la CIA tiene una herramienta: <strong>cifrar</strong> (C), <strong>comprobar</strong> (I) y <strong>medir el tiempo caído</strong> (A).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>EFS</strong> cifra para tu usuario; <code>cipher /e carpeta</code> por comando.</li>
+<li><code>sfc /scannow</code> comprueba la integridad de los archivos del sistema.</li>
+<li><strong>Tiempo caído = (100 % − disponibilidad) × tiempo total</strong>; 3 nueves = 8,76 h/año.</li>
+</ul>
+</aside>
 <h3>Confidencialidad → EFS</h3>
 <ul>
-<li><strong>EFS</strong> (Encrypting File System) — cifra archivos/carpetas para que <strong>solo tu usuario</strong> los lea. Windows Pro/Enterprise/Education.</li>
-<li>Activar: clic derecho → Propiedades → <strong>Opciones avanzadas</strong> → &quot;Cifrar contenido&quot; · o <code>cipher /e carpeta</code>.</li>
-<li>Prueba: otro usuario no puede abrirlo. Arrancando con un Linux Live tampoco (está cifrado en el disco).</li>
+<li><strong>EFS</strong> (Encrypting File System) — cifra archivos/carpetas para que <strong>solo tu usuario</strong> los lea.</li>
+<li>Funciona en Windows Pro/Enterprise/Education.</li>
+</ul>
+<p><strong>Activar</strong></p>
+<ol>
+<li>Clic derecho en la carpeta → Propiedades.</li>
+<li><strong>Opciones avanzadas</strong> → &quot;Cifrar contenido&quot;.</li>
+<li>O por comando: <code>cipher /e carpeta</code>.</li>
+</ol>
+<p><strong>Comprobar</strong></p>
+<ol>
+<li>Entra con otro usuario: no puede abrirlo.</li>
+<li>Arranca con un Linux Live: tampoco (está cifrado en el disco).</li>
+</ol>
+<ul>
 <li><strong>Cifrado y compresión son incompatibles</strong> (o una o la otra).</li>
 </ul>
 <h3>Integridad → comprobar ficheros del sistema</h3>
 <ul>
-<li>Windows: <code>sfc /scannow</code> — revisa y repara los archivos del sistema.</li>
-<li>Linux: <strong>Tripwire</strong> — guarda las huellas (hash) de los ficheros y avisa si cambian.</li>
+<li><strong>Windows</strong> — <code>sfc /scannow</code>: revisa y repara los archivos del sistema.</li>
+<li><strong>Linux</strong> — <strong>Tripwire</strong>: guarda las huellas (hash) de los ficheros y avisa si cambian.</li>
 </ul>
 <h3>Disponibilidad → los &quot;nueves&quot;</h3>
-<p><strong>Tiempo caído = (100 % − disponibilidad) × tiempo total.</strong> Un año = 8 760 h = 525 600 min.</p>
+<ul>
+<li><strong>Fórmula</strong> — <strong>tiempo caído = (100 % − disponibilidad) × tiempo total</strong>.</li>
+<li><strong>Un año</strong> — 8 760 h = 525 600 min.</li>
+</ul>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1410,7 +1625,7 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout info"><p class="callout-title">ℹOjo</p><p>En tu tarea pusiste &quot;descargar pelis de Netflix&quot; como ejemplo de disponibilidad. Vale como idea, pero en el examen mejor un ejemplo de <strong>empresa</strong>: backups, redundancia, SAI.</p>
+<aside class="callout info"><p class="callout-title">ℹOjo</p><p><strong>&quot;Descargar pelis de Netflix&quot; como ejemplo de disponibilidad</strong> (tu tarea) → vale como idea, pero en el examen pon un ejemplo de <strong>empresa</strong>: backups, redundancia, SAI.</p>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Cuánto puede estar caído al año un sistema de 3 nueves?</summary><p>8,76 horas.</p>
@@ -1419,6 +1634,8 @@
 </details>
 <details class="callout question"><summary>¿Puedes cifrar con EFS una carpeta comprimida?</summary><p>No: cifrado y compresión son incompatibles.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Calcula de memoria cuánto tiempo caído al año permite un 99,9 % y compruébalo en la tabla.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="#01-seguridad-informatica-conceptos-y-cia">01 Seguridad informática - conceptos y CIA</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Each letter of the CIA has a tool: <strong>encrypt</strong> (C), <strong>check</strong> (I) and <strong>measure downtime</strong> (A).</p>
 </aside>
@@ -1503,8 +1720,15 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="07-malware-y-ataque-mitm"><h2><a href="#07-malware-y-ataque-mitm" data-es="07 Malware y ataque MITM" data-en="07 Malware and MITM attack">07 Malware y ataque MITM</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Cada malware hace una cosa distinta (espiar, esconderse, engañar, secuestrar). El <strong>MITM</strong> te pone <strong>en medio</strong> de una conversación para leerla.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>ARP spoofing</strong> + <code>ip_forward</code> = tú en medio, la víctima no nota nada.</li>
+<li>Con <strong>HTTP</strong> se lee todo; con <strong>HTTPS</strong> solo ves tráfico cifrado.</li>
+<li>Defensa: HTTPS, VPN, ARP estático / Dynamic ARP Inspection.</li>
+</ul>
+</aside>
 <p>Más detalle en Ciberseguridad: <a href="ciberseguridad.html#03-malware">03 Malware</a> y <a href="ciberseguridad.html#04-ataques-de-red">04 Ataques de red</a>.</p>
 <h3>Tu presentación de malware (con casos reales)</h3>
+<h4>Espiar y esconderse</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1524,6 +1748,18 @@
 <td>se esconde (y esconde a otros) con privilegios de kernel</td>
 <td><strong>Sony BMG 2005</strong>: CDs de música que instalaban un rootkit</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Engañar y secuestrar</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué es</th>
+<th>Caso real</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>Spoofing</strong></td>
 <td>falsificar correo, IP o teléfono para parecer de confianza</td>
@@ -1547,12 +1783,28 @@
 </tbody>
 </table></div>
 <h3>Tu práctica MITM (Kali vs Windows)</h3>
+<p><strong>Equipos</strong></p>
+<ul>
+<li>Kali — 10.0.6.69.</li>
+<li>Windows — 10.0.6.40.</li>
+<li>Router — 10.0.6.1.</li>
+</ul>
+<p><strong>Pasos</strong></p>
 <ol>
-<li><strong>ARP spoofing</strong> (<code>arpspoof</code> / Ettercap): Kali le dice a Windows &quot;el router (10.0.6.1) soy yo&quot; y al router &quot;Windows soy yo&quot;. Se repite sin parar para que las tablas ARP no se corrijan.</li>
-<li>Activar el <strong>reenvío de IP</strong> en Kali (<code>sudo sysctl -w net.ipv4.ip_forward=1</code>) → el tráfico pasa por Kali y la víctima no nota nada. (Kali 10.0.6.69, Windows 10.0.6.40, router 10.0.6.1.)</li>
-<li><strong>Wireshark</strong> en Kali: filtro <code>http</code> → visitas a <strong>neverssl.com</strong> (sin HTTPS) → <code>Follow → HTTP Stream</code> → se lee todo.</li>
+<li><strong>ARP spoofing</strong> con <code>arpspoof</code> / Ettercap.</li>
+<li>Kali le dice a Windows &quot;el router (10.0.6.1) soy yo&quot; y al router &quot;Windows soy yo&quot;.</li>
+<li>Repítelo sin parar para que las tablas ARP no se corrijan.</li>
+<li>Activa el <strong>reenvío de IP</strong> en Kali: <code>sudo sysctl -w net.ipv4.ip_forward=1</code>.</li>
+<li>Así el tráfico pasa por Kali y la víctima no nota nada.</li>
+<li>Abre <strong>Wireshark</strong> en Kali y pon el filtro <code>http</code>.</li>
+<li>Visita <strong>neverssl.com</strong> (sin HTTPS) desde Windows.</li>
+<li>En Wireshark: <code>Follow → HTTP Stream</code> → se lee todo.</li>
 </ol>
-<p><strong>Lección</strong>: con <strong>HTTPS</strong> el atacante ve el tráfico pero <strong>cifrado</strong>. Defensa: HTTPS, VPN, ARP estático / Dynamic ARP Inspection en el switch.</p>
+<p><strong>Lección</strong></p>
+<ul>
+<li>Con <strong>HTTPS</strong> el atacante ve el tráfico pero <strong>cifrado</strong>.</li>
+<li><strong>Defensa</strong> — HTTPS, VPN, ARP estático / Dynamic ARP Inspection en el switch.</li>
+</ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué hace el ARP spoofing?</summary><p>Envía respuestas ARP falsas para que la víctima crea que la MAC del router es la del atacante.</p>
 </details>
@@ -1560,6 +1812,8 @@
 </details>
 <details class="callout question"><summary>¿Por qué usaste neverssl.com?</summary><p>Porque no usa HTTPS: el contenido viaja en claro y se puede leer.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria los 3 pasos del MITM: ARP spoofing, <code>ip_forward</code>, Wireshark.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="#12-wireshark-filtros">12 Wireshark - filtros</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Each malware does something different (spy, hide, deceive, hijack). The <strong>MITM</strong> puts you <strong>in the middle</strong> of a conversation to read it.</p>
 </aside>
@@ -1624,10 +1878,17 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="08-contrasenas-y-autenticacion"><h2><a href="#08-contrasenas-y-autenticacion" data-es="08 Contraseñas y autenticación" data-en="08 Passwords and authentication">08 Contraseñas y autenticación</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Una contraseña buena es <strong>larga y única</strong>; el sistema la guarda como <strong>hash con sal</strong>; y mejor todavía si hay un <strong>segundo factor</strong>.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Contraseña <strong>larga</strong> (14+) y <strong>distinta en cada cuenta</strong>.</li>
+<li>Contra rainbow tables: <strong>sal</strong> + algoritmos lentos (bcrypt, Argon2, PBKDF2).</li>
+<li>Linux guarda los hashes en <code>/etc/shadow</code>.</li>
+</ul>
+</aside>
 <h3>Contraseña segura</h3>
 <ul>
-<li><strong>14+ caracteres</strong>, mayúsculas, minúsculas, números y símbolos.</li>
-<li>Nada personal (nombre, fechas). <strong>Una distinta en cada cuenta</strong> (gestor de contraseñas).</li>
+<li><strong>14+ caracteres</strong>: mayúsculas, minúsculas, números y símbolos.</li>
+<li>Nada personal (nombre, fechas).</li>
+<li><strong>Una distinta en cada cuenta</strong> (gestor de contraseñas).</li>
 <li>Lo que más cuenta es la <strong>longitud</strong>: cada carácter extra multiplica el tiempo de fuerza bruta.</li>
 </ul>
 <h3>Ataques</h3>
@@ -1653,7 +1914,11 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Contra rainbow tables</strong>: <strong>sal</strong> (valor aleatorio por contraseña → la misma clave da hashes distintos) + algoritmos <strong>lentos</strong>: <strong>bcrypt, Argon2, PBKDF2</strong>.</p>
+<p><strong>Contra rainbow tables</strong></p>
+<ul>
+<li><strong>Sal</strong> — valor aleatorio por contraseña → la misma clave da hashes distintos.</li>
+<li>Algoritmos <strong>lentos</strong> — <strong>bcrypt, Argon2, PBKDF2</strong>.</li>
+</ul>
 <h3>Dónde se guardan los hashes</h3>
 <div class="tbl"><table>
 <thead>
@@ -1688,11 +1953,14 @@
 </table></div>
 <h3>IAM y herramientas</h3>
 <ul>
-<li><strong>IAM</strong> (Identity and Access Management) — quién eres (autenticación) y a qué puedes entrar (autorización): altas/bajas, roles, <strong>SSO</strong>, <strong>MFA</strong>, mínimo privilegio, auditoría.</li>
-<li><strong>Google / Microsoft Authenticator</strong> — MFA con <strong>TOTP</strong>: escaneas un QR y sale un código de 6 dígitos que cambia cada 30 s (funciona sin Internet).</li>
+<li><strong>IAM</strong> (Identity and Access Management) — quién eres (autenticación) y a qué puedes entrar (autorización).</li>
+<li>IAM incluye altas/bajas, roles, <strong>SSO</strong>, <strong>MFA</strong>, mínimo privilegio, auditoría.</li>
+<li><strong>Google / Microsoft Authenticator</strong> — MFA con <strong>TOTP</strong>.</li>
+<li>Escaneas un QR y sale un código de 6 dígitos que cambia cada 30 s.</li>
+<li>Funciona sin Internet.</li>
 <li><strong>Keycloak</strong> — IAM gratis y de código abierto: SSO, MFA, usuarios y roles.</li>
 </ul>
-<aside class="callout warning"><p class="callout-title">De tu práctica</p><p>Nunca escribas una contraseña <strong>como comando</strong> en la terminal: se queda en el historial (y bash cambió tu <code>$$</code> por un número).</p>
+<aside class="callout warning"><p class="callout-title">De tu práctica</p><p>✗ <strong>Escribir una contraseña como comando en la terminal</strong> → se queda en el historial (y bash cambió tu <code>$$</code> por un número): nunca lo hagas.</p>
 </aside>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Diccionario vs fuerza bruta</summary><p>Diccionario prueba palabras probables; fuerza bruta prueba todas las combinaciones.</p>
@@ -1701,6 +1969,8 @@
 </details>
 <details class="callout question"><summary>¿Dónde guarda Linux los hashes?</summary><p>En <code>/etc/shadow</code>.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="ciberseguridad.html#05-criptografia">05 Criptografía</a> (Ciberseguridad)</p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>A good password is <strong>long and unique</strong>; the system stores it as a <strong>salted hash</strong>; and it is even better if there is a <strong>second factor</strong>.</p>
 </aside>
@@ -1785,6 +2055,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="09-criptografia-clasica-y-esteganografia"><h2><a href="#09-criptografia-clasica-y-esteganografia" data-es="09 Criptografía clásica y esteganografía" data-en="09 Classical cryptography and steganography">09 Criptografía clásica y esteganografía</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>Cifrar</strong> = que no se entienda el mensaje. <strong>Esteganografía</strong> = que no se sepa que <strong>hay</strong> un mensaje.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Sustitución</strong> cambia letras; <strong>transposición</strong> cambia el orden; <strong>ADFGVX</strong> usa las dos.</li>
+<li><strong>LSB</strong> = esconder datos en el último bit de cada píxel.</li>
+<li><code>steghide extract -sf imagen.jpg</code> saca lo escondido.</li>
+</ul>
+</aside>
 <h3>Las dos técnicas clásicas</h3>
 <ul>
 <li><strong>Sustitución</strong> — cambiar cada letra por otra cosa (César, Polybios).</li>
@@ -1792,6 +2068,7 @@
 <li><strong>ADFGVX</strong> (Alemania, 1ª Guerra Mundial) usa <strong>las dos</strong>.</li>
 </ul>
 <h3>La historia en una tabla (whitepaper)</h3>
+<h4>Antiguos</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1816,6 +2093,18 @@
 <td><strong>Vigenère</strong></td>
 <td>varios alfabetos + palabra clave (roto en el s. XIX)</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Siglo XX y hoy</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Cuándo</th>
+<th>Cifrado</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>1918</td>
 <td><strong>ADFGVX</strong></td>
@@ -1847,24 +2136,39 @@
 <li>La sustitución simple cae con el <strong>análisis de frecuencias</strong> (la letra más repetida suele ser la E).</li>
 <li>Un cifrado es &quot;seguro&quot; si romperlo cuesta <strong>demasiado tiempo y dinero</strong>, no si es imposible.</li>
 </ul>
-<aside class="callout info"><p class="callout-title">ℹOjo con el whitepaper (es de 2018)</p><p>La &quot;Bombe&quot; polaca <strong>rompía</strong> Enigma, no cifraba. <strong>SSL</strong> y TLS 1.0/1.1 están <strong>retirados</strong> (hoy TLS 1.2/1.3). <strong>DSA</strong> solo firma, no cifra. Para el futuro cuántico ya hay estándares <strong>poscuánticos</strong> (NIST 2024).</p>
+<aside class="callout info"><p class="callout-title">ℹOjo con el whitepaper (es de 2018)</p><ul>
+<li><strong>&quot;Bombe&quot; polaca</strong> → <strong>rompía</strong> Enigma, no cifraba.</li>
+<li><strong>SSL y TLS 1.0/1.1</strong> → están <strong>retirados</strong> (hoy TLS 1.2/1.3).</li>
+<li><strong>DSA</strong> → solo firma, no cifra.</li>
+<li><strong>Futuro cuántico</strong> → ya hay estándares <strong>poscuánticos</strong> (NIST 2024).</li>
+</ul>
 </aside>
 <h3>ADFGVX paso a paso</h3>
 <ol>
-<li>Quitar espacios y acentos: <code>ESTAESUNAMASDELASCONVERSIONES</code>.</li>
-<li><strong>Sustitución</strong> con una tabla 6×6 (filas y columnas A D F G V X): cada letra → <strong>fila + columna</strong>. Ej. con tu tabla: <strong>E</strong> está en fila X, columna G → <code>XG</code>.</li>
-<li><strong>Transposición</strong> con la clave (<code>SEGURO</code>): escribes la secuencia en filas bajo la clave y lees las <strong>columnas en orden alfabético</strong> de la clave (E, G, O, R, S, U).</li>
+<li>Quita espacios y acentos: <code>ESTAESUNAMASDELASCONVERSIONES</code>.</li>
+<li><strong>Sustitución</strong> con una tabla 6×6 (filas y columnas A D F G V X).</li>
+<li>Cada letra pasa a <strong>fila + columna</strong>. Ej. con tu tabla: <strong>E</strong> está en fila X, columna G → <code>XG</code>.</li>
+<li><strong>Transposición</strong> con la clave (<code>SEGURO</code>): escribe la secuencia en filas bajo la clave.</li>
+<li>Lee las <strong>columnas en orden alfabético</strong> de la clave (E, G, O, R, S, U).</li>
 </ol>
-<aside class="callout warning"><p class="callout-title">Revisa tu tarea</p><p>Tu <strong>transposición está bien hecha</strong>, pero las parejas de la sustitución <strong>no salen de la tabla que pegaste</strong> (con esa tabla E = <code>XG</code>, T = <code>AA</code>, S = <code>GD</code>…). Con tu tabla y la clave SEGURO el resultado correcto es:
-<code>GDAGFDFGDG GXGXXGGDVG ADDDFGDDA AGXGAGFGG XXDDDXVXAX DGADGDAXFD</code>
-(comprobado: se descifra y vuelve a dar el mensaje).</p>
+<aside class="callout warning"><p class="callout-title">Revisa tu tarea</p><ul>
+<li>✓ <strong>Transposición</strong> → está bien hecha.</li>
+<li>✗ <strong>Parejas de la sustitución</strong> → no salen de la tabla que pegaste (con esa tabla E = <code>XG</code>, T = <code>AA</code>, S = <code>GD</code>…).</li>
+<li>✓ <strong>Resultado correcto</strong> con tu tabla y la clave SEGURO (comprobado: se descifra y vuelve a dar el mensaje):</li>
+</ul>
+<p><code>GDAGFDFGDG GXGXXGGDVG ADDDFGDDA AGXGAGFGG XXDDDXVXAX DGADGDAXFD</code></p>
 </aside>
 <h3>Esteganografía</h3>
+<p><strong>Qué es</strong></p>
 <ul>
-<li><strong>Qué es</strong> — esconder información dentro de un archivo normal (imagen, audio, vídeo, texto, paquetes de red).</li>
+<li>Esconder información dentro de un archivo normal (imagen, audio, vídeo, texto, paquetes de red).</li>
+</ul>
+<p><strong>Técnicas</strong></p>
+<ul>
 <li><strong>LSB</strong> — cambiar el <strong>último bit</strong> de cada píxel: el color casi no cambia (PNG, BMP).</li>
 <li><strong>DCT</strong> — tocar los coeficientes de compresión del <strong>JPG</strong> (lo usan Steghide y OutGuess).</li>
-<li>Otros: añadir datos al final del archivo, esconderlo en los <strong>metadatos</strong>.</li>
+<li>Añadir datos al final del archivo.</li>
+<li>Esconderlo en los <strong>metadatos</strong>.</li>
 </ul>
 <div class="tbl"><table>
 <thead>
@@ -1884,7 +2188,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>Extraer: <code>steghide extract -sf imagen.jpg</code>.</p>
+<p><strong>Extraer</strong></p>
+<ol>
+<li>Ejecuta <code>steghide extract -sf imagen.jpg</code>.</li>
+</ol>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Cifrado vs esteganografía</summary><p>Cifrar oculta el significado; la esteganografía oculta que existe el mensaje.</p>
 </details>
@@ -1892,6 +2199,8 @@
 </details>
 <details class="callout question"><summary>¿Qué es LSB?</summary><p>Esconder datos en el bit menos significativo de cada píxel.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="#10-cifrado-simetrico-asimetrico-e-hibrido">10 Cifrado simétrico, asimétrico e híbrido</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p><strong>Encrypting</strong> = the message cannot be understood. <strong>Steganography</strong> = nobody knows there <strong>is</strong> a message.</p>
 </aside>
@@ -2006,6 +2315,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="10-cifrado-simetrico-asimetrico-e-hibrido"><h2><a href="#10-cifrado-simetrico-asimetrico-e-hibrido" data-es="10 Cifrado simétrico, asimétrico e híbrido" data-en="10 Symmetric, asymmetric and hybrid encryption">10 Cifrado simétrico, asimétrico e híbrido</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>Simétrico</strong> = rápido, una clave compartida. <strong>Asimétrico</strong> = par de claves, sirve para firmar. <strong>Híbrido</strong> = lo mejor de los dos (así funciona HTTPS).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Para que <strong>solo B lo lea</strong>: cifras con la <strong>pública de B</strong>.</li>
+<li>Para <strong>firmar</strong>: usas tu <strong>privada</strong>; se comprueba con tu <strong>pública</strong>.</li>
+<li><strong>Híbrido</strong> = datos con AES + clave AES cifrada con RSA.</li>
+</ul>
+</aside>
 <p>Teoría base en Ciberseguridad: <a href="ciberseguridad.html#05-criptografia">05 Criptografía</a>.</p>
 <h3>Con cifrado simétrico (una clave secreta compartida)</h3>
 <div class="tbl"><table>
@@ -2061,13 +2376,23 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout warning"><p class="callout-title">Corrige tu tarea 01_16</p><p>El receptor <strong>no</strong> tiene &quot;la misma llave&quot;: descifra con <strong>su clave privada</strong> (la pareja de la pública). Y la firma se comprueba con la <strong>pública del emisor</strong>, no con la del receptor.
-En la 01_15: el <strong>HMAC lo calcula el emisor</strong>, no &quot;el que reciba&quot;.</p>
+<aside class="callout warning"><p class="callout-title">Corrige tu tarea 01_16</p><ul>
+<li>✗ <strong>El receptor tiene &quot;la misma llave&quot;</strong> → descifra con <strong>su clave privada</strong> (la pareja de la pública).</li>
+<li>✗ <strong>Firma comprobada con la pública del receptor</strong> → se comprueba con la <strong>pública del emisor</strong>.</li>
+<li>✗ <strong>01_15: &quot;el que reciba&quot; calcula el HMAC</strong> → el <strong>HMAC lo calcula el emisor</strong>.</li>
+</ul>
 </aside>
 <h3>Híbrido (tu &quot;Reto del día&quot; con OpenSSL)</h3>
 <ul>
-<li>Cifrar un documento grande con RSA es lento → se cifra con <strong>AES</strong> y solo la <strong>clave AES</strong> se cifra con la <strong>pública</strong> del receptor.</li>
+<li>Cifrar un documento grande con RSA es lento.</li>
+<li>Se cifra el documento con <strong>AES</strong>.</li>
+<li>Solo la <strong>clave AES</strong> se cifra con la <strong>pública</strong> del receptor.</li>
 </ul>
+<p><strong>Comandos</strong></p>
+<ol>
+<li>Mira los comandos del bloque de abajo (cifrar, descifrar, firmar, verificar, hash).</li>
+<li>Ejecútalos en ese orden.</li>
+</ol>
 <pre><code class="language-bash">openssl cms -encrypt -aes256 -binary -in documento.txt -out documento.enc personaB.crt        # A cifra para B
 openssl cms -decrypt -in documento.enc -recip personaB.crt -inkey personaB.key -out descifrado.txt   # B descifra con su privada
 openssl cms -sign -in contrato.txt -signer personaA.crt -inkey personaA.key -out contrato.firmado      # A firma
@@ -2077,9 +2402,11 @@ openssl dgst -sha256 -sign personaA.key -out mensaje.sig mensaje.txt            
 openssl x509 -in personaA.crt -pubkey -noout &gt; personaA.pub                      # sacar la pública del certificado
 openssl dgst -sha256 -verify personaA.pub -signature mensaje.sig mensaje.txt     # &quot;Verified OK&quot; o &quot;Verification Failure&quot;
 </code></pre>
-<ul>
-<li>Tu prueba: añadir <code>1000</code> al mensaje → el hash cambia entero y la verificación <strong>falla</strong> = integridad demostrada.</li>
-</ul>
+<p><strong>Tu prueba</strong></p>
+<ol>
+<li>Añade <code>1000</code> al mensaje.</li>
+<li>El hash cambia entero y la verificación <strong>falla</strong> = integridad demostrada.</li>
+</ol>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Por qué el simétrico no da no repudio?</summary><p>Porque emisor y receptor comparten la misma clave: cualquiera de los dos pudo crear el mensaje.</p>
 </details>
@@ -2089,6 +2416,8 @@ openssl dgst -sha256 -verify personaA.pub -signature mensaje.sig mensaje.txt    
 </details>
 <details class="callout question"><summary>¿Qué es un cifrado híbrido?</summary><p>Datos cifrados con simétrico (AES) y la clave simétrica cifrada con asimétrico (RSA).</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Ejecuta <code>openssl dgst -sha256 mensaje.txt</code> sobre un archivo, cambia una letra y compara.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="#11-pki-y-autoridad-de-certificacion">11 PKI y autoridad de certificación</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p><strong>Symmetric</strong> = fast, one shared key. <strong>Asymmetric</strong> = key pair, used for signing. <strong>Hybrid</strong> = the best of both (this is how HTTPS works).</p>
 </aside>
@@ -2179,6 +2508,12 @@ openssl dgst -sha256 -verify personaA.pub -signature mensaje.sig mensaje.txt    
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="11-pki-y-autoridad-de-certificacion"><h2><a href="#11-pki-y-autoridad-de-certificacion" data-es="11 PKI y autoridad de certificación" data-en="11 PKI and certificate authority">11 PKI y autoridad de certificación</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Una <strong>CA</strong> es el &quot;notario&quot;: firma certificados que dicen &quot;esta clave pública es de esta persona&quot;. Si confías en la CA, confías en sus certificados.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>CA</strong> firma; <strong>RA</strong> comprueba quién eres; <strong>VA</strong> valida; <strong>CRL</strong> lista los revocados.</li>
+<li><strong>Clave privada</strong> = solo tuya; <strong>nunca sale de tu equipo</strong>.</li>
+<li>Orden en Easy-RSA: <code>init-pki</code> → <code>build-ca</code> → <code>gen-req</code> → <code>import-req</code> → <code>sign-req</code>.</li>
+</ul>
+</aside>
 <h3>Componentes de una PKI</h3>
 <div class="tbl"><table>
 <thead>
@@ -2210,12 +2545,25 @@ openssl dgst -sha256 -verify personaA.pub -signature mensaje.sig mensaje.txt    
 </tr>
 </tbody>
 </table></div>
+<p><strong>Claves y ficheros</strong></p>
 <ul>
 <li><strong>Clave pública</strong> — la compartes: cifrar para ti o verificar tus firmas.</li>
-<li><strong>Clave privada</strong> — solo tú: descifrar y firmar. <strong>Nunca sale de tu equipo</strong> (permisos <code>-rw-------</code>).</li>
-<li><strong>CSR / .req</strong> — la &quot;solicitud&quot; (tu clave pública + tus datos) que firma la CA. <strong>.crt</strong> — el certificado ya firmado.</li>
+<li><strong>Clave privada</strong> — solo tú: descifrar y firmar.</li>
+<li>La privada <strong>nunca sale de tu equipo</strong> (permisos <code>-rw-------</code>).</li>
+<li><strong>CSR / .req</strong> — la &quot;solicitud&quot; (tu clave pública + tus datos) que firma la CA.</li>
+<li><strong>.crt</strong> — el certificado ya firmado.</li>
 </ul>
 <h3>Tu práctica: CA con Easy-RSA (Ubuntu Server = CA, Kali = cliente)</h3>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>En la CA: <code>init-pki</code> crea la estructura <code>pki/</code>.</li>
+<li>En la CA: <code>build-ca</code> crea la CA (ca.key + ca.crt); pide frase de paso (4+ caracteres).</li>
+<li>En el cliente: <code>gen-req</code> crea clave privada + solicitud (.req).</li>
+<li>En la CA: <code>import-req</code> importa la solicitud.</li>
+<li>En la CA: <code>sign-req</code> la firma (válido 1080 días) → <code>pki/issued/kali-client.crt</code>.</li>
+<li>Con <code>openssl x509</code> mira Issuer, Subject, RSA 2048.</li>
+<li>Pasa el <code>.crt</code> + <code>ca.crt</code> al cliente (carpeta compartida <code>/mnt/labshare</code> o <code>scp</code>).</li>
+</ol>
 <pre><code class="language-bash">./easyrsa init-pki                          # crea la estructura pki/
 ./easyrsa build-ca                          # crea la CA (ca.key + ca.crt); pide frase de paso (4+ caracteres)
 ./easyrsa gen-req kali-client nopass        # en el cliente: clave privada + solicitud (.req)
@@ -2224,32 +2572,14 @@ openssl dgst -sha256 -verify personaA.pub -signature mensaje.sig mensaje.txt    
 openssl x509 -in kali-client.crt -noout -text      # ver Issuer, Subject, RSA 2048
 </code></pre>
 <ul>
-<li>Se pasa el <code>.crt</code> + <code>ca.crt</code> al cliente (carpeta compartida <code>/mnt/labshare</code> o <code>scp</code>).</li>
 <li><code>nopass</code> = la clave privada <strong>sin contraseña</strong>: cómodo en un lab, inseguro en la vida real.</li>
 </ul>
 <h3>Errores de tu práctica (y por qué)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Error</th>
-<th>Por qué</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>./easy</code> en vez de <code>./easyrsa</code></td>
-<td>errata del comando</td>
-</tr>
-<tr>
-<td>&quot;You must type in 4 to 1023 characters&quot;</td>
-<td>la frase de paso de la CA es muy corta</td>
-</tr>
-<tr>
-<td><code>adduser personaA</code> falla</td>
-<td>Linux no admite <strong>mayúsculas</strong> en usuarios por defecto → <code>--force-badname</code> (mejor usar minúsculas)</td>
-</tr>
-</tbody>
-</table></div>
+<ul>
+<li>✗ <strong><code>./easy</code> en vez de <code>./easyrsa</code></strong> → errata del comando.</li>
+<li>✗ <strong>&quot;You must type in 4 to 1023 characters&quot;</strong> → la frase de paso de la CA es muy corta.</li>
+<li>✗ <strong><code>adduser personaA</code> falla</strong> → Linux no admite <strong>mayúsculas</strong> en usuarios por defecto; usa <code>--force-badname</code> (mejor usar minúsculas).</li>
+</ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>RA vs CA</summary><p>La RA comprueba la identidad; la CA firma (emite) el certificado.</p>
 </details>
@@ -2257,6 +2587,8 @@ openssl x509 -in kali-client.crt -noout -text      # ver Issuer, Subject, RSA 20
 </details>
 <details class="callout question"><summary>¿Qué contiene una solicitud (CSR)?</summary><p>Tu clave pública y tus datos (DN), para que la CA los firme.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria los 5 comandos de Easy-RSA en orden.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="#10-cifrado-simetrico-asimetrico-e-hibrido">10 Cifrado simétrico, asimétrico e híbrido</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>A <strong>CA</strong> is the &quot;notary&quot;: it signs certificates that say &quot;this public key belongs to this person&quot;. If you trust the CA, you trust its certificates.</p>
 </aside>
@@ -2342,7 +2674,14 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="12-wireshark-filtros"><h2><a href="#12-wireshark-filtros" data-es="12 Wireshark - filtros" data-en="12 Wireshark - filters">12 Wireshark - filtros</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Wireshark <strong>captura todo</strong>; el <strong>filtro</strong> (barra verde) te deja ver solo lo que buscas.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><code>||</code> = <strong>o</strong> (más paquetes); <code>&amp;&amp;</code> = <strong>y</strong> (menos paquetes); <code>!</code> = no.</li>
+<li>Filtros base: <code>tcp.port == 443</code>, <code>udp</code>, <code>dhcp</code>, <code>icmp</code>, <code>dns</code>, <code>http</code>.</li>
+<li>Clic derecho en un campo → <strong>Aplicar como filtro</strong>.</li>
+</ul>
+</aside>
 <h3>Filtros que usaste (y mejores)</h3>
+<h4>Por protocolo</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2368,6 +2707,25 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 <td><code>icmp</code></td>
 </tr>
 <tr>
+<td>solo DNS</td>
+<td><code>dns</code></td>
+</tr>
+<tr>
+<td>tráfico web sin cifrar</td>
+<td><code>http</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Por dirección o contenido</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Quiero ver</th>
+<th>Filtro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td>una IP concreta</td>
 <td><code>ip.addr == 104.21.25.170</code></td>
 </tr>
@@ -2380,16 +2738,8 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 <td><code>ip.addr == 104.21.25.170 &amp;&amp; tcp.port == 443</code></td>
 </tr>
 <tr>
-<td>solo DNS</td>
-<td><code>dns</code></td>
-</tr>
-<tr>
 <td>solo <strong>tu</strong> nslookup</td>
 <td><code>dns.qry.name contains &quot;madrid&quot;</code></td>
-</tr>
-<tr>
-<td>tráfico web sin cifrar</td>
-<td><code>http</code></td>
 </tr>
 <tr>
 <td>una MAC</td>
@@ -2397,20 +2747,27 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 </tr>
 </tbody>
 </table></div>
+<p><strong>Operadores</strong></p>
 <ul>
-<li><code>||</code> = <strong>o</strong> (más paquetes) · <code>&amp;&amp;</code> = <strong>y</strong> (menos paquetes) · <code>!</code> = no.</li>
-<li>Truco: clic derecho en un campo → <strong>Aplicar como filtro</strong>. Para leer una conversación: <strong>Seguir → flujo TCP/HTTP</strong>.</li>
+<li><code>||</code> = <strong>o</strong> (más paquetes).</li>
+<li><code>&amp;&amp;</code> = <strong>y</strong> (menos paquetes).</li>
+<li><code>!</code> = no.</li>
+</ul>
+<p><strong>Trucos</strong></p>
+<ul>
+<li>Clic derecho en un campo → <strong>Aplicar como filtro</strong>.</li>
+<li>Para leer una conversación: <strong>Seguir → flujo TCP/HTTP</strong>.</li>
 </ul>
 <h3>Lo que viste en tu captura</h3>
 <ul>
-<li><strong>DHCP</strong>: Discover y Request salen de <code>0.0.0.0</code> a <code>255.255.255.255</code> (aún no tienes IP → broadcast).</li>
-<li><strong>HTTPS (TLS)</strong> solo enseña &quot;Application Data&quot;: el contenido va cifrado.</li>
-<li><strong>QUIC</strong> (UDP 443) = HTTPS de Google/YouTube por UDP.</li>
-<li><strong>HSRPv2</strong> a <code>224.0.0.102</code> = dos routers del centro (Active/Standby) compartiendo la puerta de enlace → <strong>alta disponibilidad</strong>.</li>
+<li><strong>DHCP</strong> — Discover y Request salen de <code>0.0.0.0</code> a <code>255.255.255.255</code> (aún no tienes IP → broadcast).</li>
+<li><strong>HTTPS (TLS)</strong> — solo enseña &quot;Application Data&quot;: el contenido va cifrado.</li>
+<li><strong>QUIC</strong> (UDP 443) — HTTPS de Google/YouTube por UDP.</li>
+<li><strong>HSRPv2</strong> a <code>224.0.0.102</code> — dos routers del centro (Active/Standby) compartiendo la puerta de enlace → <strong>alta disponibilidad</strong>.</li>
 </ul>
 <aside class="callout warning"><p class="callout-title">De tu tarea</p><ul>
-<li><code>dns || udp</code> enseña <strong>todo</strong> UDP, no solo tu búsqueda → usa <code>dns.qry.name contains &quot;madrid&quot;</code>.</li>
-<li>Los ping que capturaste venían de <strong>10.2.0.1</strong> (otra red), por eso la MAC origen era la del router Cisco: <strong>de un equipo de otra red nunca ves su MAC</strong>, solo la del router.</li>
+<li>✗ <strong><code>dns || udp</code></strong> → enseña <strong>todo</strong> UDP, no solo tu búsqueda; usa <code>dns.qry.name contains &quot;madrid&quot;</code>.</li>
+<li>✗ <strong>MAC origen de los ping</strong> → venían de <strong>10.2.0.1</strong> (otra red), por eso era la del router Cisco: <strong>de un equipo de otra red nunca ves su MAC</strong>, solo la del router.</li>
 </ul>
 </aside>
 <h3>Test rápido</h3>
@@ -2420,6 +2777,8 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 </details>
 <details class="callout question"><summary>¿Puedes ver la MAC de un PC de otra red?</summary><p>No, solo la del router que te reenvía el paquete.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Abre Wireshark, captura 10 segundos y escribe <code>icmp</code> en la barra verde mientras haces un ping.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a> · <a href="#05-servicios-puertos-y-tcp">05 Servicios, puertos y TCP</a> · <a href="#07-malware-y-ataque-mitm">07 Malware y ataque MITM</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Wireshark <strong>captures everything</strong>; the <strong>filter</strong> (green bar) lets you see only what you are looking for.</p>
 </aside>
@@ -2503,7 +2862,13 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 </details>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Security and high availability</a> · <a href="#05-servicios-puertos-y-tcp">05 Services, ports and TCP</a> · <a href="#07-malware-y-ataque-mitm">07 Malware and MITM attack</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="chuleta-de-comandos-sad"><h2><a href="#chuleta-de-comandos-sad" data-es="Chuleta de comandos SAD" data-en="SAD commands cheat sheet">Chuleta de comandos SAD</a></h2><div data-l="es"><h3>Windows</h3>
+<section class="note" id="chuleta-de-comandos-sad"><h2><a href="#chuleta-de-comandos-sad" data-es="Chuleta de comandos SAD" data-en="SAD commands cheat sheet">Chuleta de comandos SAD</a></h2><div data-l="es"><aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Cifrar carpeta en Windows: <code>cipher /e carpeta</code>; integridad: <code>sfc /scannow</code>.</li>
+<li>Hash con OpenSSL: <code>openssl dgst -sha256 fichero</code>.</li>
+<li>Filtro Wireshark más usado: <code>tcp.port == 443</code>.</li>
+</ul>
+</aside>
+<h3>Windows</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2593,6 +2958,7 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 </tbody>
 </table></div>
 <h3>OpenSSL</h3>
+<h4>Cifrar, descifrar y firmar (cms)</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2617,6 +2983,17 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 <td><code>openssl cms -verify -in c.firmado -CAfile ca.crt -out c.txt</code></td>
 <td>verificar firma</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Hashes y certificados</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>openssl dgst -sha256 fichero</code></td>
 <td>hash SHA-256</td>
@@ -2640,7 +3017,17 @@ openssl x509 -in kali-client.crt -noout -text      # see Issuer, Subject, RSA 20
 </tbody>
 </table></div>
 <h3>Wireshark</h3>
-<p><code>tcp.port == 443</code> · <code>udp</code> · <code>dhcp</code> · <code>icmp</code> · <code>dns</code> · <code>http</code> · <code>ip.addr == X</code> · <code>eth.addr == X</code> · <code>||</code> (o) · <code>&amp;&amp;</code> (y) · <code>!</code> (no)</p>
+<p><strong>Protocolos</strong></p>
+<ul>
+<li><code>tcp.port == 443</code> · <code>udp</code> · <code>dhcp</code> · <code>icmp</code> · <code>dns</code> · <code>http</code></li>
+</ul>
+<p><strong>Direcciones y operadores</strong></p>
+<ul>
+<li><code>ip.addr == X</code> · <code>eth.addr == X</code></li>
+<li><code>||</code> (o) · <code>&amp;&amp;</code> (y) · <code>!</code> (no)</li>
+</ul>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Ejecuta <code>openssl dgst -sha256</code> sobre un fichero cualquiera, cambia una letra y vuelve a ejecutarlo.</p>
+</aside>
 <p>Related: <a href="seguridad-alta-disponibilidad.html">Seguridad y alta disponibilidad</a></p>
 </div><div data-l="en" lang="en" hidden><h3>Windows</h3>
 <div class="tbl"><table>

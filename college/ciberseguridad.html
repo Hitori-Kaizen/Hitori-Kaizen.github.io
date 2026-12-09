@@ -69,6 +69,7 @@
   .callout > :last-child { margin-bottom:0; } .callout p:first-child { margin-top:0; }
   .callout-title { font:14px var(--display); text-transform:uppercase; margin:0 0 6px; }
   .callout.tip { border-style:dashed; } .callout.warning { border-width:2px 2px 2px 8px; } .callout.success { background:var(--hi); } .callout.info, .callout.note { border-style:dotted; }
+  .callout.abstract { border-width:3px; background:var(--hi); } .callout.todo { border-width:2px 2px 2px 8px; border-style:solid; }
   details.callout { padding:0; border-style:dashed; }
   details.callout summary { cursor:pointer; padding:12px 16px; list-style:none; font-family:var(--type); }
   details.callout summary::-webkit-details-marker { display:none; }
@@ -114,11 +115,21 @@
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
 <div data-l="es"><h1 class="class-title">Ciberseguridad (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> proteger redes y equipos. Teoría (ataques, malware, cifrado) + práctica en Packet Tracer (ASA, VPN, WiFi con AAA, IoT, seguridad de puertos).</p>
+<aside class="callout abstract"><p class="callout-title">Por dónde empiezo</p><ol>
+<li>Lee <a href="#01-conceptos-basicos">01 Conceptos básicos</a> (es la más corta).</li>
+<li>Haz el test rápido del final de esa nota.</li>
+<li>Abre el lab interactivo (abajo) y haz un <code>ping</code> entre dos PC.</li>
+</ol>
+</aside>
 <h2>Teoría</h2>
+<h3>Bases</h3>
 <ol>
 <li><a href="#01-conceptos-basicos">01 Conceptos básicos</a> — CIA, tipos de seguridad, defensa en profundidad</li>
 <li><a href="#02-atacantes-y-herramientas">02 Atacantes y herramientas</a> — tipos de hacker y sus herramientas</li>
 <li><a href="#03-malware">03 Malware</a> — virus, gusano, troyano, ransomware…</li>
+</ol>
+<h3>Ataques y defensa</h3>
+<ol start="4">
 <li><a href="#04-ataques-de-red">04 Ataques de red</a> — sondeo, acceso, DoS, ingeniería social, ARP / DNS / DHCP</li>
 <li><a href="#05-criptografia">05 Criptografía</a> — hash, HMAC, simétrico, asimétrico, Diffie-Hellman</li>
 <li><a href="#06-defensa-y-navegacion-segura">06 Defensa y navegación segura</a> — firewall, proxy, IPS, WiFi, HTTPS, contraseñas</li>
@@ -130,6 +141,7 @@
 <li><a href="#09-seguridad-de-puertos-mac">09 Seguridad de puertos (MAC)</a></li>
 <li><a href="#10-wifi-con-aaa-e-iot">10 WiFi con AAA e IoT</a></li>
 </ol>
+<h3>Repaso y soluciones</h3>
 <ul>
 <li><a href="#labs-de-packet-tracer">Labs de Packet Tracer</a> — tus 11 labs: qué es cada uno y qué falla</li>
 <li><a href="#simulacro-de-examen-solucion">Simulacro de examen - solución</a></li>
@@ -143,11 +155,15 @@
 <li>Va con <a href="#02-atacantes-y-herramientas">02 Atacantes y herramientas</a>.</li>
 </ul>
 <h2>Antes del examen</h2>
+<h3>Práctica</h3>
 <ul>
 <li>Sé configurar el ASA de memoria (inside, outside, DHCP, WebVPN) → <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP y WebVPN</a></li>
 <li>Sé la plantilla de VPN y qué cambia en cada router → <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a></li>
 <li>Sé montar WiFi WPA2-Enterprise + AAA + IoT con RFID → <a href="#10-wifi-con-aaa-e-iot">10 WiFi con AAA e IoT</a></li>
 <li>Sé port-security sticky + shutdown → <a href="#09-seguridad-de-puertos-mac">09 Seguridad de puertos (MAC)</a></li>
+</ul>
+<h3>Repaso</h3>
+<ul>
 <li>Repasé los fallos de <a href="#simulacro-de-examen-solucion">Simulacro de examen - solución</a></li>
 <li>Repasé la CIA, tipos de malware y ataques (tests rápidos al final de cada nota)</li>
 </ul>
@@ -194,6 +210,12 @@
 <p class="lang-note" data-en="Click a question to see the answer." data-es="Haz clic en una pregunta para ver la respuesta.">Haz clic en una pregunta para ver la respuesta.</p><p class="actions"><a class="btn" href="ciberseguridad-lab/index.html" data-en="Try my Packet Tracer labs →" data-es="Probar mis labs de Packet Tracer →">Probar mis labs de Packet Tracer →</a></p></header>
 <section class="note" id="01-conceptos-basicos"><h2><a href="#01-conceptos-basicos" data-es="01 Conceptos básicos" data-en="01 Basic concepts">01 Conceptos básicos</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Seguridad = que los datos sean <strong>secretos</strong>, <strong>correctos</strong> y estén <strong>siempre disponibles</strong>.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>CIA</strong> = Confidencialidad (cifrado), Integridad (hash), Disponibilidad (repuestos y backups).</li>
+<li>La seguridad tiene 3 tipos: física, lógica y humana (la humana es el eslabón más débil).</li>
+<li><strong>Defensa en profundidad</strong> = muchas capas juntas, no una sola barrera.</li>
+</ul>
+</aside>
 <h3>Tríada CIA</h3>
 <div class="tbl"><table>
 <thead>
@@ -225,16 +247,25 @@
 <ul>
 <li><strong>Física</strong> — que nadie toque el equipo (puertas, llaves, rack cerrado).</li>
 <li><strong>Lógica</strong> — contraseñas, cifrado, programas.</li>
-<li><strong>Humana</strong> — lo que hace el usuario. Es el eslabón más débil.</li>
+<li><strong>Humana</strong> — lo que hace el usuario.</li>
+<li>La humana es el eslabón más débil.</li>
 </ul>
 <h3>Palabras clave</h3>
+<h4>Ataque</h4>
 <ul>
 <li><strong>Vector de ataque</strong> — el camino por el que entra el atacante (desde dentro o desde fuera).</li>
-<li><strong>Amenaza interna</strong> — un empleado. Hace más daño porque ya está dentro.</li>
-<li><strong>Pérdida de datos</strong> — datos robados o filtrados → mala imagen, multas, perder clientes y dinero.</li>
+<li><strong>Amenaza interna</strong> — un empleado.</li>
+<li>Hace más daño porque ya está dentro.</li>
+<li><strong>Vulnerabilidad</strong> — un fallo.</li>
+<li><strong>Exploit</strong> — lo que aprovecha ese fallo.</li>
+</ul>
+<h4>Defensa y daños</h4>
+<ul>
+<li><strong>Pérdida de datos</strong> — datos robados o filtrados.</li>
+<li>Consecuencias: mala imagen, multas, perder clientes y dinero.</li>
 <li><strong>DLP</strong> — medidas para que no se escapen datos.</li>
-<li><strong>Defensa en profundidad</strong> — muchas capas juntas: VPN + firewall ASA + IPS + ESA/WSA + servidor AAA + routers y switches protegidos.</li>
-<li><strong>Vulnerabilidad</strong> — un fallo. <strong>Exploit</strong> — lo que aprovecha ese fallo.</li>
+<li><strong>Defensa en profundidad</strong> — muchas capas juntas.</li>
+<li>Capas: VPN + firewall ASA + IPS + ESA/WSA + servidor AAA + routers y switches protegidos.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué parte de la CIA protege un hash?</summary><p>Integridad.</p>
@@ -243,6 +274,8 @@
 </details>
 <details class="callout question"><summary>Contraseñas y cifrado, ¿qué tipo de seguridad son?</summary><p>Lógica.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · Siguiente: <a href="#02-atacantes-y-herramientas">02 Atacantes y herramientas</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Security = data is <strong>secret</strong>, <strong>correct</strong> and <strong>always available</strong>.</p>
 </aside>
@@ -299,7 +332,14 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="02-atacantes-y-herramientas"><h2><a href="#02-atacantes-y-herramientas" data-es="02 Atacantes y herramientas" data-en="02 Attackers and tools">02 Atacantes y herramientas</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>No todos los hackers son malos: depende de <strong>para qué</strong> usan lo que saben.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Sombrero <strong>blanco</strong> = ético y legal; <strong>negro</strong> = ataca para dinero o daño; <strong>gris</strong> = entra sin permiso pero sin robar.</li>
+<li><strong>Nmap</strong> escanea puertos; <strong>Wireshark</strong> captura tráfico; <strong>Metasploit</strong> explota fallos.</li>
+<li><strong>Zero-day</strong> = fallo que nadie conocía todavía (sin parche).</li>
+</ul>
+</aside>
 <h3>Tipos de hacker</h3>
+<h4>Según el sombrero</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -320,6 +360,17 @@
 <td>Sombrero <strong>negro</strong></td>
 <td>ataca para ganar dinero o hacer daño</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Otros perfiles</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Script kiddie</td>
 <td>novato que usa herramientas de otros</td>
@@ -344,6 +395,7 @@
 </table></div>
 <p>Vídeo: <a href="https://www.youtube.com/watch?v=DCefgvFYajQ">¿Qué es el hacking ético?</a> — el white hat ayuda a la empresa a reforzar su seguridad.</p>
 <h3>Herramientas (una línea cada una)</h3>
+<h4>Buscar y espiar</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -383,6 +435,18 @@
 <td>ver si hay rootkits escondidos</td>
 <td>AIDE</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Atacar, analizar y proteger</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Para qué</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Fuzzer</td>
 <td>buscar fallos metiendo datos raros</td>
@@ -421,15 +485,19 @@
 </tbody>
 </table></div>
 <h3>Tipos de ataque</h3>
+<h4>Ver y cambiar datos</h4>
 <ul>
 <li><strong>Escucha (sniffing)</strong> — leen tu tráfico.</li>
 <li><strong>Modificación</strong> — cambian los datos por el camino.</li>
+<li><strong>Man-in-the-middle (MITM)</strong> — se ponen en medio y ven/cambian todo.</li>
+<li><strong>Analizador de protocolos</strong> — si no va cifrado, lo ven todo.</li>
+</ul>
+<h4>Robar identidad o tumbar</h4>
+<ul>
 <li><strong>Suplantación de IP</strong> — fingen ser una IP de dentro.</li>
 <li><strong>Contraseña</strong> — con tu cuenta tienen tus mismos permisos.</li>
-<li><strong>DoS</strong> — tumban el servicio.</li>
-<li><strong>Man-in-the-middle (MITM)</strong> — se ponen en medio y ven/cambian todo.</li>
 <li><strong>Clave comprometida</strong> — tienen tu clave y leen lo cifrado.</li>
-<li><strong>Analizador de protocolos</strong> — si no va cifrado, lo ven todo.</li>
+<li><strong>DoS</strong> — tumban el servicio.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué tipo de hacker es el del vídeo de Prosegur?</summary><p>Sombrero blanco (hacker ético).</p>
@@ -438,6 +506,8 @@
 </details>
 <details class="callout question"><summary>¿Qué es un zero-day?</summary><p>Un fallo que nadie conocía todavía (sin parche).</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · Siguiente: <a href="#03-malware">03 Malware</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Not all hackers are bad: it depends on <strong>what for</strong> they use what they know.</p>
 </aside>
@@ -584,8 +654,21 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="03-malware"><h2><a href="#03-malware" data-es="03 Malware" data-en="03 Malware">03 Malware</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Malware = programa &quot;disfrazado&quot; que entra en tu equipo sin que lo sepas para robar, espiar o romper.</p>
 </aside>
-<p><strong>Hoy se usa para:</strong> robar datos y contraseñas · crear botnets (ordenadores zombis para spam y DoS) · venderte antivirus falsos · cifrar tus archivos y pedir rescate.</p>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Virus</strong> necesita que tú lo abras; <strong>gusano</strong> se extiende solo por la red.</li>
+<li><strong>Ransomware</strong> cifra tus archivos y pide rescate: la defensa son los backups.</li>
+<li>El antivirus detecta por <strong>firmas</strong> conocidas y por <strong>comportamiento</strong> raro.</li>
+</ul>
+</aside>
+<h3>Para qué se usa hoy</h3>
+<ul>
+<li>Robar datos y contraseñas.</li>
+<li>Crear botnets (ordenadores zombis para spam y DoS).</li>
+<li>Venderte antivirus falsos.</li>
+<li>Cifrar tus archivos y pedir rescate.</li>
+</ul>
 <h3>Tipos</h3>
+<h4>Se extienden o se disfrazan</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -614,6 +697,17 @@
 <td><strong>Rootkit</strong></td>
 <td>da control de administrador y se esconde muy bien; a veces toca reinstalar</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Espían o molestan</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué es / qué hace</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>Spyware</strong></td>
 <td>espía y envía tus datos sin permiso</td>
@@ -632,8 +726,12 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Tipos de virus:</strong> de arranque · de firmware · de macro (Office) · de programa · de script.</p>
-<p><strong>Tipos de troyano:</strong> acceso remoto · envío de datos · destructivo · proxy (te usa para atacar a otros) · FTP · desactiva el antivirus · DoS · keylogger.</p>
+<h4>Subtipos</h4>
+<ul>
+<li><strong>Tipos de virus:</strong> de arranque · de firmware · de macro (Office) · de programa · de script.</li>
+<li><strong>Tipos de troyano (1):</strong> acceso remoto · envío de datos · destructivo · proxy (te usa para atacar a otros).</li>
+<li><strong>Tipos de troyano (2):</strong> FTP · desactiva el antivirus · DoS · keylogger.</li>
+</ul>
 <h3>Cómo entra</h3>
 <ol>
 <li>Un <strong>fallo</strong> del sistema o de un programa → mantén todo actualizado.</li>
@@ -645,7 +743,7 @@
 <ul>
 <li><strong>Antivirus</strong> — busca firmas de virus conocidos + comportamientos raros.</li>
 <li><strong>Antispyware</strong> — complementa al antivirus.</li>
-<li>Actualizaciones, backups, no abrir cosas raras.</li>
+<li>Actualiza, haz backups y no abras cosas raras.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>Diferencia entre virus y gusano</summary><p>El virus necesita que alguien lo ejecute; el gusano se extiende solo.</p>
@@ -654,6 +752,8 @@
 </details>
 <details class="callout question"><summary>¿Cuáles son los 2 métodos de detección de un antivirus?</summary><p>Comparar con firmas conocidas y detectar comportamiento sospechoso.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · Siguiente: <a href="#04-ataques-de-red">04 Ataques de red</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Malware = a &quot;disguised&quot; program that gets into your computer without you knowing, to steal, spy or break things.</p>
 </aside>
@@ -731,6 +831,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="04-ataques-de-red"><h2><a href="#04-ataques-de-red" data-es="04 Ataques de red" data-en="04 Network attacks">04 Ataques de red</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>3 familias: <strong>sondeo</strong> (mirar), <strong>acceso</strong> (entrar), <strong>DoS</strong> (tumbar).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Orden de un ataque: primero <strong>sondeo</strong> (mirar), luego <strong>acceso</strong> (entrar).</li>
+<li>TCP abre con 3 pasos: SYN → SYN-ACK → ACK.</li>
+<li>DHCP falso, ARP poisoning y DNS envenenado son formas de hacer <strong>MITM</strong>.</li>
+</ul>
+</aside>
 <h3>1. Sondeo (reconocimiento)</h3>
 <p>Primero miran, luego atacan. Pasos:</p>
 <ol>
@@ -744,9 +850,13 @@
 <ul>
 <li><strong>Contraseña</strong> — adivinar o crackear claves.</li>
 <li><strong>Spoofing</strong> — fingir ser otro (IP, MAC o DHCP falsos).</li>
-<li>Abuso de confianza · redirección de puertos · MITM · <strong>buffer overflow</strong> (desbordar memoria).</li>
+<li><strong>Abuso de confianza</strong> — aprovechar una relación de confianza entre equipos.</li>
+<li><strong>Redirección de puertos</strong> — desviar el tráfico a otro puerto.</li>
+<li><strong>MITM</strong> — ponerse en medio.</li>
+<li><strong>Buffer overflow</strong> — desbordar memoria.</li>
 </ul>
 <h3>3. Ingeniería social (engañar a personas)</h3>
+<h4>Por correo o con excusas</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -775,6 +885,17 @@
 <td>Quid pro quo</td>
 <td>&quot;te doy algo a cambio de tus datos&quot;</td>
 </tr>
+</tbody>
+</table></div>
+<h4>En persona</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Ataque</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Baiting (cebo)</td>
 <td>deja un USB infectado para que lo enchufes</td>
@@ -797,47 +918,73 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Buenas prácticas (imagen de la diapositiva):</strong> nunca des tu usuario/contraseña · no dejes claves apuntadas · avisa de gente sospechosa · bloquea el PC al irte · no abras correos de desconocidos · no repitas contraseñas del trabajo · no publiques cosas del trabajo en redes · destruye papeles confidenciales.</p>
+<h4>Buenas prácticas (imagen de la diapositiva)</h4>
+<ul>
+<li>Nunca des tu usuario/contraseña.</li>
+<li>No dejes claves apuntadas.</li>
+<li>Avisa de gente sospechosa.</li>
+<li>Bloquea el PC al irte.</li>
+<li>No abras correos de desconocidos.</li>
+<li>No repitas contraseñas del trabajo.</li>
+<li>No publiques cosas del trabajo en redes.</li>
+<li>Destruye papeles confidenciales.</li>
+</ul>
 <h3>4. DoS y DDoS</h3>
 <ul>
 <li><strong>DoS</strong> — tumbar un servicio: mucho tráfico o paquetes mal formados.</li>
 <li><strong>DDoS</strong> — lo mismo pero desde muchos equipos a la vez (botnet).</li>
 </ul>
 <h3>5. Ataques IP e ICMP</h3>
+<h4>IP</h4>
 <ul>
-<li><strong>IP no comprueba el origen</strong> → se puede falsificar la IP (spoofing).
-<ul>
+<li><strong>IP no comprueba el origen</strong> → se puede falsificar la IP (spoofing).</li>
 <li><em>No ciego</em>: el atacante ve el tráfico (puede robar la sesión).</li>
 <li><em>Ciego</em>: no lo ve (se usa para DoS).</li>
 </ul>
-</li>
-<li><strong>ICMP</strong> (el ping) lo usan para descubrir la red. Mensajes que usan: echo request/reply, unreachable, mask reply, redirect (MITM), router discovery (rutas falsas).</li>
+<h4>ICMP</h4>
+<ul>
+<li><strong>ICMP</strong> (el ping) lo usan para descubrir la red.</li>
+<li>Mensajes que usan: echo request/reply, unreachable, mask reply, redirect (MITM), router discovery (rutas falsas).</li>
 <li><strong>Smurf / amplificación y reflejo</strong> — pings con tu IP falsa a muchos equipos → todas las respuestas te llegan a ti.</li>
 <li><strong>Defensa:</strong> ACL en el borde que bloquee ICMP desde Internet + firewall / IDS.</li>
 </ul>
 <h3>6. TCP y UDP</h3>
+<h4>TCP</h4>
 <ul>
-<li><strong>TCP 3 pasos:</strong> SYN → SYN-ACK → ACK. <strong>Cierre 4 pasos:</strong> FIN → ACK → FIN → ACK.</li>
+<li><strong>TCP 3 pasos:</strong> SYN → SYN-ACK → ACK.</li>
+<li><strong>Cierre 4 pasos:</strong> FIN → ACK → FIN → ACK.</li>
 <li><strong>Flags TCP:</strong> URG, ACK, PSH, RST, SYN, FIN.</li>
+</ul>
+<h4>Ataques TCP</h4>
+<ul>
 <li><strong>Inundación SYN</strong> — mandan muchos SYN y no acaban → el servidor se llena de conexiones a medias.</li>
 <li><strong>Reset TCP</strong> — mandan un RST falso y cortan tu conexión.</li>
 <li><strong>Secuestro de sesión</strong> — se hacen pasar por ti en una conexión ya abierta.</li>
-<li><strong>UDP</strong> — sin conexión y sin cifrado. <strong>UDP flood</strong> (LOIC) satura la red.</li>
+</ul>
+<h4>UDP</h4>
+<ul>
+<li><strong>UDP</strong> — sin conexión y sin cifrado.</li>
+<li><strong>UDP flood</strong> (LOIC) satura la red.</li>
 </ul>
 <h3>7. ARP, DNS y DHCP</h3>
+<h4>ARP</h4>
 <ul>
 <li><strong>ARP poisoning</strong> — el atacante dice &quot;la MAC del router soy yo&quot; (ARP gratuito) → todo pasa por él (MITM).</li>
-<li><strong>DNS:</strong>
-<ul>
-<li>Envenenamiento de caché → te mandan a una web falsa.</li>
-<li>Amplificación DNS → DoS usando resolvers abiertos.</li>
-<li>Fast flux / DGA → esconden servidores malos cambiando IPs y nombres.</li>
-<li>Domain shadowing → crean subdominios ocultos con cuentas robadas.</li>
-<li><strong>Túnel DNS</strong> → esconden datos dentro de consultas DNS. Defensa: filtrar e inspeccionar DNS (consultas muy largas = sospechoso).</li>
 </ul>
-</li>
+<h4>DNS</h4>
+<ul>
+<li><strong>Envenenamiento de caché</strong> → te mandan a una web falsa.</li>
+<li><strong>Amplificación DNS</strong> → DoS usando resolvers abiertos.</li>
+<li><strong>Fast flux / DGA</strong> → esconden servidores malos cambiando IPs y nombres.</li>
+<li><strong>Domain shadowing</strong> → crean subdominios ocultos con cuentas robadas.</li>
+<li><strong>Túnel DNS</strong> → esconden datos dentro de consultas DNS.</li>
+<li>Defensa del túnel: filtrar e inspeccionar DNS (consultas muy largas = sospechoso).</li>
+</ul>
+<h4>DHCP</h4>
+<ul>
 <li><strong>DHCP</strong> normal = <strong>DORA</strong>: Discover → Offer → Request → Ack.</li>
-<li><strong>DHCP spoofing</strong> — un servidor DHCP falso da gateway falso (MITM), DNS falso o IP mala (DoS). El cliente coge la <strong>primera</strong> oferta que le llega.</li>
+<li><strong>DHCP spoofing</strong> — un servidor DHCP falso da gateway falso (MITM), DNS falso o IP mala (DoS).</li>
+<li>El cliente coge la <strong>primera</strong> oferta que le llega.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué va antes: sondeo o acceso?</summary><p>Sondeo.</p>
@@ -848,6 +995,8 @@
 </details>
 <details class="callout question"><summary>¿Qué es tailgating?</summary><p>Colarse detrás de alguien autorizado en una zona protegida.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · Siguiente: <a href="#05-criptografia">05 Criptografía</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>3 families: <strong>probing</strong> (looking), <strong>access</strong> (getting in), <strong>DoS</strong> (taking down).</p>
 </aside>
@@ -972,6 +1121,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="05-criptografia"><h2><a href="#05-criptografia" data-es="05 Criptografía" data-en="05 Cryptography">05 Criptografía</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Cifrar = que solo lo lea quien tiene la clave. Hash = comprobar que nadie lo cambió.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>Simétrico</strong> = misma clave, rápido (AES); <strong>asimétrico</strong> = pública/privada, lento (RSA).</li>
+<li><strong>Hash</strong> comprueba integridad; <strong>HMAC</strong> = hash + clave secreta, comprueba también quién lo envió.</li>
+<li><strong>Diffie-Hellman</strong> crea una clave compartida sin enviarla.</li>
+</ul>
+</aside>
 <h3>Los 4 elementos de una comunicación segura</h3>
 <div class="tbl"><table>
 <thead>
@@ -1006,15 +1161,18 @@
 </table></div>
 <h3>Hash</h3>
 <ul>
-<li><strong>Qué es:</strong> una &quot;huella&quot; de tamaño fijo de los datos. No se puede volver atrás.</li>
-<li><strong>Qué hace:</strong> si el hash cambia → los datos cambiaron.</li>
-<li>MD5 (128 bits, viejo) · SHA-1 (160 bits, obsoleto) · <strong>SHA-2</strong> (256/384/512, el bueno).</li>
-<li>Ojo: el hash solo no frena un MITM (cualquiera puede calcularlo).</li>
+<li><strong>Qué es</strong> — una &quot;huella&quot; de tamaño fijo de los datos.</li>
+<li>No se puede volver atrás.</li>
+<li><strong>Qué hace</strong> — si el hash cambia → los datos cambiaron.</li>
+<li><strong>MD5</strong> — 128 bits, viejo.</li>
+<li><strong>SHA-1</strong> — 160 bits, obsoleto.</li>
+<li><strong>SHA-2</strong> — 256/384/512, el bueno.</li>
+<li>El hash solo no frena un MITM → cualquiera puede calcularlo, usa HMAC.</li>
 </ul>
 <h3>HMAC</h3>
 <ul>
-<li><strong>Qué es:</strong> hash + una <strong>clave secreta</strong>.</li>
-<li><strong>Qué hace:</strong> solo quien tiene la clave puede calcularlo → demuestra quién lo envió.</li>
+<li><strong>Qué es</strong> — hash + una <strong>clave secreta</strong>.</li>
+<li><strong>Qué hace</strong> — solo quien tiene la clave puede calcularlo → demuestra quién lo envió.</li>
 </ul>
 <h3>Simétrico vs asimétrico</h3>
 <div class="tbl"><table>
@@ -1053,12 +1211,25 @@
 </tr>
 </tbody>
 </table></div>
-<p>Usan asimétrico: IKE (VPN), SSL/TLS (HTTPS), SSH, PGP (correo).</p>
+<p><strong>Usan asimétrico:</strong></p>
+<ul>
+<li>IKE (VPN)</li>
+<li>SSL/TLS (HTTPS)</li>
+<li>SSH</li>
+<li>PGP (correo)</li>
+</ul>
 <h3>Diffie-Hellman (DH)</h3>
 <ul>
-<li><strong>Qué es:</strong> dos equipos crean la <strong>misma clave secreta</strong> sin enviarla nunca.</li>
-<li><strong>Ejemplo de los colores:</strong> los dos eligen amarillo (público). Alice añade rojo, Bob azul (secretos). Se mandan sus mezclas. Cada uno añade su secreto otra vez → los dos acaban con el mismo <strong>marrón</strong> = la clave.</li>
-<li>En la VPN es el <code>group</code> (1, 2, 5…): cuanto más alto, más seguro.</li>
+<li><strong>Qué es</strong> — dos equipos crean la <strong>misma clave secreta</strong> sin enviarla nunca.</li>
+<li><strong>Ejemplo de los colores:</strong>
+<ol>
+<li>Los dos eligen amarillo (público).</li>
+<li>Alice añade rojo, Bob azul (secretos).</li>
+<li>Se mandan sus mezclas.</li>
+<li>Cada uno añade su secreto otra vez → los dos acaban con el mismo <strong>marrón</strong> = la clave.</li>
+</ol>
+</li>
+<li><strong>En la VPN</strong> — es el <code>group</code> (1, 2, 5…): cuanto más alto, más seguro.</li>
 </ul>
 <h3>Más cosas (apuntes)</h3>
 <ul>
@@ -1075,6 +1246,8 @@
 </details>
 <details class="callout question"><summary>¿Qué hace Diffie-Hellman?</summary><p>Crea una clave secreta compartida sin enviarla.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · Siguiente: <a href="#06-defensa-y-navegacion-segura">06 Defensa y navegación segura</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Encrypting = only who has the key can read it. Hash = checking that nobody changed it.</p>
 </aside>
@@ -1185,7 +1358,14 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="06-defensa-y-navegacion-segura"><h2><a href="#06-defensa-y-navegacion-segura" data-es="06 Defensa y navegación segura" data-en="06 Defense and safe browsing">06 Defensa y navegación segura</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Varias barreras (firewall, IPS, proxy…) + un usuario con cabeza.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>IDS</strong> avisa; <strong>IPS</strong> bloquea.</li>
+<li>WiFi: usa <strong>WPA2</strong> (WEP es malo).</li>
+<li>Contraseña: mínimo 8 caracteres, mezcla, nada personal, y no la guardes en el navegador.</li>
+</ul>
+</aside>
 <h3>Dispositivos de defensa</h3>
+<h4>Filtrar tráfico</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1210,6 +1390,17 @@
 <td><strong>Proxy</strong></td>
 <td>intermediario: tú le pides la web y él va a Internet por ti</td>
 </tr>
+</tbody>
+</table></div>
+<h4>Detectar y vigilar</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><strong>IDS</strong></td>
 <td>detecta ataques y <strong>avisa</strong></td>
@@ -1234,7 +1425,14 @@
 </table></div>
 <ul>
 <li>IDS/IPS usan <strong>firmas</strong>: de un solo paquete (atómica) o de varios (compuesta).</li>
-<li>Ejemplo de reglas de firewall (diapositiva): permitir web, FTP, SMTP e IMAP hacia los servidores; denegar ICMP echo de fuera, consultas a Active Directory / SQL desde fuera y paquetes con IPs internas que vienen de fuera.</li>
+<li><strong>Ejemplo de reglas de firewall (diapositiva):</strong>
+<ul>
+<li>Permitir web, FTP, SMTP e IMAP hacia los servidores.</li>
+<li>Denegar ICMP echo de fuera.</li>
+<li>Denegar consultas a Active Directory / SQL desde fuera.</li>
+<li>Denegar paquetes con IPs internas que vienen de fuera.</li>
+</ul>
+</li>
 </ul>
 <h3>WiFi</h3>
 <ul>
@@ -1260,7 +1458,8 @@
 <ul>
 <li>El PC guarda <strong>historial</strong>, <strong>cookies</strong> (gustos y seguimiento) y <strong>archivos temporales</strong>.</li>
 <li>Solución: borrar historial o navegación privada.</li>
-<li>Descargas: analizar con antivirus, ojo con barras de herramientas (toolbars) y P2P.</li>
+<li>Descargas: analizar con antivirus.</li>
+<li>Ojo con barras de herramientas (toolbars) y P2P.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>IDS vs IPS</summary><p>IDS avisa; IPS bloquea.</p>
@@ -1269,6 +1468,8 @@
 </details>
 <details class="callout question"><summary>¿Qué hace un proxy?</summary><p>Hace de intermediario: él habla con Internet en lugar de tu PC.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Tapa las respuestas y haz el test rápido de arriba.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · Siguiente: <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP y WebVPN</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>Several barriers (firewall, IPS, proxy…) + a user with common sense.</p>
 </aside>
@@ -1360,6 +1561,12 @@
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="07-asa-firewall-dhcp-y-webvpn"><h2><a href="#07-asa-firewall-dhcp-y-webvpn" data-es="07 ASA - firewall, DHCP y WebVPN" data-en="07 ASA - firewall, DHCP and WebVPN">07 ASA - firewall, DHCP y WebVPN</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>El <strong>ASA 5505</strong> es el firewall de Cisco. Separa la red de <strong>dentro</strong> (inside) de la de <strong>fuera</strong> (outside) y deja entrar a usuarios de fuera <strong>solo a las webs que tú publicas</strong> (WebVPN).</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>inside</strong> = security-level 100, <strong>outside</strong> = 0: de 100 → 0 pasa, de 0 → 100 no.</li>
+<li>Orden: interfaz → IP → rango DHCP → <code>enable</code> (y quita antes el DHCP de fábrica).</li>
+<li>Usuarios WebVPN en <strong>minúscula</strong>; V = perfil (tunnel-group), G = política de grupo.</li>
+</ul>
+</aside>
 <h3>Lo básico</h3>
 <div class="tbl"><table>
 <thead>
@@ -1388,8 +1595,10 @@
 </tbody>
 </table></div>
 <ul>
-<li>De 100 → 0: <strong>sí pasa</strong>. De 0 → 100: <strong>no pasa</strong>.</li>
-<li>Por eso un ping de dentro a fuera <strong>falla igual</strong>: la ida pasa pero la respuesta (0 → 100) se bloquea. Es normal.</li>
+<li>De 100 → 0: <strong>sí pasa</strong>.</li>
+<li>De 0 → 100: <strong>no pasa</strong>.</li>
+<li>Un ping de dentro a fuera <strong>falla igual</strong>: la ida pasa pero la respuesta (0 → 100) se bloquea.</li>
+<li>Eso es normal.</li>
 <li>Consejo de clase: cable del ASA al <strong>puerto 24</strong> del switch (fácil de encontrar).</li>
 </ul>
 <h3>1. Inside (security 100)</h3>
@@ -1415,8 +1624,15 @@ exit
 dhcpd address 192.168.81.7-192.168.81.19 outside
 dhcpd enable outside
 </code></pre>
-<p>Opcional: <code>dhcpd dns 8.8.8.8 8.8.4.4</code> (DNS) · <code>dhcpd option 3 ip 192.168.71.1</code> (gateway).</p>
-<aside class="callout warning"><p class="callout-title">Orden</p><p>Interfaz → IP → rango DHCP → <code>enable</code>. Primero quita el DHCP viejo o te da error.</p>
+<p>Opcional:</p>
+<ul>
+<li><code>dhcpd dns 8.8.8.8 8.8.4.4</code> (DNS)</li>
+<li><code>dhcpd option 3 ip 192.168.71.1</code> (gateway)</li>
+</ul>
+<aside class="callout warning"><p class="callout-title">Orden</p><ul>
+<li>Orden: interfaz → IP → rango DHCP → <code>enable</code>.</li>
+<li>Primero quita el DHCP viejo → si no, te da error.</li>
+</ul>
 </aside>
 <h3>3. Servidores</h3>
 <ul>
@@ -1434,7 +1650,8 @@ dhcpd enable outside
 <li><strong>User Manager</strong> → usuario <strong>en minúscula</strong>, contraseña, su bookmark, profile <code>V&lt;usuario&gt;</code>, group policy <code>G&lt;usuario&gt;</code> → Set.</li>
 </ol>
 <ul>
-<li><strong>V</strong> = perfil de conexión (tunnel-group). <strong>G</strong> = política de grupo (group-policy).</li>
+<li><strong>V</strong> = perfil de conexión (tunnel-group).</li>
+<li><strong>G</strong> = política de grupo (group-policy).</li>
 <li>En el <code>show run</code> lo verás así:</li>
 </ul>
 <pre><code class="language-cisco">username claudia password ... encrypted
@@ -1446,18 +1663,26 @@ group-policy Gclaudia attributes
 tunnel-group Vclaudia general-attributes
  default-group-policy Gclaudia
 </code></pre>
-<p><strong>Probar:</strong> PC de fuera → Navegador → <code>https://192.168.81.1</code> (IP outside) → login → clic en el bookmark → ves la web del servidor de dentro.</p>
+<p><strong>Probar:</strong></p>
+<ol>
+<li>PC de fuera → Navegador → <code>https://192.168.81.1</code> (IP outside).</li>
+<li>Login.</li>
+<li>Clic en el bookmark → ves la web del servidor de dentro.</li>
+</ol>
 <h3>5. &quot;Intermediarios&quot; (ALTERNATIVAS)</h3>
 <ul>
-<li><strong>Qué es:</strong> 2 routers 2811 unidos por cable <strong>serial</strong> (WIC-2T, con el router apagado) para conectar fuera y dentro sin pasar por el ASA.</li>
+<li><strong>Qué es</strong> — 2 routers 2811 unidos por cable <strong>serial</strong> (WIC-2T, con el router apagado).</li>
+<li><strong>Para qué</strong> — conectar fuera y dentro sin pasar por el ASA.</li>
 <li>Router 1 al switch de dentro (sec 100), router 2 al de fuera (sec 0).</li>
-<li>PCs &quot;ALT&quot; con IP fija fuera del DHCP y gateway <code>.254</code> (el router). Rutas estáticas → ver <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a>.</li>
+<li>PCs &quot;ALT&quot; con IP fija fuera del DHCP y gateway <code>.254</code> (el router).</li>
+<li>Rutas estáticas → ver <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a>.</li>
 </ul>
 <h3>Errores típicos (de tus labs)</h3>
 <ul>
 <li>✗ Usuarios con <strong>mayúscula</strong> (James, Ricky) → no entran. Tu nota: &quot;hacerlos en minúscula&quot;.</li>
 <li>✗ Servidor dentro del rango DHCP → conflicto de IP.</li>
-<li>✗ Bookmark mal escrito: en EJERCICIO <code>https://92.168.14.23</code> (falta el 1); en el SIMULACRO violines apunta a <code>.4</code> y el servidor es <code>.3</code>.</li>
+<li>✗ Bookmark en EJERCICIO <code>https://92.168.14.23</code> (falta el 1) → <code>https://192.168.14.23</code>.</li>
+<li>✗ Bookmark en el SIMULACRO: violines apunta a <code>.4</code> y el servidor es <code>.3</code> → apuntar a <code>.3</code>.</li>
 <li>&quot;El ping de dentro a fuera no va&quot; → normal (ver arriba). Si te piden que vaya:</li>
 </ul>
 <pre><code class="language-cisco">policy-map global_policy
@@ -1473,6 +1698,8 @@ tunnel-group Vclaudia general-attributes
 </details>
 <details class="callout question"><summary>¿Qué significan la V y la G?</summary><p>V = perfil (tunnel-group), G = política de grupo.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria las 3 líneas dentro de <code>interface vlan 1</code> (nameif, security-level, ip address) y compáralas con el bloque de arriba.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · <a href="#chuleta-de-comandos">Chuleta de comandos</a> · Siguiente: <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>The <strong>ASA 5505</strong> is Cisco's firewall. It separates the <strong>inside</strong> network from the <strong>outside</strong> one and lets users from outside reach <strong>only the websites you publish</strong> (WebVPN).</p>
 </aside>
@@ -1593,8 +1820,15 @@ tunnel-group Vclaudia general-attributes
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="08-vpn-ipsec-entre-routers"><h2><a href="#08-vpn-ipsec-entre-routers" data-es="08 VPN IPsec entre routers" data-en="08 IPsec VPN between routers">08 VPN IPsec entre routers</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>Un <strong>túnel cifrado</strong> entre dos routers por Internet. Las dos LAN hablan como si estuvieran juntas y nadie en medio puede leer nada.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Fase 1 (ISAKMP) debe ser <strong>igual en los dos</strong> routers; la ACL va <strong>al revés</strong> en el otro.</li>
+<li><code>set peer</code> = IP serial del <strong>otro</strong> router; el crypto map se aplica en el serial.</li>
+<li>Se comprueba con <code>show crypto ipsec sa</code>: encaps/decaps suben.</li>
+</ul>
+</aside>
 <ul>
-<li><strong>Fase 1 (ISAKMP)</strong> — los routers se ponen de acuerdo y se identifican con una clave. Tiene que ser <strong>igual en los dos</strong>.</li>
+<li><strong>Fase 1 (ISAKMP)</strong> — los routers se ponen de acuerdo y se identifican con una clave.</li>
+<li>La clave tiene que ser <strong>igual en los dos</strong>.</li>
 <li><strong>Fase 2 (IPsec)</strong> — cifran los datos de verdad.</li>
 </ul>
 <h3>Paso 0: que haya conexión (sin esto no hay VPN)</h3>
@@ -1659,10 +1893,18 @@ interface s0/3/0
 </tr>
 </tbody>
 </table></div>
-<p><strong>Wildcards:</strong> /24 = <code>0.0.0.255</code> · /16 = <code>0.0.255.255</code> · /8 = <code>0.255.255.255</code> · /26 = <code>0.0.0.63</code> · /28 = <code>0.0.0.15</code></p>
+<p><strong>Wildcards:</strong></p>
+<ul>
+<li>/24 = <code>0.0.0.255</code></li>
+<li>/16 = <code>0.0.255.255</code></li>
+<li>/8 = <code>0.255.255.255</code></li>
+<li>/26 = <code>0.0.0.63</code></li>
+<li>/28 = <code>0.0.0.15</code></li>
+</ul>
 <h3>Cómo lo compruebo</h3>
 <ol>
-<li>Ping de un PC de una LAN a un PC de la otra. <strong>El primer paquete se pierde</strong> (se está levantando el túnel) → normal.</li>
+<li>Ping de un PC de una LAN a un PC de la otra.</li>
+<li>El primer paquete se pierde (se está levantando el túnel) → normal.</li>
 <li><code>show crypto isakmp sa</code> → estado <strong>QM_IDLE</strong> = fase 1 OK.</li>
 <li><code>show crypto ipsec sa</code> → <code>#pkts encaps</code> y <code>#pkts decaps</code> <strong>suben</strong> = va cifrado ✓.</li>
 </ol>
@@ -1701,7 +1943,11 @@ interface s0/3/0
 </tr>
 </tbody>
 </table></div>
-<p><strong>Varias VPN en un router</strong> (lab de MADRID-PARIS-BRUSELAS): una policy, una clave y un crypto map <strong>por cada vecino</strong>, y cada crypto map en <strong>su</strong> serial.</p>
+<p><strong>Varias VPN en un router</strong> (lab de MADRID-PARIS-BRUSELAS):</p>
+<ul>
+<li>Una policy, una clave y un crypto map <strong>por cada vecino</strong>.</li>
+<li>Cada crypto map en <strong>su</strong> serial.</li>
+</ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué pones en <code>set peer</code>?</summary><p>La IP serial del otro router.</p>
 </details>
@@ -1711,6 +1957,8 @@ interface s0/3/0
 </details>
 <details class="callout question"><summary>¿Qué debe ser igual en los dos routers?</summary><p>La policy ISAKMP, la clave y el transform-set.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria la ACL del Router B (la de <code>access-list 101</code>, al revés) y compárala con la tabla.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · <a href="#arreglar-vpn4-solucion">Arreglar VPN4 - solución</a> · <a href="#chuleta-de-comandos">Chuleta de comandos</a> · Siguiente: <a href="#09-seguridad-de-puertos-mac">09 Seguridad de puertos (MAC)</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>An <strong>encrypted tunnel</strong> between two routers over the Internet. The two LANs talk as if they were together and nobody in the middle can read anything.</p>
 </aside>
@@ -1836,6 +2084,12 @@ interface s0/3/0
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="09-seguridad-de-puertos-mac"><h2><a href="#09-seguridad-de-puertos-mac" data-es="09 Seguridad de puertos (MAC)" data-en="09 Port security (MAC)">09 Seguridad de puertos (MAC)</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p>El puerto del switch se &quot;aprende&quot; la MAC del PC conectado. Si enchufan otro PC → el puerto se bloquea.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Receta: <code>switchport mode access</code> + port-security + sticky + maximum 1 + violation shutdown.</li>
+<li>Sticky aprende la MAC cuando el PC manda tráfico: haz un ping.</li>
+<li>Puerto bloqueado → <code>shutdown</code> y luego <code>no shutdown</code>.</li>
+</ul>
+</aside>
 <h3>Comandos (en el puerto del PC)</h3>
 <pre><code class="language-cisco">interface fa0/1
  switchport mode access                         ! obligatorio antes de port-security
@@ -1878,13 +2132,25 @@ interface s0/3/0
 </tbody>
 </table></div>
 <h3>Ver y arreglar</h3>
+<h4>Ver</h4>
 <ul>
-<li>Ver un puerto: <code>show port-security interface fa0/1</code></li>
-<li>Ver todo: <code>show port-security</code> · <code>show port-security address</code></li>
-<li>Recuperar un puerto bloqueado: <code>shutdown</code> y luego <code>no shutdown</code> en ese puerto.</li>
-<li>Borrar MACs: <code>clear port-security all</code> · <code>... configured</code> (estáticas) · <code>... dynamic</code> · <code>... sticky</code></li>
+<li>Un puerto: <code>show port-security interface fa0/1</code></li>
+<li>Todo: <code>show port-security</code> · <code>show port-security address</code></li>
 </ul>
-<p><strong>&quot;Entregar con seguridad comprometida&quot;</strong> (simulacro) = conecta otro PC a ese puerto y manda un ping → el puerto se pone en rojo (bloqueado). Así se ve que funciona.</p>
+<h4>Arreglar</h4>
+<ul>
+<li>Recuperar un puerto bloqueado: <code>shutdown</code> y luego <code>no shutdown</code> en ese puerto.</li>
+<li>Borrar MACs: <code>clear port-security all</code></li>
+<li>Borrar solo estáticas: <code>... configured</code></li>
+<li>Borrar solo dinámicas: <code>... dynamic</code></li>
+<li>Borrar solo sticky: <code>... sticky</code></li>
+</ul>
+<p><strong>&quot;Entregar con seguridad comprometida&quot;</strong> (simulacro):</p>
+<ol>
+<li>Conecta otro PC a ese puerto.</li>
+<li>Manda un ping.</li>
+<li>El puerto se pone en rojo (bloqueado) → así se ve que funciona.</li>
+</ol>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué hace sticky?</summary><p>Aprende y guarda la MAC del PC que está conectado.</p>
 </details>
@@ -1892,6 +2158,8 @@ interface s0/3/0
 </details>
 <details class="callout question"><summary>¿Cómo levantas un puerto bloqueado?</summary><p><code>shutdown</code> + <code>no shutdown</code>.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Escribe de memoria las 5 líneas de <code>switchport</code> del bloque de arriba y compáralas.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · Siguiente: <a href="#10-wifi-con-aaa-e-iot">10 WiFi con AAA e IoT</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p>The switch port &quot;learns&quot; the MAC of the connected PC. If someone plugs in another PC → the port gets blocked.</p>
 </aside>
@@ -1955,6 +2223,12 @@ interface s0/3/0
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="10-wifi-con-aaa-e-iot"><h2><a href="#10-wifi-con-aaa-e-iot" data-es="10 WiFi con AAA e IoT" data-en="10 WiFi with AAA and IoT">10 WiFi con AAA e IoT</a></h2><div data-l="es"><aside class="callout tip"><p class="callout-title">La idea</p><p><strong>WPA2-Enterprise</strong>: cada persona entra al WiFi con <strong>su usuario y contraseña</strong>, y los comprueba un <strong>servidor AAA</strong> (RADIUS). Nada de una clave WiFi para todos.</p>
 </aside>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>&quot;Client IP&quot; del servidor AAA = IP LAN del Linksys; el <strong>secret</strong> debe ser igual en los dos.</li>
+<li>El Linksys va con DHCP desactivado: lo da el servidor.</li>
+<li>Las reglas de la tarjeta RFID se crean en la web del servidor IoT → Conditions.</li>
+</ul>
+</aside>
 <p>Valores de ejemplo de tu lab WIFI_mt (red 192.168.1.0/24):</p>
 <div class="tbl"><table>
 <thead>
@@ -1981,16 +2255,31 @@ interface s0/3/0
 <h3>1. Servidor: AAA</h3>
 <p>Services &gt; <strong>AAA</strong> → On</p>
 <ul>
-<li><strong>Network Configuration:</strong> Client Name (lo que sea) · Client IP = <strong>IP del Linksys</strong> (192.168.1.1) · Secret = <code>123456789</code> · Server Type = <strong>Radius</strong> → Add.</li>
+<li><strong>Network Configuration:</strong>
+<ol>
+<li>Client Name (lo que sea).</li>
+<li>Client IP = <strong>IP del Linksys</strong> (192.168.1.1).</li>
+<li>Secret = <code>123456789</code>.</li>
+<li>Server Type = <strong>Radius</strong> → Add.</li>
+</ol>
+</li>
 <li><strong>User Setup:</strong> los usuarios del WiFi (ej. <code>admin</code> / <code>1234</code>, <code>pablita</code> / <code>1234</code>) → Add.</li>
 </ul>
 <h3>2. Servidor: DHCP</h3>
-<p>Services &gt; <strong>DHCP</strong> → On · Default Gateway = <strong>192.168.1.254</strong> (el router) · Start IP = 192.168.1.10 → Save.</p>
+<p>Services &gt; <strong>DHCP</strong> → On</p>
+<ol>
+<li>Default Gateway = <strong>192.168.1.254</strong> (el router).</li>
+<li>Start IP = 192.168.1.10.</li>
+<li>Save.</li>
+</ol>
 <h3>3. Linksys</h3>
 <ul>
-<li>IP LAN = 192.168.1.1 · <strong>DHCP desactivado</strong> (lo da el servidor).</li>
+<li>IP LAN = 192.168.1.1.</li>
+<li><strong>DHCP desactivado</strong> (lo da el servidor).</li>
 <li>Wireless: SSID <code>juegos</code>.</li>
-<li>Seguridad: <strong>WPA2 Enterprise</strong> · <strong>AES</strong> · RADIUS Server = <strong>192.168.1.2</strong> · Shared Secret = <strong>123456789</strong> (el mismo del servidor).</li>
+<li>Seguridad: <strong>WPA2 Enterprise</strong> · <strong>AES</strong>.</li>
+<li>RADIUS Server = <strong>192.168.1.2</strong>.</li>
+<li>Shared Secret = <strong>123456789</strong> (el mismo del servidor).</li>
 </ul>
 <h3>4. Portátil</h3>
 <ol>
@@ -2002,22 +2291,20 @@ interface s0/3/0
 <ol>
 <li>Servidor: Services &gt; <strong>IoT</strong> → On.</li>
 <li>Desde un portátil: navegador → <code>http://192.168.1.2</code> → <strong>Sign up now</strong> → crea el admin IoT (ej. <code>remigia</code> / <code>1234</code>).</li>
-<li>Cada aparato (puerta, ventana, garaje, webcam, lectora RFID): conectarlo a la red (WiFi como el portátil, o cable) + Config &gt; <strong>IoT Server</strong> → Remote Server · Server Address = 192.168.1.2 · usuario/clave del admin IoT → <strong>Connect</strong>.</li>
-<li>En la web del servidor → <strong>Conditions</strong>:
-<ul>
-<li><strong>abrir</strong>: si <code>lectora</code> Card ID <strong>=</strong> 1001 → lectora Valid, garaje On, puerta Unlock, ventana On, webcam On.</li>
-<li><strong>cerrar</strong>: si Card ID <strong>≠</strong> 1001 → todo apagado y puerta Lock.</li>
-</ul>
-</li>
+<li>Cada aparato (puerta, ventana, garaje, webcam, lectora RFID): conectarlo a la red (WiFi como el portátil, o cable).</li>
+<li>En cada aparato: Config &gt; <strong>IoT Server</strong> → Remote Server · Server Address = 192.168.1.2 · usuario/clave del admin IoT → <strong>Connect</strong>.</li>
+<li>En la web del servidor → <strong>Conditions</strong>.</li>
+<li>Regla <strong>abrir</strong>: si <code>lectora</code> Card ID <strong>=</strong> 1001 → lectora Valid, garaje On, puerta Unlock, ventana On, webcam On.</li>
+<li>Regla <strong>cerrar</strong>: si Card ID <strong>≠</strong> 1001 → todo apagado y puerta Lock.</li>
 <li>Tarjeta RFID: ponle su <strong>Card ID</strong> (1001) y arrástrala encima de la lectora → se abre todo.</li>
 </ol>
 <h3>Si no funciona</h3>
 <ul>
-<li>Secret del Linksys ≠ secret del servidor → no conecta.</li>
-<li>Client IP del servidor ≠ IP LAN del Linksys → no conecta.</li>
-<li>Usuario que no existe en el AAA → no conecta.</li>
-<li>Portátil sin tarjeta inalámbrica → no ve el WiFi.</li>
-<li>Los portátiles no llegan al otro router → <strong>faltan rutas estáticas</strong> (pasa en el SIMULACRO).</li>
+<li>✗ Secret del Linksys ≠ secret del servidor → pon el mismo en los dos.</li>
+<li>✗ Client IP del servidor ≠ IP LAN del Linksys → pon la IP LAN del Linksys.</li>
+<li>✗ Usuario que no existe en el AAA → créalo en User Setup.</li>
+<li>✗ Portátil sin tarjeta inalámbrica → pon la WPC300N.</li>
+<li>✗ Los portátiles no llegan al otro router → <strong>faltan rutas estáticas</strong> (pasa en el SIMULACRO) → añádelas.</li>
 </ul>
 <h3>Test rápido</h3>
 <details class="callout question"><summary>¿Qué IP pones como &quot;Client IP&quot; en el servidor AAA?</summary><p>La IP LAN del Linksys (el punto de acceso).</p>
@@ -2026,6 +2313,8 @@ interface s0/3/0
 </details>
 <details class="callout question"><summary>¿Dónde se crean las reglas de la tarjeta RFID?</summary><p>En la web del servidor IoT → Conditions.</p>
 </details>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Di en voz alta qué IP va en &quot;Client IP&quot; y qué dos valores deben coincidir, y luego abre el test rápido.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · <a href="#simulacro-de-examen-solucion">Simulacro de examen - solución</a></p>
 </div><div data-l="en" lang="en" hidden><aside class="callout tip"><p class="callout-title">The idea</p><p><strong>WPA2-Enterprise</strong>: each person joins the WiFi with <strong>their own username and password</strong>, and an <strong>AAA server</strong> (RADIUS) checks them. No single WiFi key for everyone.</p>
 </aside>
@@ -2103,6 +2392,13 @@ interface s0/3/0
 <p>Related: <a href="ciberseguridad.html">Cybersecurity</a> · <a href="#simulacro-de-examen-solucion">Mock exam - solution</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="labs-de-packet-tracer"><h2><a href="#labs-de-packet-tracer" data-es="Labs de Packet Tracer" data-en="Packet Tracer labs">Labs de Packet Tracer</a></h2><div data-l="es"><p>Tus 11 archivos <code>.pkt</code>. Qué es cada uno y cómo está. [lab] = está en el <a href="ciberseguridad-lab/index.html">lab interactivo</a>.</p>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li><strong>PRUEBAS_1 VPN</strong> está perfecta: úsala de modelo.</li>
+<li>Los que fallan a propósito: <strong>ARREGLAR VPN4</strong> y <strong>SIMULACRO EXAMEN</strong> (tienen solución).</li>
+<li><strong>CLASE2.2_mt</strong> y <strong>para probar</strong> no están en el lab interactivo.</li>
+</ul>
+</aside>
+<h3>ASA y VPN</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2137,6 +2433,18 @@ interface s0/3/0
 <td>3 sedes (MADRID, PARIS, BRUSELAS) con muchas redes y ACLs</td>
 <td>solo el túnel MADRID–PARIS está completo. Hacia BRUSELAS hay policy y clave pero falta el crypto map → el ping va, pero <strong>sin cifrar</strong></td>
 </tr>
+</tbody>
+</table></div>
+<h3>Examen y soluciones</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Qué es</th>
+<th>Cómo está</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>[lab] <strong>ARREGLAR VPN4</strong></td>
 <td>Lab roto a propósito</td>
@@ -2152,6 +2460,18 @@ interface s0/3/0
 <td>El simulacro corregido por Claude y guardado desde Packet Tracer</td>
 <td>✓ probado en PT (VPN, rutas WiFi, WebVPN, RFID, seguridad MAC)</td>
 </tr>
+</tbody>
+</table></div>
+<h3>WiFi, IoT y plantillas</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Qué es</th>
+<th>Cómo está</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>[lab] <strong>WIFI_mt</strong></td>
 <td>2 WiFi WPA2-Enterprise con AAA + IoT con RFID</td>
@@ -2181,6 +2501,8 @@ interface s0/3/0
 <li>Pestaña <strong>Navegador</strong> en un PC de fuera → <code>https://IP-outside-del-ASA</code> → login (contraseña 1234).</li>
 <li>Si falla, abajo sale <strong>Por qué</strong> (ej. &quot;TECNICOS no tiene el crypto map aplicado&quot;).</li>
 </ul>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Abre el lab interactivo con PRUEBAS_1 VPN y haz <code>ping</code> entre un PC de MADRID y uno de MALAGA.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a></p>
 </div><div data-l="en" lang="en" hidden><p>Your 11 <code>.pkt</code> files (in <code>Archivos/</code>). What each one is and what state it is in. [lab] = it is in the <a href="ciberseguridad-lab/index.html">interactive lab</a>.</p>
 <div class="tbl"><table>
@@ -2264,15 +2586,39 @@ interface s0/3/0
 <p>Related: <a href="ciberseguridad.html">Cybersecurity</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="simulacro-de-examen-solucion"><h2><a href="#simulacro-de-examen-solucion" data-es="Simulacro de examen - solución" data-en="Mock exam - solution">Simulacro de examen - solución</a></h2><div data-l="es"><p>Archivo: <code>SIMULACRO EXAMEN CIBER ASIR 2026-2027.pkt</code> · lo puedes probar en el <a href="ciberseguridad-lab/index.html">lab interactivo</a>.</p>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>La VPN se demuestra con <strong>PC4 ↔ PC7</strong>; PC4 → PC6 o MATILDE no va (es normal).</li>
+<li>TECNICOS tenía 2 fallos de VPN: <code>set peer</code> mal escrito y crypto map sin aplicar en el serial.</li>
+<li>Faltaban rutas estáticas para que los portátiles WiFi llegaran al otro lado.</li>
+</ul>
+</aside>
 <aside class="callout success"><p class="callout-title">✓ Arreglado (30 nov) — probado en Packet Tracer de verdad</p><p>Hay 2 versiones nuevas (tu original sigue igual):</p>
 <ul>
 <li><strong><code>… (arreglado).pkt</code></strong> → todo funciona, puertos seguros pero activos. Para estudiar y probar.</li>
 <li><strong><code>… (entrega).pkt</code></strong> → igual, pero con la &quot;seguridad comprometida&quot; (ERNESTO y MATILDE con otra MAC → sus puertos en rojo). Es lo que pide el examen.</li>
 </ul>
-<p>Probado en PT: PC4 → PC7 por la VPN ✓ (encaps/decaps suben) · pablo (WiFi) → 192.168.17.2 ✓ · claudio → www.violines.es ✓ · tarjeta 1007 abre garaje y webcam ✓ · puertos Fa0/1 y Fa0/22 en <em>Secure-shutdown</em> ✓ (versión entrega).</p>
-<p>Además arreglé: hostnames de los routers, rango DHCP del servidor de TECNICOS (.10–.165), cabecera &quot;MUSICA.ES&quot; → &quot;MUSICOS.ES&quot;, una línea basura en el ASA (<code>domain-name show-running</code>) y <strong>guardé todo</strong> (<code>copy run start</code> y <code>write memory</code> en el ASA).</p>
+<p>Probado en PT:</p>
+<ul>
+<li>PC4 → PC7 por la VPN ✓ (encaps/decaps suben).</li>
+<li>pablo (WiFi) → 192.168.17.2 ✓.</li>
+<li>claudio → www.violines.es ✓.</li>
+<li>Tarjeta 1007 abre garaje y webcam ✓.</li>
+<li>Puertos Fa0/1 y Fa0/22 en <em>Secure-shutdown</em> ✓ (versión entrega).</li>
+</ul>
+<p>Además arreglé:</p>
+<ul>
+<li>Hostnames de los routers.</li>
+<li>Rango DHCP del servidor de TECNICOS (.10–.165).</li>
+<li>Cabecera &quot;MUSICA.ES&quot; → &quot;MUSICOS.ES&quot;.</li>
+<li>Una línea basura en el ASA (<code>domain-name show-running</code>).</li>
+<li><strong>Guardé todo</strong> (<code>copy run start</code> y <code>write memory</code> en el ASA).</li>
+</ul>
 </aside>
-<aside class="callout tip"><p class="callout-title">Ojo en el examen</p><p>La VPN se demuestra con <strong>PC4 ↔ PC7</strong> (los dos usan los routers como gateway). PC4 → PC6 o MATILDE <strong>no</strong> va: la respuesta vuelve por el ASA y el ASA la bloquea. Es normal.</p>
+<aside class="callout tip"><p class="callout-title">Ojo en el examen</p><ul>
+<li>La VPN se demuestra con <strong>PC4 ↔ PC7</strong> (los dos usan los routers como gateway).</li>
+<li>PC4 → PC6 o MATILDE <strong>no</strong> va: la respuesta vuelve por el ASA y el ASA la bloquea.</li>
+<li>Es normal.</li>
+</ul>
 </aside>
 <h3>Puntos</h3>
 <div class="tbl"><table>
@@ -2302,6 +2648,7 @@ interface s0/3/0
 </tbody>
 </table></div>
 <h3>Mapa de IPs</h3>
+<h4>ADMINISTRACION</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2326,6 +2673,18 @@ interface s0/3/0
 <td>192.168.71.0/24 (ASA inside)</td>
 <td>Fa1/0 .254 · ASA .1 · MUSICOS .4 · VIOLINES .3 · PC4 .17</td>
 </tr>
+</tbody>
+</table></div>
+<h4>TECNICOS y serial</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Sitio</th>
+<th>Red</th>
+<th>Quién</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>TECNICOS</td>
 <td>192.168.33.0/24</td>
@@ -2349,14 +2708,27 @@ interface s0/3/0
 </tbody>
 </table></div>
 <h3>Paso a paso</h3>
-<p><strong>1-2. Cortafuegos (inside 71, DHCP 5-16 · outside 81, DHCP 7-19)</strong> ✓ hecho en tu archivo → comandos en <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP y WebVPN</a>.</p>
-<p><strong>3. Usuarios</strong> ✓ claudia → www.musicos.es · claudio → www.violines.es</p>
+<h4>1-2. Cortafuegos (inside 71, DHCP 5-16 · outside 81, DHCP 7-19)</h4>
 <ul>
+<li>✓ Hecho en tu archivo.</li>
+<li>Comandos en <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP y WebVPN</a>.</li>
+</ul>
+<h4>3. Usuarios</h4>
+<ul>
+<li>✓ claudia → www.musicos.es · claudio → www.violines.es</li>
 <li>El bookmark de <strong>www.violines.es</strong> apunta a <code>https://192.168.71.4</code> → tiene que ser <strong><code>https://192.168.71.3</code></strong> (Bookmark Manager).</li>
 <li>Probar desde MATILDE: <code>https://192.168.81.1</code> → claudia / 1234.</li>
 </ul>
-<p><strong>4. Intermediarios</strong> ✓ PC4 (71.17, gw 71.254) y PC7 (81.20, gw 81.254), serial 15.0.0.1 / 15.0.0.2, rutas a 13, 33, 71 y 81.</p>
-<p><strong>5. VPN (policy 30, solo redes del cortafuegos 71 ↔ 81)</strong> ADMINISTRACION está bien, <strong>TECNICOS tiene 2 fallos</strong>:</p>
+<h4>4. Intermediarios</h4>
+<ul>
+<li>✓ PC4 (71.17, gw 71.254) y PC7 (81.20, gw 81.254).</li>
+<li>✓ Serial 15.0.0.1 / 15.0.0.2.</li>
+<li>✓ Rutas a 13, 33, 71 y 81.</li>
+</ul>
+<h4>5. VPN (policy 30, solo redes del cortafuegos 71 ↔ 81)</h4>
+<ul>
+<li>ADMINISTRACION está bien, <strong>TECNICOS tiene 2 fallos</strong>:</li>
+</ul>
 <pre><code class="language-cisco">! en TECNICOS
 conf t
 crypto map var3_p30 30 ipsec-isakmp
@@ -2366,12 +2738,19 @@ exit
 interface s0/3/0
  crypto map var3_p30          ! faltaba aplicarlo
 </code></pre>
-<p>Comprobar: ping PC4 → 192.168.81.20 (el primero se pierde) + <code>show crypto ipsec sa</code>.</p>
-<p><strong>6. WiFi con AAA + IoT</strong> ✓ casi todo</p>
+<p>Comprobar:</p>
+<ol>
+<li>Ping PC4 → 192.168.81.20 (el primero se pierde).</li>
+<li><code>show crypto ipsec sa</code>.</li>
+</ol>
+<h4>6. WiFi con AAA + IoT (✓ casi todo)</h4>
 <ul>
 <li>El pool DHCP de <strong>DHCP-A A A</strong> iba de .10 a <strong>.255</strong> (incluía el gateway .254 y el broadcast) → Maximum Users = 156 (.10–.165).</li>
-<li>Linksys <code>james</code> y <code>macalintal</code>, RADIUS en .2, secret 123456789, usuarios <code>admin</code> y <code>mateo</code> (1234).</li>
-<li>IoT: admin <strong>rois</strong> (lado ADMINISTRACION, tarjeta <strong>1007</strong>) y <strong>vasa</strong> (lado TECNICOS, tarjeta <strong>1008</strong>). Reglas abrir/cerrar hechas.</li>
+<li>✓ Linksys <code>james</code> y <code>macalintal</code>, RADIUS en .2, secret 123456789.</li>
+<li>✓ Usuarios <code>admin</code> y <code>mateo</code> (1234).</li>
+<li>✓ IoT: admin <strong>rois</strong> (lado ADMINISTRACION, tarjeta <strong>1007</strong>).</li>
+<li>✓ IoT: admin <strong>vasa</strong> (lado TECNICOS, tarjeta <strong>1008</strong>).</li>
+<li>✓ Reglas abrir/cerrar hechas.</li>
 <li>Los portátiles no llegan al otro lado: <strong>faltan rutas</strong>:</li>
 </ul>
 <pre><code class="language-cisco">! en ADMINISTRACION
@@ -2379,9 +2758,10 @@ ip route 192.168.20.0 255.255.255.0 15.0.0.2
 ! en TECNICOS
 ip route 192.168.17.0 255.255.255.0 15.0.0.1
 </code></pre>
-<p><strong>7. Seguridad MAC (sticky + shutdown)</strong> ✓ hecho en la versión arreglada</p>
+<h4>7. Seguridad MAC (sticky + shutdown) — ✓ hecho en la versión arreglada</h4>
 <ul>
-<li>ERNESTO = <strong>Switch3 Fa0/1</strong> · MATILDE = <strong>Switch4 Fa0/22</strong>.</li>
+<li>ERNESTO = <strong>Switch3 Fa0/1</strong>.</li>
+<li>MATILDE = <strong>Switch4 Fa0/22</strong>.</li>
 </ul>
 <pre><code class="language-cisco">interface fa0/1      ! (fa0/22 en Switch4)
  switchport mode access
@@ -2390,12 +2770,26 @@ ip route 192.168.17.0 255.255.255.0 15.0.0.1
  switchport port-security maximum 1
  switchport port-security violation shutdown
 </code></pre>
-<ul>
-<li>Ping desde ERNESTO / MATILDE (aprende la MAC) → conecta otro PC a ese puerto → puerto bloqueado = &quot;entregar con seguridad comprometida&quot;.</li>
-<li>Truco rápido para &quot;comprometerla&quot; sin mover cables: en ERNESTO → Config → FastEthernet0 → cambia la MAC (ej. <code>0009.7C0B.EC99</code>) y haz un ping → el puerto pasa a <em>err-disabled</em> (<code>show port-security int fa0/1</code> → Secure-shutdown, Violation Count 1).</li>
-<li>Para volver a usarlo: pon la MAC original y en el switch <code>shutdown</code> + <code>no shutdown</code> en ese puerto.</li>
-</ul>
+<p>Entregar con seguridad comprometida:</p>
+<ol>
+<li>Ping desde ERNESTO / MATILDE (aprende la MAC).</li>
+<li>Conecta otro PC a ese puerto.</li>
+<li>Puerto bloqueado = &quot;entregar con seguridad comprometida&quot;.</li>
+</ol>
+<p>Truco rápido para &quot;comprometerla&quot; sin mover cables:</p>
+<ol>
+<li>En ERNESTO → Config → FastEthernet0 → cambia la MAC (ej. <code>0009.7C0B.EC99</code>).</li>
+<li>Haz un ping → el puerto pasa a <em>err-disabled</em>.</li>
+<li>Mira <code>show port-security int fa0/1</code> → Secure-shutdown, Violation Count 1.</li>
+</ol>
+<p>Para volver a usarlo:</p>
+<ol>
+<li>Pon la MAC original.</li>
+<li>En el switch, <code>shutdown</code> + <code>no shutdown</code> en ese puerto.</li>
+</ol>
 <aside class="callout success"><p class="callout-title">✓ Comprobado en el simulador</p><p>Con estos cambios: PC4 ↔ PC7 va cifrado por la VPN y sergio ↔ pablo llegan entre los dos routers.</p>
+</aside>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Abre el lab <strong>SIMULACRO EXAMEN (arreglado)</strong> y haz <code>ping 192.168.81.20</code> desde PC4: va cifrado por la VPN.</p>
 </aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a> · <a href="#labs-de-packet-tracer">Labs de Packet Tracer</a></p>
 </div><div data-l="en" lang="en" hidden><p>File: <code>SIMULACRO EXAMEN CIBER ASIR 2026-2027.pkt</code> · you can try it in the <a href="ciberseguridad-lab/index.html">interactive lab</a>.</p>
@@ -2535,8 +2929,21 @@ ip route 192.168.17.0 255.255.255.0 15.0.0.1
 <p>Related: <a href="ciberseguridad.html">Cybersecurity</a> · <a href="#labs-de-packet-tracer">Packet Tracer labs</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="arreglar-vpn4-solucion"><h2><a href="#arreglar-vpn4-solucion" data-es="Arreglar VPN4 - solución" data-en="Fix VPN4 - solution">Arreglar VPN4 - solución</a></h2><div data-l="es"><p>Archivo: <code>ARREGLAR VPN4.pkt</code> (lab roto a propósito). Pruébalo en el <a href="ciberseguridad-lab/index.html">lab interactivo</a>: te dice qué falla.</p>
-<p><strong>Piden:</strong> VPN MATILDE ↔ EUGENIO (policy 10) · VPN EUGENIO ↔ EUGENIA (policy 20) · todos los PC con conectividad · 2 preguntas de IPs.</p>
+<aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>Hay 8 fallos: 2 de IP, 3 de routers con policy mal, 2 rutas que faltan y Router2 sin nada de VPN.</li>
+<li><code>set peer</code> nunca puede ser la IP del propio router (Router1 tenía <code>60.0.0.1</code>).</li>
+<li>Comprueba con ping cifrado: el primer paquete se pierde, es normal.</li>
+</ul>
+</aside>
+<p><strong>Piden:</strong></p>
+<ul>
+<li>VPN MATILDE ↔ EUGENIO (policy 10).</li>
+<li>VPN EUGENIO ↔ EUGENIA (policy 20).</li>
+<li>Todos los PC con conectividad.</li>
+<li>2 preguntas de IPs.</li>
+</ul>
 <h3>Los fallos</h3>
+<h4>IPs de los PC</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2556,6 +2963,18 @@ ip route 192.168.17.0 255.255.255.0 15.0.0.1
 <td>EUGENIA tiene gateway <code>191.168.30.1</code></td>
 <td><code>192.168.30.1</code></td>
 </tr>
+</tbody>
+</table></div>
+<h4>Routers</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Fallo</th>
+<th>Arreglo</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>3</td>
 <td>Router0 tiene policy 20 a medias (sin aes, sin pre-share, group 2)</td>
@@ -2635,19 +3054,44 @@ interface s0/3/1
  crypto map nombre3_p20
 </code></pre>
 <h3>Las 2 preguntas</h3>
+<h4>PC0</h4>
 <ul>
-<li><strong>PC0, segunda IP disponible de 172.172.0.0/26</strong> → usables .1 – .62 → <strong>172.172.0.2</strong> (la .1 para el router).</li>
-<li><strong>PC1, última IP disponible de 192.168.1.0/28</strong> → usables .1 – .14 → <strong>192.168.1.14</strong>.</li>
+<li>Pregunta: segunda IP disponible de 172.172.0.0/26.</li>
+<li>Usables: .1 – .62.</li>
+<li>Respuesta: <strong>172.172.0.2</strong> (la .1 para el router).</li>
+</ul>
+<h4>PC1</h4>
+<ul>
+<li>Pregunta: última IP disponible de 192.168.1.0/28.</li>
+<li>Usables: .1 – .14.</li>
+<li>Respuesta: <strong>192.168.1.14</strong>.</li>
 </ul>
 <h3>Router3 (para que &quot;todos tengan conectividad&quot;)</h3>
-<p>No te dan la red del serial R2–R3: elige una, ej. <strong>70.0.0.0/8</strong> (R2 s0/3/0 = 70.0.0.1, R3 = 70.0.0.2).</p>
 <ul>
-<li>R3: fa0/0 172.172.0.1/26 (gw de PC0) · fa0/1 192.168.1.1/28 (gw de PC1) · rutas a 192.168.10.0, 20.0 y 30.0 por 70.0.0.1.</li>
-<li>R2: rutas a 172.172.0.0/26 y 192.168.1.0/28 por 70.0.0.2 · y a 192.168.10.0 por 60.0.0.1.</li>
-<li>R1: rutas a 172.172.0.0/26 y 192.168.1.0/28 por 60.0.0.2.</li>
-<li>R0: rutas a 192.168.30.0, 172.172.0.0/26 y 192.168.1.0/28 por 50.0.0.2.</li>
+<li>No te dan la red del serial R2–R3: elige una, ej. <strong>70.0.0.0/8</strong> (R2 s0/3/0 = 70.0.0.1, R3 = 70.0.0.2).</li>
+</ul>
+<p><strong>R3</strong></p>
+<ul>
+<li>fa0/0 172.172.0.1/26 (gw de PC0).</li>
+<li>fa0/1 192.168.1.1/28 (gw de PC1).</li>
+<li>Rutas a 192.168.10.0, 20.0 y 30.0 por 70.0.0.1.</li>
+</ul>
+<p><strong>R2</strong></p>
+<ul>
+<li>Rutas a 172.172.0.0/26 y 192.168.1.0/28 por 70.0.0.2.</li>
+<li>Ruta a 192.168.10.0 por 60.0.0.1.</li>
+</ul>
+<p><strong>R1</strong></p>
+<ul>
+<li>Rutas a 172.172.0.0/26 y 192.168.1.0/28 por 60.0.0.2.</li>
+</ul>
+<p><strong>R0</strong></p>
+<ul>
+<li>Rutas a 192.168.30.0, 172.172.0.0/26 y 192.168.1.0/28 por 50.0.0.2.</li>
 </ul>
 <aside class="callout success"><p class="callout-title">✓ Comprobado en el simulador</p><p>Con los arreglos 1-8: MATILDE ↔ EUGENIO y EUGENIO ↔ EUGENIA hacen ping <strong>cifrado</strong> (el primer paquete se pierde, normal).</p>
+</aside>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Abre el lab <strong>ARREGLAR VPN4</strong>, haz <code>ping 192.168.20.2</code> desde MATILDE y lee el &quot;Por qué&quot; (falla la puerta de enlace).</p>
 </aside>
 <p>Related: <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a> · <a href="ciberseguridad.html">Ciberseguridad</a></p>
 </div><div data-l="en" lang="en" hidden><p>File: <code>ARREGLAR VPN4.pkt</code> (lab broken on purpose). Try it in the <a href="ciberseguridad-lab/index.html">interactive lab</a>: it tells you what fails.</p>
@@ -2767,7 +3211,14 @@ interface s0/3/1
 </aside>
 <p>Related: <a href="#08-vpn-ipsec-entre-routers">08 IPsec VPN between routers</a> · <a href="ciberseguridad.html">Cybersecurity</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
-<section class="note" id="chuleta-de-comandos"><h2><a href="#chuleta-de-comandos" data-es="Chuleta de comandos" data-en="Command cheat sheet">Chuleta de comandos</a></h2><div data-l="es"><h3>Router: lo básico</h3>
+<section class="note" id="chuleta-de-comandos"><h2><a href="#chuleta-de-comandos" data-es="Chuleta de comandos" data-en="Command cheat sheet">Chuleta de comandos</a></h2><div data-l="es"><aside class="callout abstract"><p class="callout-title">Si solo lees esto</p><ul>
+<li>VPN que no cifra: mira <code>show crypto ipsec sa</code> (encaps/decaps deben subir).</li>
+<li>Puerto bloqueado por port-security: <code>shutdown</code> y <code>no shutdown</code>.</li>
+<li>ASA: inside = 100, outside = 0, usuarios WebVPN en minúscula.</li>
+</ul>
+</aside>
+<h3>Router y ASA</h3>
+<h4>Router: lo básico</h4>
 <pre><code class="language-cisco">enable
 conf t
 interface f0/0
@@ -2778,7 +3229,7 @@ interface s0/3/0
  no shutdown
 ip route RED_DESTINO MASCARA IP_SIGUIENTE_ROUTER
 </code></pre>
-<h3>ASA → <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP y WebVPN</a></h3>
+<h4>ASA → <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP y WebVPN</a></h4>
 <pre><code class="language-cisco">no dhcpd address 192.168.1.5-192.168.1.36 inside
 no dhcpd enable inside
 interface vlan 1
@@ -2800,7 +3251,8 @@ webvpn
  enable outside
 </code></pre>
 <p>GUI: Bookmark Manager (título + <code>https://IP_servidor</code>) → User Manager (usuario en minúscula, V-perfil, G-política).</p>
-<h3>VPN → <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a></h3>
+<h3>VPN y switch</h3>
+<h4>VPN → <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a></h4>
 <pre><code class="language-cisco">crypto isakmp policy N
  authentication pre-share
  hash sha
@@ -2817,7 +3269,7 @@ crypto map var3_pN N ipsec-isakmp
 interface s0/3/0
  crypto map var3_pN
 </code></pre>
-<h3>Seguridad de puertos → <a href="#09-seguridad-de-puertos-mac">09 Seguridad de puertos (MAC)</a></h3>
+<h4>Seguridad de puertos → <a href="#09-seguridad-de-puertos-mac">09 Seguridad de puertos (MAC)</a></h4>
 <pre><code class="language-cisco">interface fa0/1
  switchport mode access
  switchport port-security
@@ -2826,6 +3278,7 @@ interface s0/3/0
  switchport port-security violation shutdown
 </code></pre>
 <h3>Comprobar</h3>
+<h4>Conectividad y rutas</h4>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2850,6 +3303,17 @@ interface s0/3/0
 <td><code>show running-config</code></td>
 <td>toda la configuración</td>
 </tr>
+</tbody>
+</table></div>
+<h4>VPN y puertos</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué te dice</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>show crypto isakmp sa</code></td>
 <td>fase 1 de la VPN (QM_IDLE = bien)</td>
@@ -2865,7 +3329,15 @@ interface s0/3/0
 </tbody>
 </table></div>
 <h3>Wildcards</h3>
-<p>/8 <code>0.255.255.255</code> · /16 <code>0.0.255.255</code> · /24 <code>0.0.0.255</code> · /26 <code>0.0.0.63</code> · /28 <code>0.0.0.15</code></p>
+<ul>
+<li>/8 <code>0.255.255.255</code></li>
+<li>/16 <code>0.0.255.255</code></li>
+<li>/24 <code>0.0.0.255</code></li>
+<li>/26 <code>0.0.0.63</code></li>
+<li>/28 <code>0.0.0.15</code></li>
+</ul>
+<aside class="callout todo"><p class="callout-title">Siguiente paso (2 min)</p><p>Abre el lab y haz <code>show ip route</code> en un router; busca una ruta C y una S.</p>
+</aside>
 <p>Related: <a href="ciberseguridad.html">Ciberseguridad</a></p>
 </div><div data-l="en" lang="en" hidden><h3>Router: the basics</h3>
 <pre><code class="language-cisco">enable
