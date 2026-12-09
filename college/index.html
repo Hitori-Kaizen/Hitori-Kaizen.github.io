@@ -105,12 +105,13 @@
 <article class="card"><p class="kicker">6 notes</p><h2 data-en="Databases (Oracle)" data-es="Base de datos (Oracle)">Base de datos (Oracle)</h2><p data-en="Oracle: architecture, tablespaces, data types, tables with constraints, and user types and containers (CDB and PDB)." data-es="Oracle: arquitectura, tablespaces, tipos de datos, tablas con restricciones y los tipos de usuarios y contenedores (CDB y PDB).">Oracle: arquitectura, tablespaces, tipos de datos, tablas con restricciones y los tipos de usuarios y contenedores (CDB y PDB).</p><p class="actions"><a class="btn" href="base-de-datos.html" data-en="Read the notes →" data-es="Leer los apuntes →">Leer los apuntes →</a></p></article></div></main></div>
 <footer>ASIR · Madrid · <span data-en="notes written for studying, labs from my own Packet Tracer files" data-es="apuntes para estudiar, labs hechos con mis propios archivos de Packet Tracer">apuntes para estudiar</span></footer>
 <script>
-  // Interface text in English or Spanish (?lang=en|es, remembered); the notes themselves stay in Spanish.
+  // English or Spanish (?lang=en|es, remembered): interface text and, where an English copy exists, the notes.
   const q = new URLSearchParams(location.search).get('lang');
   let lang = q || localStorage.getItem('college-lang') || ((navigator.language || '').startsWith('es') ? 'es' : 'en');
   function apply() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[lang]; });
+    document.querySelectorAll('[data-l]').forEach(e => { e.hidden = e.dataset.l !== lang; });
     document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
     document.getElementById('home').href = lang === 'es' ? '../spanish/Main-es.html#college' : '../english/Main.html#college';
     document.querySelectorAll('a[href*="-lab/index.html"]').forEach(a => { a.href = a.href.split('?')[0] + '?lang=' + lang; });
