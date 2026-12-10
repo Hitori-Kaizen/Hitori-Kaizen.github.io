@@ -3915,13 +3915,7 @@ interface s0/3/0
 <p>Related: <a href="ciberseguridad.html">Cybersecurity</a></p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
 <section class="note" id="mi-chuleta-del-examen"><h2><a href="#mi-chuleta-del-examen" data-es="Mi chuleta del examen" data-en="My exam cheat sheet">Mi chuleta del examen</a></h2><div data-l="es"><p>Mis apuntes para el examen (la profe deja usar apuntes). Escrita por mí; la teoría completa está en <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP y WebVPN</a>, <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a> y <a href="#10-wifi-con-aaa-e-iot">10 WiFi con AAA e IoT</a>.</p>
-<aside class="callout warning"><p class="callout-title">Revisa antes de imprimir</p><ol>
-<li><strong>RADIUS:</strong> pone <code>192.167.17.2</code>, debe ser <code>192.168.17.2</code> (la IP del servidor AAA).</li>
-<li><strong>Ruta estática:</strong> <code>ip route 192.168.33.0. 255.255.255.0</code> tiene un punto de más después de <code>.0</code>: el router da error.</li>
-<li><strong>Bookmark de claudia:</strong> creas <code>www.musicos.es</code> pero a claudia le pones <code>www.musica.es</code>. Tiene que ser el mismo nombre.</li>
-<li><strong>Los dos bookmarks</strong> van a <code>https://192.168.71.4</code>. Comprueba la IP de cada servidor (en el simulacro, violines apuntaba a .4 y el servidor era .3).</li>
-<li><strong>Client IP del AAA:</strong> pones <code>192.168.17.1</code> como IP del router inalámbrico, pero el gateway del DHCP es <code>192.168.17.254</code>. Usa la IP LAN real del router inalámbrico.</li>
-</ol>
+<aside class="callout success"><p class="callout-title">✓ Revisada (10 dic)</p><p>Corregido: IP del RADIUS (<code>192.168.17.2</code>), punto de más en la ruta, bookmark de claudia (<code>www.musicos.es</code>) y violines → <code>.3</code> (como en <a href="#simulacro-de-examen-solucion">Simulacro de examen - solución</a>). Client IP <code>192.168.17.1</code> está bien: es el Linksys.</p>
 </aside>
 <h3>ASA</h3>
 <h4>ASA0: inside (seguridad 100, eth 0/1)</h4>
@@ -3968,7 +3962,7 @@ dhcpd enable outside
 </tr>
 <tr>
 <td>www.violines.es</td>
-<td>https://192.168.71.4</td>
+<td>https://192.168.71.3</td>
 </tr>
 </tbody>
 </table></div>
@@ -3999,7 +3993,7 @@ username claudio attributes
 </tr>
 <tr>
 <td>claudia</td>
-<td>www.musica.es</td>
+<td>www.musicos.es</td>
 <td>Vclaudia</td>
 <td>Gclaudia</td>
 </tr>
@@ -4047,7 +4041,7 @@ match address 101
 set transform-set var2_p30
 </code></pre>
 <p>Dentro del router izquierda (zona rara de la derecha):</p>
-<pre><code class="language-cisco">ip route 192.168.33.0. 255.255.255.0 15.0.0.2
+<pre><code class="language-cisco">ip route 192.168.33.0 255.255.255.0 15.0.0.2
 </code></pre>
 <p>Entramos en el serial:</p>
 <pre><code class="language-cisco">crypto map var3_p30
@@ -4108,7 +4102,7 @@ set transform-set var2_p30
 <p>Volvemos al router inalámbrico → Config: Disabled → <strong>WPA2</strong>.</p>
 <p>Radius Server Settings:</p>
 <ul>
-<li>IP address: 192.167.17.2 (IP del DHCP)</li>
+<li>IP address: 192.168.17.2 (IP del DHCP)</li>
 <li>Shared Secret: 123456789</li>
 </ul>
 <p>Dentro de los dispositivos: ponerlo todo en WPA2 y poner uno de los usuarios (cualquiera de los dos):</p>
@@ -4136,13 +4130,7 @@ Password: 1234
 <p>En la RFID Card: cambiarla a <strong>1007</strong>.</p>
 <p>Para las condiciones, en el servidor IoT (rois / 1234) → <strong>Conditions</strong>.</p>
 </div><div data-l="en" lang="en" hidden><p>My notes for the exam (the teacher lets us use notes). Written by me; the full theory is in <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP and WebVPN</a>, <a href="#08-vpn-ipsec-entre-routers">08 IPsec VPN between routers</a> and <a href="#10-wifi-con-aaa-e-iot">10 WiFi with AAA and IoT</a>.</p>
-<aside class="callout warning"><p class="callout-title">Check before printing</p><ol>
-<li><strong>RADIUS:</strong> it says <code>192.167.17.2</code>, it must be <code>192.168.17.2</code> (the AAA server's IP).</li>
-<li><strong>Static route:</strong> <code>ip route 192.168.33.0. 255.255.255.0</code> has an extra dot after <code>.0</code>: the router gives an error.</li>
-<li><strong>claudia's bookmark:</strong> you create <code>www.musicos.es</code> but give claudia <code>www.musica.es</code>. It has to be the same name.</li>
-<li><strong>Both bookmarks</strong> go to <code>https://192.168.71.4</code>. Check each server's IP (in the mock exam, violines pointed to .4 and the server was .3).</li>
-<li><strong>AAA client IP:</strong> you put <code>192.168.17.1</code> as the wireless router's IP, but the DHCP gateway is <code>192.168.17.254</code>. Use the wireless router's real LAN IP.</li>
-</ol>
+<aside class="callout success"><p class="callout-title">✓ Checked (10 Dec)</p><p>Fixed: RADIUS IP (<code>192.168.17.2</code>), extra dot in the route, claudia's bookmark (<code>www.musicos.es</code>) and violines → <code>.3</code> (as in <a href="#simulacro-de-examen-solucion">Mock exam - solution</a>). Client IP <code>192.168.17.1</code> is correct: it's the Linksys.</p>
 </aside>
 <h3>ASA</h3>
 <h4>ASA0: inside (security 100, eth 0/1)</h4>
@@ -4189,7 +4177,7 @@ dhcpd enable outside
 </tr>
 <tr>
 <td>www.violines.es</td>
-<td>https://192.168.71.4</td>
+<td>https://192.168.71.3</td>
 </tr>
 </tbody>
 </table></div>
@@ -4220,7 +4208,7 @@ username claudio attributes
 </tr>
 <tr>
 <td>claudia</td>
-<td>www.musica.es</td>
+<td>www.musicos.es</td>
 <td>Vclaudia</td>
 <td>Gclaudia</td>
 </tr>
@@ -4268,7 +4256,7 @@ match address 101
 set transform-set var2_p30
 </code></pre>
 <p>Inside the left router (the odd zone on the right):</p>
-<pre><code class="language-cisco">ip route 192.168.33.0. 255.255.255.0 15.0.0.2
+<pre><code class="language-cisco">ip route 192.168.33.0 255.255.255.0 15.0.0.2
 </code></pre>
 <p>Go into the serial interface:</p>
 <pre><code class="language-cisco">crypto map var3_p30
@@ -4329,7 +4317,7 @@ set transform-set var2_p30
 <p>Back to the wireless router → Config: Disabled → <strong>WPA2</strong>.</p>
 <p>Radius Server Settings:</p>
 <ul>
-<li>IP address: 192.167.17.2 (the DHCP server's IP)</li>
+<li>IP address: 192.168.17.2 (the DHCP server's IP)</li>
 <li>Shared Secret: 123456789</li>
 </ul>
 <p>On the devices: set everything to WPA2 and enter one of the users (either one):</p>
