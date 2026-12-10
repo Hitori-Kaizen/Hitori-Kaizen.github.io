@@ -112,6 +112,7 @@
 <li><a href="#simulacro-de-examen-solucion" data-es="Simulacro de examen - solución" data-en="Mock exam - solution">Simulacro de examen - solución</a></li>
 <li><a href="#arreglar-vpn4-solucion" data-es="Arreglar VPN4 - solución" data-en="Fix VPN4 - solution">Arreglar VPN4 - solución</a></li>
 <li><a href="#chuleta-de-comandos" data-es="Chuleta de comandos" data-en="Command cheat sheet">Chuleta de comandos</a></li>
+<li><a href="#mi-chuleta-del-examen" data-es="Mi chuleta del examen" data-en="My exam cheat sheet">Mi chuleta del examen</a></li>
 </ol></nav><main id="content"><header class="class-head"><p class="kicker" data-en="ASIR · class notes" data-es="ASIR · apuntes de clase">ASIR · apuntes de clase</p>
 <div data-l="es"><h1 class="class-title">Ciberseguridad (ASIR 2026-2027)</h1>
 <p><strong>De qué va:</strong> proteger redes y equipos. Teoría (ataques, malware, cifrado) + práctica en Packet Tracer (ASA, VPN, WiFi con AAA, IoT, seguridad de puertos).</p>
@@ -147,6 +148,7 @@
 <li><a href="#simulacro-de-examen-solucion">Simulacro de examen - solución</a></li>
 <li><a href="#arreglar-vpn4-solucion">Arreglar VPN4 - solución</a></li>
 <li><a href="#chuleta-de-comandos">Chuleta de comandos</a> — todo en una página</li>
+<li><a href="#mi-chuleta-del-examen">Mi chuleta del examen</a> — mi chuleta para el examen (se puede usar apuntes)</li>
 </ul>
 <h2>Vídeo de clase</h2>
 <p><a href="https://www.youtube.com/watch?v=DCefgvFYajQ">CIBERSEGURIDAD - ¿Qué es el hacking ético? (Prosegur, 1 min)</a></p>
@@ -201,6 +203,7 @@
 <li><a href="#simulacro-de-examen-solucion">Mock exam - solution</a></li>
 <li><a href="#arreglar-vpn4-solucion">Fix VPN4 - solution</a></li>
 <li><a href="#chuleta-de-comandos">Command cheat sheet</a> — everything on one page</li>
+<li><a href="#mi-chuleta-del-examen">My exam cheat sheet</a> — my cheat sheet for the exam (notes are allowed)</li>
 </ul>
 <h2>Class video</h2>
 <p><a href="https://www.youtube.com/watch?v=DCefgvFYajQ">CYBERSECURITY - What is ethical hacking? (Prosegur, 1 min)</a></p>
@@ -3910,6 +3913,449 @@ interface s0/3/0
 <aside class="callout todo"><p class="callout-title">Next step (2 min)</p><p>Open the lab and run <code>show ip route</code> on a router; find one C route and one S route.</p>
 </aside>
 <p>Related: <a href="ciberseguridad.html">Cybersecurity</a></p>
+</div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section>
+<section class="note" id="mi-chuleta-del-examen"><h2><a href="#mi-chuleta-del-examen" data-es="Mi chuleta del examen" data-en="My exam cheat sheet">Mi chuleta del examen</a></h2><div data-l="es"><p>Mis apuntes para el examen (la profe deja usar apuntes). Escrita por mí; la teoría completa está en <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP y WebVPN</a>, <a href="#08-vpn-ipsec-entre-routers">08 VPN IPsec entre routers</a> y <a href="#10-wifi-con-aaa-e-iot">10 WiFi con AAA e IoT</a>.</p>
+<aside class="callout warning"><p class="callout-title">Revisa antes de imprimir</p><ol>
+<li><strong>RADIUS:</strong> pone <code>192.167.17.2</code>, debe ser <code>192.168.17.2</code> (la IP del servidor AAA).</li>
+<li><strong>Ruta estática:</strong> <code>ip route 192.168.33.0. 255.255.255.0</code> tiene un punto de más después de <code>.0</code>: el router da error.</li>
+<li><strong>Bookmark de claudia:</strong> creas <code>www.musicos.es</code> pero a claudia le pones <code>www.musica.es</code>. Tiene que ser el mismo nombre.</li>
+<li><strong>Los dos bookmarks</strong> van a <code>https://192.168.71.4</code>. Comprueba la IP de cada servidor (en el simulacro, violines apuntaba a .4 y el servidor era .3).</li>
+<li><strong>Client IP del AAA:</strong> pones <code>192.168.17.1</code> como IP del router inalámbrico, pero el gateway del DHCP es <code>192.168.17.254</code>. Usa la IP LAN real del router inalámbrico.</li>
+</ol>
+</aside>
+<h3>ASA</h3>
+<h4>ASA0: inside (seguridad 100, eth 0/1)</h4>
+<pre><code class="language-cisco">conf t
+show run
+
+no dhcpd address 192.168.1.5-192.168.1.36 inside
+no dhcpd enable inside
+</code></pre>
+<pre><code class="language-cisco">int vlan1
+ip address 192.168.71.1 255.255.255.0
+dhcpd address 192.168.71.5-192.168.71.16 inside
+dhcpd enable inside
+</code></pre>
+<p>Probar si funciona en los 2 PC que salen por la etiqueta: ponerlos en DHCP.</p>
+<h4>ASA0: outside (seguridad 0, eth 0/0)</h4>
+<pre><code class="language-cisco">show run
+conf t
+
+no dhcpd auto_config outside
+int vlan2
+ip address 192.168.81.1 255.255.255.0
+dhcpd address 192.168.81.7-192.168.81.19 outside
+dhcpd enable outside
+</code></pre>
+<h4>Página web</h4>
+<ul>
+<li>Poner las IPs de los servidores a mano: tienen que estar por arriba o por abajo del rango (5-16 en seguridad 100).</li>
+<li>Meter en Services → HTTP, línea 5, EDIT (index.html) (esto es en los otros servidores de www.com).</li>
+<li>Volver a ASA0.</li>
+</ul>
+<p>Dentro de Config → <strong>Bookmark manager</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bookmark Title</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>www.musicos.es</td>
+<td>https://192.168.71.4</td>
+</tr>
+<tr>
+<td>www.violines.es</td>
+<td>https://192.168.71.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>(ADD después de cada uno.)</p>
+<p>Volver al CLI del ASA0 y crear los usuarios:</p>
+<pre><code class="language-cisco">username claudia password 1234
+username claudia attributes
+</code></pre>
+<pre><code class="language-cisco">username claudio password 1234
+username claudio attributes
+</code></pre>
+<p>Volvemos a Config → <strong>User manager</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>username</th>
+<th>bookmark</th>
+<th>Profile name</th>
+<th>Group Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>claudio</td>
+<td>www.violines.es</td>
+<td>Vclaudio</td>
+<td>Gclaudio</td>
+</tr>
+<tr>
+<td>claudia</td>
+<td>www.musica.es</td>
+<td>Vclaudia</td>
+<td>Gclaudia</td>
+</tr>
+</tbody>
+</table></div>
+<p>Volver al CLI:</p>
+<pre><code class="language-cisco">webvpn
+enable outside
+</code></pre>
+<p>Para entrar al servidor desde el outside hay que meter la IP del propio ASA. En los PC del outside: <code>https://192.168.81.1</code> y luego el usuario:</p>
+<ul>
+<li>usuario: claudia</li>
+<li>pass: 1234</li>
+</ul>
+<p>Todo esto es para entrar en la página de música. Lo podemos hacer también con el otro usuario.</p>
+<h3>Intermediarios + VPN</h3>
+<p>En el router de TÉCNICOS:</p>
+<pre><code class="language-cisco">interface fastEthernet 1/0
+ip add 192.168.81.254 255.255.255.0
+!        destino      subnet        siguiente salto
+ip route 192.168.71.0 255.255.255.0 15.0.0.1
+</code></pre>
+<p>Ahora en el intermediario hay que poner la IP estática (a mano) dentro del ordenador:</p>
+<ul>
+<li>IP: 192.168.81.20</li>
+<li>Máscara: 255.255.255.0</li>
+<li>Gateway: 192.168.81.254 (del router de arriba)</li>
+</ul>
+<p>En el otro router es lo mismo, pero con sus propias IPs.</p>
+<h4>VPN</h4>
+<p>Router izquierda (hay que hacerlo en los dos):</p>
+<pre><code class="language-cisco">conf t
+crypto isakmp policy 30
+authentication pre-share
+hash sha
+encryption aes 256
+group 5
+lifetime 86400
+crypto isakmp key var1_p30 add 15.0.0.2
+crypto ipsec transform-set var2_p30 esp-aes esp-sha-hmac
+access-list 101 permit ip 192.168.71.0 0.0.0.255 192.168.81.0 0.0.0.255
+crypto map var3_p30 30 ipsec-isakmp
+set peer 15.0.0.2
+match address 101
+set transform-set var2_p30
+</code></pre>
+<p>Dentro del router izquierda (zona rara de la derecha):</p>
+<pre><code class="language-cisco">ip route 192.168.33.0. 255.255.255.0 15.0.0.2
+</code></pre>
+<p>Entramos en el serial:</p>
+<pre><code class="language-cisco">crypto map var3_p30
+</code></pre>
+<p>En el otro lado es lo mismo. Para probar la VPN en el router:</p>
+<pre><code class="language-cisco">show crypto ipsec sa
+</code></pre>
+<p>Ahora la derecha, para que no te olvides.</p>
+<h3>Inalámbricas (izquierda)</h3>
+<ol>
+<li>Dentro del router inalámbrico → Wireless: pon solo el nombre del router (SSID).</li>
+<li>Los portátiles: apagarlo, poner el módulo Wireless, encenderlo y poner el SSID para tener conectividad con el router. Esto con todos los dispositivos de alrededor.</li>
+</ol>
+<h4>Servidor AAA: IP y DHCP</h4>
+<p>IP del servidor:</p>
+<ul>
+<li>192.168.17.2</li>
+<li>255.255.255.0</li>
+<li>192.168.17.254</li>
+</ul>
+<p>Service <strong>DHCP</strong> (on):</p>
+<ul>
+<li>Gateway: 192.168.17.254</li>
+<li>Start IP: 192.168.17.10</li>
+<li>Máscara: 255.255.255.0</li>
+<li>Guardarlo.</li>
+</ul>
+<p>Vamos al Wireless router y dentro del GUI apagarlo primero y guardarlo. A los dispositivos resetearlos todos (DHCP → Static → DHCP).</p>
+<h4>Servidor AAA: RADIUS</h4>
+<p>Services → <strong>AAA</strong> (on):</p>
+<ul>
+<li>Client name: cliente (el nombre que sea)</li>
+<li>Client IP: 192.168.17.1 (IP del router inalámbrico)</li>
+<li>Secret: 123456789</li>
+<li>Server type: Radius</li>
+<li>ADD</li>
+</ul>
+<p>User Setup:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>admin</td>
+<td>1234</td>
+</tr>
+<tr>
+<td>mateo</td>
+<td>1234</td>
+</tr>
+</tbody>
+</table></div>
+<p>(add después de cada uno.)</p>
+<p>Volvemos al router inalámbrico → Config: Disabled → <strong>WPA2</strong>.</p>
+<p>Radius Server Settings:</p>
+<ul>
+<li>IP address: 192.167.17.2 (IP del DHCP)</li>
+<li>Shared Secret: 123456789</li>
+</ul>
+<p>Dentro de los dispositivos: ponerlo todo en WPA2 y poner uno de los usuarios (cualquiera de los dos):</p>
+<pre><code class="language-text">Username: admin
+Password: 1234
+
+Username: mateo
+Password: 1234
+</code></pre>
+<h4>IoT</h4>
+<p>Volvemos al server AAA: Services → <strong>IoT</strong> (on) → Desktop → IoT Monitor.</p>
+<ul>
+<li>IP del servidor: 192.168.17.2</li>
+<li>username: rois</li>
+<li>password: 1234</li>
+<li>Te va a decir <em>sign up</em> para crearlo: lo haces y entras otra vez (rois / 1234).</li>
+</ul>
+<p>En todos los dispositivos: Settings → General, abajo del todo, <strong>IoT server</strong>:</p>
+<ul>
+<li>192.168.17.2</li>
+<li>rois</li>
+<li>1234</li>
+<li>Connect → Refresh</li>
+</ul>
+<p>En la RFID Card: cambiarla a <strong>1007</strong>.</p>
+<p>Para las condiciones, en el servidor IoT (rois / 1234) → <strong>Conditions</strong>.</p>
+</div><div data-l="en" lang="en" hidden><p>My notes for the exam (the teacher lets us use notes). Written by me; the full theory is in <a href="#07-asa-firewall-dhcp-y-webvpn">07 ASA - firewall, DHCP and WebVPN</a>, <a href="#08-vpn-ipsec-entre-routers">08 IPsec VPN between routers</a> and <a href="#10-wifi-con-aaa-e-iot">10 WiFi with AAA and IoT</a>.</p>
+<aside class="callout warning"><p class="callout-title">Check before printing</p><ol>
+<li><strong>RADIUS:</strong> it says <code>192.167.17.2</code>, it must be <code>192.168.17.2</code> (the AAA server's IP).</li>
+<li><strong>Static route:</strong> <code>ip route 192.168.33.0. 255.255.255.0</code> has an extra dot after <code>.0</code>: the router gives an error.</li>
+<li><strong>claudia's bookmark:</strong> you create <code>www.musicos.es</code> but give claudia <code>www.musica.es</code>. It has to be the same name.</li>
+<li><strong>Both bookmarks</strong> go to <code>https://192.168.71.4</code>. Check each server's IP (in the mock exam, violines pointed to .4 and the server was .3).</li>
+<li><strong>AAA client IP:</strong> you put <code>192.168.17.1</code> as the wireless router's IP, but the DHCP gateway is <code>192.168.17.254</code>. Use the wireless router's real LAN IP.</li>
+</ol>
+</aside>
+<h3>ASA</h3>
+<h4>ASA0: inside (security 100, eth 0/1)</h4>
+<pre><code class="language-cisco">conf t
+show run
+
+no dhcpd address 192.168.1.5-192.168.1.36 inside
+no dhcpd enable inside
+</code></pre>
+<pre><code class="language-cisco">int vlan1
+ip address 192.168.71.1 255.255.255.0
+dhcpd address 192.168.71.5-192.168.71.16 inside
+dhcpd enable inside
+</code></pre>
+<p>Test that it works on the 2 PCs shown by the label: set them to DHCP.</p>
+<h4>ASA0: outside (security 0, eth 0/0)</h4>
+<pre><code class="language-cisco">show run
+conf t
+
+no dhcpd auto_config outside
+int vlan2
+ip address 192.168.81.1 255.255.255.0
+dhcpd address 192.168.81.7-192.168.81.19 outside
+dhcpd enable outside
+</code></pre>
+<h4>Web page</h4>
+<ul>
+<li>Set the servers' IPs by hand: they have to be above or below the range (5-16 on security 100).</li>
+<li>Go to Services → HTTP, line 5, EDIT (index.html) (this is on the other www.com servers).</li>
+<li>Go back to ASA0.</li>
+</ul>
+<p>Inside Config → <strong>Bookmark manager</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bookmark Title</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>www.musicos.es</td>
+<td>https://192.168.71.4</td>
+</tr>
+<tr>
+<td>www.violines.es</td>
+<td>https://192.168.71.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>(ADD after each one.)</p>
+<p>Go back to the ASA0 CLI and create the users:</p>
+<pre><code class="language-cisco">username claudia password 1234
+username claudia attributes
+</code></pre>
+<pre><code class="language-cisco">username claudio password 1234
+username claudio attributes
+</code></pre>
+<p>Back to Config → <strong>User manager</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>username</th>
+<th>bookmark</th>
+<th>Profile name</th>
+<th>Group Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>claudio</td>
+<td>www.violines.es</td>
+<td>Vclaudio</td>
+<td>Gclaudio</td>
+</tr>
+<tr>
+<td>claudia</td>
+<td>www.musica.es</td>
+<td>Vclaudia</td>
+<td>Gclaudia</td>
+</tr>
+</tbody>
+</table></div>
+<p>Back to the CLI:</p>
+<pre><code class="language-cisco">webvpn
+enable outside
+</code></pre>
+<p>To reach the server from the outside you enter the ASA's own IP. On the outside PCs: <code>https://192.168.81.1</code> and then the user:</p>
+<ul>
+<li>user: claudia</li>
+<li>pass: 1234</li>
+</ul>
+<p>All of this is to get into the music page. We can do it with the other user too.</p>
+<h3>Intermediaries + VPN</h3>
+<p>On the TÉCNICOS router:</p>
+<pre><code class="language-cisco">interface fastEthernet 1/0
+ip add 192.168.81.254 255.255.255.0
+!        destination  subnet        next hop
+ip route 192.168.71.0 255.255.255.0 15.0.0.1
+</code></pre>
+<p>Now on the intermediary set the static IP (by hand) inside the computer:</p>
+<ul>
+<li>IP: 192.168.81.20</li>
+<li>Mask: 255.255.255.0</li>
+<li>Gateway: 192.168.81.254 (from the router above)</li>
+</ul>
+<p>On the other router it's the same, but with its own IPs.</p>
+<h4>VPN</h4>
+<p>Left router (you have to do it on both):</p>
+<pre><code class="language-cisco">conf t
+crypto isakmp policy 30
+authentication pre-share
+hash sha
+encryption aes 256
+group 5
+lifetime 86400
+crypto isakmp key var1_p30 add 15.0.0.2
+crypto ipsec transform-set var2_p30 esp-aes esp-sha-hmac
+access-list 101 permit ip 192.168.71.0 0.0.0.255 192.168.81.0 0.0.0.255
+crypto map var3_p30 30 ipsec-isakmp
+set peer 15.0.0.2
+match address 101
+set transform-set var2_p30
+</code></pre>
+<p>Inside the left router (the odd zone on the right):</p>
+<pre><code class="language-cisco">ip route 192.168.33.0. 255.255.255.0 15.0.0.2
+</code></pre>
+<p>Go into the serial interface:</p>
+<pre><code class="language-cisco">crypto map var3_p30
+</code></pre>
+<p>The other side is the same. To test the VPN on the router:</p>
+<pre><code class="language-cisco">show crypto ipsec sa
+</code></pre>
+<p>Now the right one, so you don't forget.</p>
+<h3>Wireless (left)</h3>
+<ol>
+<li>Inside the wireless router → Wireless: set only the router's name (SSID).</li>
+<li>The laptops: turn it off, add the Wireless module, turn it on and enter the SSID to connect to the router. Do this with all the devices around it.</li>
+</ol>
+<h4>AAA server: IP and DHCP</h4>
+<p>Server IP:</p>
+<ul>
+<li>192.168.17.2</li>
+<li>255.255.255.0</li>
+<li>192.168.17.254</li>
+</ul>
+<p>Service <strong>DHCP</strong> (on):</p>
+<ul>
+<li>Gateway: 192.168.17.254</li>
+<li>Start IP: 192.168.17.10</li>
+<li>Mask: 255.255.255.0</li>
+<li>Save it.</li>
+</ul>
+<p>Go to the Wireless router and in the GUI turn it off first and save. Reset all the devices (DHCP → Static → DHCP).</p>
+<h4>AAA server: RADIUS</h4>
+<p>Services → <strong>AAA</strong> (on):</p>
+<ul>
+<li>Client name: cliente (any name)</li>
+<li>Client IP: 192.168.17.1 (the wireless router's IP)</li>
+<li>Secret: 123456789</li>
+<li>Server type: Radius</li>
+<li>ADD</li>
+</ul>
+<p>User Setup:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>admin</td>
+<td>1234</td>
+</tr>
+<tr>
+<td>mateo</td>
+<td>1234</td>
+</tr>
+</tbody>
+</table></div>
+<p>(add after each one.)</p>
+<p>Back to the wireless router → Config: Disabled → <strong>WPA2</strong>.</p>
+<p>Radius Server Settings:</p>
+<ul>
+<li>IP address: 192.167.17.2 (the DHCP server's IP)</li>
+<li>Shared Secret: 123456789</li>
+</ul>
+<p>On the devices: set everything to WPA2 and enter one of the users (either one):</p>
+<pre><code class="language-text">Username: admin
+Password: 1234
+
+Username: mateo
+Password: 1234
+</code></pre>
+<h4>IoT</h4>
+<p>Back to the AAA server: Services → <strong>IoT</strong> (on) → Desktop → IoT Monitor.</p>
+<ul>
+<li>Server IP: 192.168.17.2</li>
+<li>username: rois</li>
+<li>password: 1234</li>
+<li>It will say <em>sign up</em> to create it: do it and log in again (rois / 1234).</li>
+</ul>
+<p>On all the devices: Settings → General, at the very bottom, <strong>IoT server</strong>:</p>
+<ul>
+<li>192.168.17.2</li>
+<li>rois</li>
+<li>1234</li>
+<li>Connect → Refresh</li>
+</ul>
+<p>On the RFID Card: change it to <strong>1007</strong>.</p>
+<p>For the conditions, on the IoT server (rois / 1234) → <strong>Conditions</strong>.</p>
 </div><p class="to-top"><a href="#top" data-en="Back to top ↑" data-es="Arriba ↑">Arriba ↑</a></p></section></main></div>
 <footer>ASIR · Madrid · <span data-en="notes written for studying, labs from my own Packet Tracer files" data-es="apuntes para estudiar, labs hechos con mis propios archivos de Packet Tracer">apuntes para estudiar</span></footer>
 <script>
