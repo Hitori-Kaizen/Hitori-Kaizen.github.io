@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nmap lab: firewall on vs off — Matthew Macalintal</title>
+<meta name="description" content="One Ubuntu server scanned twice with nmap, firewall on and firewall off. Replay both scans in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0d0d'/%3E%3Ctext x='50' y='74' font-size='66' font-family='Arial Black, Arial' font-weight='900' text-anchor='middle' fill='%23e8e6e1'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  /* Xerox-zine theme, matches the main portfolio (css/style.css). Black, white and gray only. */
+  :root { --paper:#e8e6e1; --hi:#f7f6f2; --ink:#0d0d0d; --ink2:#2b2a28; --gray:#5c5a57; --rule:#bdbab4;
+          --display:'Archivo Black','Arial Black',sans-serif; --type:'Special Elite','Courier New',monospace; --body:'Courier Prime','Courier New',monospace;
+          --lift:0 14px 26px -16px rgba(0,0,0,.5); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scrollbar-color:var(--ink) var(--paper); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16.5px/1.6 var(--body); }
+  body::after { content:''; position:fixed; inset:0; z-index:20; pointer-events:none; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); }
+  ::selection { background:var(--ink); color:var(--hi); }
+  a { color:inherit; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+  a:hover { background:var(--ink); color:var(--hi); text-decoration:none; }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:12px; background:var(--ink); color:var(--hi); padding:6px 10px; z-index:30; }
+  .bar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:12px;
+         padding:12px clamp(16px,4vw,40px); background:var(--paper); border-bottom:2px dashed var(--ink); }
+  .logo { font:15px var(--display); text-transform:uppercase; text-decoration:none; background:var(--ink); color:var(--hi); padding:4px 10px 3px; display:inline-block; transform:rotate(-1.5deg); }
+  .logo:hover { transform:none; }
+  .logo em { font-style:normal; }
+  .bar nav { display:flex; gap:16px; align-items:center; font:15px var(--type); }
+  .bar nav a { text-decoration:none; padding:2px 4px; }
+  #lang { font:15px var(--type); color:var(--ink); background:none; border:2px solid var(--ink); padding:1px 9px; cursor:pointer; }
+  #lang:hover { background:var(--ink); color:var(--hi); }
+  .layout { display:grid; grid-template-columns:250px minmax(0,1fr); gap:clamp(20px,4vw,56px); max-width:1200px; margin:0 auto; padding:clamp(24px,4vw,52px) clamp(16px,4vw,40px); }
+  .layout:has(> main:only-child) { grid-template-columns:minmax(0,1fr); }
+  main { min-width:0; max-width:840px; filter:grayscale(1); } /* the notes use colour emoji */
+  .toc { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 110px); overflow:auto; font-size:14.5px;
+         background:var(--hi); box-shadow:var(--lift); padding:16px 18px; transform:rotate(-.6deg); }
+  .toc-title { font:13px var(--display); text-transform:uppercase; letter-spacing:.06em; margin:0 0 8px; }
+  .toc ol { margin:0; padding-left:20px; color:var(--gray); } .toc li { margin:5px 0; } .toc a { text-decoration:none; }
+  @media (max-width: 880px) { .layout { grid-template-columns:1fr; } .toc { position:static; max-height:none; transform:none; } }
+  .kicker { font:14px var(--display); text-transform:uppercase; letter-spacing:.04em; color:var(--gray); margin:0 0 14px; }
+  h1, h2, h3 { font-family:var(--display); font-weight:400; line-height:1; letter-spacing:-.02em; text-transform:uppercase; }
+  .class-title { font-size:clamp(40px,7.5vw,88px); line-height:.86; letter-spacing:-.045em; margin:0 0 20px; text-wrap:balance; }
+  h2 { font-size:clamp(26px,3.6vw,38px); margin:0 0 16px; } h2 a { text-decoration:none; }
+  h2 a:hover { background:none; color:inherit; text-decoration:underline; }
+  h3 { font-size:21px; margin:30px 0 10px; letter-spacing:-.01em; } h4 { font:14px var(--display); text-transform:uppercase; letter-spacing:.04em; color:var(--ink2); }
+  .class-head { padding-bottom:30px; border-bottom:2px dashed var(--ink); margin-bottom:40px; }
+  .class-head h2 { font-size:24px; margin-top:30px; }
+  .lang-note { color:var(--gray); font:15px var(--type); }
+  .class-head ol { list-style:none; padding-left:0; } /* hub lists already number their notes ("01 …") */
+  .note { padding:28px clamp(18px,3vw,34px) 20px; background:var(--hi); box-shadow:var(--lift); margin-bottom:40px; scroll-margin-top:84px; }
+  .note:nth-of-type(odd) { transform:rotate(-.25deg); } .note:nth-of-type(even) { transform:rotate(.25deg); }
+  .to-top { text-align:right; font:14px var(--type); } .to-top a { color:var(--gray); text-decoration:none; }
+  strong { font-weight:700; background:linear-gradient(transparent 60%, #d3d0c9 60%); }
+  code { font:14px var(--body); background:var(--paper); border:1px solid var(--rule); padding:1px 5px; }
+  pre { background:var(--ink); color:#e8e6e1; padding:14px 16px; overflow:auto; }
+  pre code { border:0; padding:0; background:none; color:inherit; font-size:13.5px; line-height:1.55; }
+  .tbl { overflow-x:auto; margin:14px 0; border:2px solid var(--ink); }
+  table { border-collapse:collapse; width:100%; font-size:14.5px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px dashed var(--rule); }
+  th { font:13px var(--display); text-transform:uppercase; letter-spacing:.03em; background:var(--ink); color:var(--hi); }
+  tr:last-child td { border-bottom:0; }
+  blockquote { margin:14px 0; padding:2px 16px; border-left:4px solid var(--ink); color:var(--ink2); font-family:var(--type); }
+  .callout { margin:16px 0; padding:12px 16px; border:2px solid var(--ink); background:var(--paper); }
+  .callout > :last-child { margin-bottom:0; } .callout p:first-child { margin-top:0; }
+  .callout-title { font:14px var(--display); text-transform:uppercase; margin:0 0 6px; }
+  .callout.tip { border-style:dashed; } .callout.warning { border-width:2px 2px 2px 8px; } .callout.success { background:var(--hi); } .callout.info, .callout.note { border-style:dotted; }
+  .callout.abstract { border-width:3px; background:var(--hi); } .callout.todo { border-width:2px 2px 2px 8px; border-style:solid; }
+  details.callout { padding:0; border-style:dashed; }
+  details.callout summary { cursor:pointer; padding:12px 16px; list-style:none; font-family:var(--type); }
+  details.callout summary::-webkit-details-marker { display:none; }
+  details.callout summary::before { content:'?'; display:inline-grid; place-items:center; width:22px; height:22px; margin-right:10px; border:2px solid var(--ink); font:13px var(--display); }
+  details.callout[open] summary::before { content:'✓'; background:var(--ink); color:var(--hi); }
+  details.callout > :not(summary) { padding:0 16px; } details.callout[open] { padding-bottom:6px; background:var(--hi); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap:28px; }
+  .card { background:var(--hi); box-shadow:var(--lift); padding:22px 24px; transition:transform .4s cubic-bezier(.16,1,.3,1); }
+  .card:nth-child(3n+1) { transform:rotate(-1deg); } .card:nth-child(3n+2) { transform:rotate(.8deg); } .card:nth-child(3n) { transform:rotate(-.4deg); }
+  .card:hover { transform:rotate(0) translateY(-3px); }
+  .card .kicker { font-size:12px; margin-bottom:8px; }
+  .card h2 { margin:4px 0 8px; font-size:26px; } .card p { color:var(--ink2); font-size:15.5px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:0; }
+  .btn { display:inline-block; font:14px var(--display); text-transform:uppercase; text-decoration:none; background:var(--ink); color:var(--hi); padding:11px 16px 9px; }
+  .btn:hover { transform:rotate(-1.5deg); }
+  .btn + .btn { background:none; color:var(--ink); border:2px solid var(--ink); padding:9px 14px 7px; }
+  .btn + .btn:hover { background:var(--ink); color:var(--hi); }
+  footer { max-width:1200px; margin:0 auto; padding:22px clamp(16px,4vw,40px) 40px; color:var(--gray); font:14px var(--type); border-top:2px dashed var(--ink); }
+  @media (max-width: 560px) { .note:nth-of-type(n), .card:nth-child(n) { transform:none; } }
+
+  /* nmap lab */
+  main section { margin-bottom:48px; }
+  main .class-title { font-size:clamp(34px,6vw,68px); line-height:.92; }
+  .rig { background:var(--hi); box-shadow:var(--lift); padding:24px clamp(16px,3vw,32px); }
+  .controls { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; margin-bottom:22px; }
+  .seg { border:0; margin:0; padding:0; display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+  .seg legend { float:left; font:14px var(--display); text-transform:uppercase; padding:0; }
+  .seg div { display:flex; border:2px solid var(--ink); }
+  .seg input { position:absolute; opacity:0; }
+  .seg label { padding:10px 18px 8px; font:14px var(--display); text-transform:uppercase; cursor:pointer; }
+  .seg input:checked + label { background:var(--ink); color:var(--hi); }
+  .seg input:focus-visible + label { outline:3px solid var(--ink); outline-offset:4px; }
+  .seg input:disabled + label { cursor:default; }
+  #run { border:0; cursor:pointer; } #run:disabled { background:var(--gray); cursor:default; transform:none; }
+  .readout { display:flex; flex-wrap:wrap; gap:6px 40px; margin:0 0 16px; }
+  .readout div { display:flex; align-items:baseline; gap:10px; }
+  .readout dt { font:15px var(--type); color:var(--gray); } .readout dd { margin:0; font:34px/1 var(--display); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  #grid { display:grid; grid-template-columns:repeat(50,1fr); gap:3px; }
+  #grid i, .key i { aspect-ratio:1; border:1px solid var(--rule); }
+  #grid i.filtered, .key i.filtered { border-color:var(--gray); background:repeating-linear-gradient(45deg,var(--gray) 0 1.5px,transparent 1.5px 4px); }
+  #grid i.closed, .key i.closed { border-color:var(--ink); }
+  #grid i.open, .key i.open { background:var(--ink); border-color:var(--ink); }
+  .key { display:flex; flex-wrap:wrap; gap:4px 22px; list-style:none; padding:0; margin:14px 0 20px; font:15px var(--type); }
+  .key li { display:flex; align-items:center; gap:8px; } .key i { width:14px; flex:none; }
+  #term { min-height:21em; margin:0; white-space:pre; } 
+  #verdict { font:17px/1.5 var(--type); min-height:3em; margin:16px 0 0; }
+  @media (max-width:560px) { #grid { grid-template-columns:repeat(40,1fr); gap:1.5px; } .key { display:grid; } #run { width:100%; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar" id="top">
+  <a class="logo" id="home" href="../english/Main.html#college">M. Macalintal</a>
+  <nav><a href="index.html" data-en="College" data-es="Clases">Clases</a><button id="lang" type="button" aria-label="Change language">EN</button></nav>
+</header>
+<div class="layout"><main id="content"><header class="class-head"><p class="kicker" data-en="Security and high availability · my lab, December 2026" data-es="Seguridad y alta disponibilidad · mi práctica, diciembre de 2026">Seguridad y alta disponibilidad · mi práctica, diciembre de 2026</p><h1 class="class-title" data-en="One server, two scans" data-es="Un servidor, dos escaneos">Un servidor, dos escaneos</h1><p data-en="I scanned my own Ubuntu server with nmap twice: once with its firewall on, once with it off. Pick a state and replay what I got." data-es="Escaneé mi propio servidor Ubuntu con nmap dos veces: una con el cortafuegos activado y otra apagado. Elige un estado y repite lo que me salió.">Escaneé mi propio servidor Ubuntu con nmap dos veces: una con el cortafuegos activado y otra apagado. Elige un estado y repite lo que me salió.</p></header>
+<section class="rig"><div class="controls"><fieldset class="seg"><legend data-en="Firewall" data-es="Cortafuegos">Cortafuegos</legend><div><input type="radio" name="fw" id="on" value="on" checked><label for="on" data-en="On" data-es="Activado">Activado</label><input type="radio" name="fw" id="off" value="off"><label for="off" data-en="Off" data-es="Apagado">Apagado</label></div></fieldset><button class="btn" id="run" type="button" data-en="Run the scan" data-es="Lanzar el escaneo">Lanzar el escaneo</button></div>
+<dl class="readout"><div><dt data-en="open ports" data-es="puertos abiertos">puertos abiertos</dt><dd id="n">–</dd></div><div><dt data-en="scan time" data-es="tiempo">tiempo</dt><dd id="s">–</dd></div></dl>
+<div id="grid" aria-hidden="true"></div>
+<ul class="key"><li><i class="open"></i><span data-en="open: a program answers" data-es="abierto: contesta un programa">abierto: contesta un programa</span></li><li><i class="closed"></i><span data-en="closed: the server says no" data-es="cerrado: el servidor dice que no">cerrado: el servidor dice que no</span></li><li><i class="filtered"></i><span data-en="filtered: no answer at all" data-es="filtrado: no contesta nadie">filtrado: no contesta nadie</span></li></ul>
+<pre id="term" tabindex="0" aria-label="nmap"><code></code></pre>
+<p id="verdict" role="status"></p><p class="lang-note" data-en="Each square is one of the 1000 ports nmap tries by default; the open ones are drawn first. The replay is 34 times faster than the real scans." data-es="Cada cuadrado es uno de los 1000 puertos que nmap prueba por defecto; los abiertos van primero. La repetición va 34 veces más rápido que los escaneos reales.">Cada cuadrado es uno de los 1000 puertos que nmap prueba por defecto; los abiertos van primero. La repetición va 34 veces más rápido que los escaneos reales.</p></section>
+<section><h2 data-en="What the firewall changed" data-es="Qué cambió el cortafuegos">Qué cambió el cortafuegos</h2><div class="tbl"><table><thead><tr><th></th><th data-en="Firewall on" data-es="Activado">Activado</th><th data-en="Firewall off" data-es="Apagado">Apagado</th></tr></thead><tbody><tr><td data-en="Open ports" data-es="Puertos abiertos">Puertos abiertos</td><td data-en="0" data-es="0">0</td><td data-en="10" data-es="10">10</td></tr><tr><td data-en="Other ports" data-es="Los demás">Los demás</td><td data-en="1000 filtered" data-es="1000 filtrados">1000 filtrados</td><td data-en="990 closed" data-es="990 cerrados">990 cerrados</td></tr><tr><td data-en="Scan time" data-es="Tiempo">Tiempo</td><td data-en="202.44 s" data-es="202,44 s">202,44 s</td><td data-en="13.32 s" data-es="13,32 s">13,32 s</td></tr><tr><td data-en="Versions and system" data-es="Versiones y sistema">Versiones y sistema</td><td data-en="nothing" data-es="nada">nada</td><td data-en="all 10 services, Linux" data-es="los 10 servicios, Linux">los 10 servicios, Linux</td></tr></tbody></table></div><p data-en="With the firewall on, nmap waits for replies that never come, so the scan is about 15 times slower. With it off, closed ports refuse straight away." data-es="Con el cortafuegos activado, nmap espera respuestas que no llegan y tarda unas 15 veces más. Apagado, los puertos cerrados rechazan al momento.">Con el cortafuegos activado, nmap espera respuestas que no llegan y tarda unas 15 veces más. Apagado, los puertos cerrados rechazan al momento.</p></section>
+<section><h2 data-en="Hidden from ports, not from the network" data-es="Sin puertos, pero no invisible">Sin puertos, pero no invisible</h2><p data-en="Even with the firewall on, two commands gave my server away:" data-es="Incluso con el cortafuegos activado, dos comandos delataron a mi servidor:">Incluso con el cortafuegos activado, dos comandos delataron a mi servidor:</p><ul><li><code>ping</code> <span data-en="answered with TTL=64, typical of Linux. Windows usually uses 128." data-es="respondió con TTL=64, típico de Linux. Windows suele usar 128.">respondió con TTL=64, típico de Linux. Windows suele usar 128.</span></li><li><code>arp -a</code> <span data-en="showed a MAC starting with 08:00:27, which belongs to VirtualBox." data-es="mostró una MAC que empieza por 08:00:27, que es de VirtualBox.">mostró una MAC que empieza por 08:00:27, que es de VirtualBox.</span></li></ul></section>
+<section><h2 data-en="Do it yourself" data-es="Hazlo tú">Hazlo tú</h2><pre><code>sudo ufw enable
+sudo ufw status verbose
+nmap -Pn -sT -sV 192.0.2.80
+sudo ufw disable</code></pre><p data-en="Only scan machines you own or have permission to test. 192.0.2.80 is an example address; I changed the real one." data-es="Escanea solo equipos tuyos o con permiso. 192.0.2.80 es una dirección de ejemplo; he cambiado la real.">Escanea solo equipos tuyos o con permiso. 192.0.2.80 es una dirección de ejemplo; he cambiado la real.</p><p class="actions"><a class="btn" href="seguridad-alta-disponibilidad.html" data-en="Read my security notes →" data-es="Leer mis apuntes de seguridad →">Leer mis apuntes de seguridad →</a></p></section></main></div>
+<footer>ASIR · Madrid · <span data-en="scan results from my own lab report" data-es="resultados de mi propia práctica">resultados de mi propia práctica</span></footer>
+<script>
+  // English or Spanish (?lang=en|es, remembered): interface text and, where an English copy exists, the notes.
+  const q = new URLSearchParams(location.search).get('lang');
+  let lang = q || localStorage.getItem('college-lang') || ((navigator.language || '').startsWith('es') ? 'es' : 'en');
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[lang]; });
+    document.querySelectorAll('[data-l]').forEach(e => { e.hidden = e.dataset.l !== lang; });
+    document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
+    document.getElementById('home').href = lang === 'es' ? '../spanish/Main-es.html#college' : '../english/Main.html#college';
+    document.querySelectorAll('a[href*="-lab/index.html"]').forEach(a => { a.href = a.href.split('?')[0] + '?lang=' + lang; });
+  }
+  document.getElementById('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; localStorage.setItem('college-lang', lang); apply(); });
+  if (q) localStorage.setItem('college-lang', q);
+  apply();
+</script>
+<script>
+  // Both results are copied from the real scans (Nmap 7.993). Only the IP address was changed.
+  const CMD = 'C:\\>nmap -Pn -sT -sV 192.0.2.80\nStarting Nmap 7.993 ( https://nmap.org )\n';
+  const SCANS = {
+    on: { open: 0, rest: 'filtered', secs: 202.44, out: `Nmap scan report for 192.0.2.80
+Host is up.
+All 1000 scanned ports on 192.0.2.80 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+
+Nmap done: 1 IP address (1 host up) scanned in 202.44 seconds`,
+      en: 'Nothing found. Every port stayed silent, so nmap cannot name a single service.',
+      es: 'No encuentra nada. Ningún puerto contesta, así que nmap no puede nombrar ni un servicio.' },
+    off: { open: 10, rest: 'closed', secs: 13.32, out: `Nmap scan report for 192.0.2.80
+Host is up (0.013s latency).
+Not shown: 990 closed tcp ports (conn-refused)
+PORT    STATE SERVICE     VERSION
+21/tcp  open  ftp         vsftpd 3.0.5
+22/tcp  open  ssh         OpenSSH 8.2p1 Ubuntu 4ubuntu0.1
+53/tcp  open  domain      ISC BIND 9.16.1 (Ubuntu Linux)
+80/tcp  open  http        Apache httpd 2.4.41 ((Ubuntu))
+110/tcp open  pop3        Dovecot pop3d
+139/tcp open  netbios-ssn Samba smbd 4
+143/tcp open  imap        Dovecot imapd (Ubuntu)
+445/tcp open  netbios-ssn Samba smbd 4
+993/tcp open  ssl/imap    Dovecot imapd (Ubuntu)
+995/tcp open  ssl/pop3    Dovecot pop3d
+Service Info: OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+
+Nmap done: 1 IP address (1 host up) scanned in 13.32 seconds`,
+      en: 'Ten services with their exact versions: a list an attacker can check for known bugs.',
+      es: 'Diez servicios con su versión exacta: una lista para que un atacante busque fallos conocidos.' } };
+  const $ = id => document.getElementById(id), term = document.querySelector('#term code');
+  $('grid').innerHTML = '<i></i>'.repeat(1000);
+  const cells = [...$('grid').children], radios = [...document.querySelectorAll('[name=fw]')];
+  const secs = n => n.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' s';
+  let done = null;
+  function reset() {
+    done = null; cells.forEach(c => { c.className = ''; });
+    $('n').textContent = $('s').textContent = '–'; $('verdict').textContent = ''; term.textContent = 'C:\\>';
+  }
+  function text() { if (done) { $('s').textContent = secs(done.secs); $('verdict').textContent = done[lang]; } }
+  function finish(r) {
+    cells.forEach((c, i) => { c.className = i < r.open ? 'open' : r.rest; });
+    $('n').textContent = r.open; term.textContent = CMD + r.out; done = r; text();
+    $('run').disabled = false; radios.forEach(x => { x.disabled = false; });
+  }
+  $('run').addEventListener('click', () => {
+    const r = SCANS[document.querySelector('[name=fw]:checked').value];
+    reset(); term.textContent = CMD;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish(r);
+    $('run').disabled = true; radios.forEach(x => { x.disabled = true; });
+    const ms = r.secs * 1000 / 34, t0 = performance.now(); let shown = 0;
+    (function step(now) {
+      const p = Math.min(1, Math.max(0, (now - t0) / ms));
+      for (; shown < p * 1000; shown++) cells[shown].className = shown < r.open ? 'open' : r.rest;
+      $('s').textContent = secs(p * r.secs);
+      if (p < 1) requestAnimationFrame(step); else finish(r);
+    })(t0);
+  });
+  radios.forEach(x => x.addEventListener('change', reset));
+  $('lang').addEventListener('click', text);
+  reset();
+</script>
+</body>
+</html>

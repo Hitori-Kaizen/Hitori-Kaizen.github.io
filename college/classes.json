@@ -46,7 +46,8 @@
     "blurb_en": "CIA, risk, types of security and physical security, plus my labs: a MITM attack with Kali, encryption and signing with OpenSSL, a CA with Easy-RSA, steganography and Wireshark.",
     "drop_sections": ["Archivos originales"],
     "exclude": ["Tareas de SAD"],
-    "lab": false
+    "lab": false,
+    "page_lab": { "href": "nmap-lab.html", "en": "Try the nmap lab →", "es": "Probar el lab de nmap →" }
   },
   {
     "slug": "cisco-packet-tracer",
